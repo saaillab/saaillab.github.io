@@ -166,30 +166,14 @@ import ModernFooter from '../components/ModernFooter.astro';
 						</article>
 					</div>
 				</div>
-				<!-- Group 4: Speaking & Upcoming Meetings -->
+				<!-- Group 4: Conference Presentations & Talks -->
 				<div class="ledger-group" id="speaking">
 					<div class="ledger-head">
 						<div>
-							<span class="group-kicker">04 · Speaking &amp; Conference Calendar</span>
-							<h2 data-i18n="resources.speaking_title">Upcoming Meetings &amp; Conference Schedule</h2>
+							<span class="group-kicker">04 · Conference Presentations &amp; Talks</span>
+							<h2 data-i18n="resources.speaking_title">Conference Presentations &amp; Invited Talks</h2>
 						</div>
 						<a href="/news/" class="btn btn-secondary">All Lab News &amp; Awards &rarr;</a>
-					</div>
-
-					<div class="speaking-featured">
-						<div class="speaking-meta">
-							<span class="speaking-badge">Upcoming · December 2&ndash;3, 2026</span>
-							<span class="speaking-loc">Zanzibar State Trading Corporation (ZSTC)</span>
-						</div>
-						<h3>5th ZSTC Conference</h3>
-						<p>
-							Innocent Nyalala will attend the 5th Conference for the Zanzibar State Trading Corporation (ZSTC) on December 2&ndash;3, 2026. Session schedule and presentation details will be shared following the event.
-						</p>
-						<div class="row-actions">
-							<button type="button" id="downloadZstcIcsBtn" class="row-link row-link-btn">Add to Calendar (.ics)</button>
-							<a href="/projects/ubora-ai/" class="row-link">Ubora-AI ZSTC Grading</a>
-							<a href="/tools/#live-demo" class="row-link">Live Clove ONNX Demo</a>
-						</div>
 					</div>
 
 					<div class="ledger-rows">
@@ -329,38 +313,6 @@ import ModernFooter from '../components/ModernFooter.astro';
 				}
 			});
 		});
-
-		document.getElementById('downloadZstcIcsBtn')?.addEventListener('click', () => {
-			const ics = [
-				'BEGIN:VCALENDAR',
-				'VERSION:2.0',
-				'PRODID:-//SAAIL Lab//IIT Madras Zanzibar//EN',
-				'BEGIN:VEVENT',
-				'UID:zstc-5th-conf-2026@saaillab.github.io',
-				'DTSTAMP:20261125T120000Z',
-				'DTSTART;VALUE=DATE:20261202',
-				'DTEND;VALUE=DATE:20261204',
-				'SUMMARY:5th ZSTC Conference (SAAIL Lab Attendance)',
-				'LOCATION:Zanzibar State Trading Corporation (ZSTC), Zanzibar, Tanzania',
-				'DESCRIPTION:Innocent Nyalala attending the 5th ZSTC Conference on Dec 2-3, 2026. Details will be shared at https://saaillab.github.io/resources/#speaking.',
-				'END:VEVENT',
-				'END:VCALENDAR'
-			].join('\r\n');
-			const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-			const url = URL.createObjectURL(blob);
-			const a = document.createElement('a');
-			a.href = url;
-			a.download = '5th_ZSTC_Conference_2026.ics';
-			document.body.appendChild(a);
-			a.click();
-			document.body.removeChild(a);
-			URL.revokeObjectURL(url);
-			const liveEl = document.getElementById('saailLiveStatus');
-			if (liveEl) {
-				liveEl.textContent = '';
-				requestAnimationFrame(() => { liveEl.textContent = 'Downloaded 5th ZSTC Conference calendar invite (.ics).'; });
-			}
-		});
 	});
 </script>
 
@@ -465,55 +417,6 @@ import ModernFooter from '../components/ModernFooter.astro';
 	.row-link:hover {
 		border-color: var(--accent-primary);
 		color: var(--accent-primary);
-	}
-	.row-link-btn {
-		cursor: pointer;
-		font-family: inherit;
-	}
-
-	.speaking-featured {
-		background: var(--bg-card);
-		border: 1.5px solid var(--accent-primary);
-		border-radius: 1rem;
-		padding: 1.4rem 1.5rem;
-		margin-bottom: 1.25rem;
-		box-shadow: 0 4px 16px var(--shadow-light);
-	}
-	.speaking-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.65rem;
-		margin-bottom: 0.55rem;
-	}
-	.speaking-badge {
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 0.74rem;
-		font-weight: 800;
-		padding: 0.22rem 0.65rem;
-		border-radius: 999px;
-		background: #ecfdf5;
-		color: #14532d;
-	}
-	:global([data-theme="dark"]) .speaking-badge {
-		background: rgba(52, 211, 153, 0.16);
-		color: #34d399;
-	}
-	.speaking-loc {
-		font-size: 0.82rem;
-		font-weight: 600;
-		color: var(--text-muted);
-	}
-	.speaking-featured h3 {
-		font-size: 1.28rem;
-		color: var(--text-primary);
-		margin: 0 0 0.45rem;
-	}
-	.speaking-featured p {
-		font-size: 0.94rem;
-		line-height: 1.6;
-		color: var(--text-secondary);
-		margin: 0 0 0.85rem;
 	}
 	.media-grid {
 		display: grid;

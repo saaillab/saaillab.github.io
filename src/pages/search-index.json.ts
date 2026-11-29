@@ -83,11 +83,11 @@ export const GET: APIRoute = () => {
 			keywords: 'collaborations map network partners zstc deakin penn state pemba oxford cambridge'
 		},
 		{
-			title: 'Speaking Calendar (5th ZSTC Conference)',
-			subtitle: 'Dec 2-3, 2026 ZSTC Conference & SAAIL Lab talks schedule (.ics invite)',
+			title: 'Conference Presentations & Invited Talks',
+			subtitle: 'DLI 2026, DSA 2026, CVPR 2026 V4A, Oxford TAIS & ICLR 2026 workshops',
 			category: 'Page',
 			url: '/resources/#speaking',
-			keywords: 'speaking calendar zstc 5th conference december 2026 talks presentations ics'
+			keywords: 'speaking talks presentations conferences dli dsa cvpr oxford iclr'
 		},
 		{
 			title: 'Annual Impact Report (2025-2026)',

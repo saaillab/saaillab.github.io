@@ -12,7 +12,7 @@
 - **IITMZ Teaching & Course Hub**: https://inyalala.github.io/courses/ and https://inyalala.github.io/iitmz-teaching-site/
 - **GitHub Organization**: https://github.com/saaillab
 - **Contact**: saail_lab@iitmz.ac.in
-- **Scholar Metrics (updated 2026-11-25)**: 1,273 citations (1,206 since 2021), h-index 15, i10-index 17, 20 SAAIL Lab works (15 published/accepted + 5 under review). Earlier pre-IITMZ works (2015-2024) are archived at https://inyalala.github.io/publications/.
+- **Scholar Metrics (updated 2026-11-29)**: 1,281 citations (1,213 since 2021), h-index 15, i10-index 17, 20 SAAIL Lab works (15 published/accepted + 5 under review). Earlier pre-IITMZ works (2015-2024) are archived at https://inyalala.github.io/publications/.
 
 ## Core Research Pillars
 1. **Precision Agriculture & Coastal Blue Economy AI** (https://saaillab.github.io/research/#agriculture): Lightweight CNN-Transformer foliar disease classification (CropGuardNet), Zanzibar clove quality grading (CLOVES-4603, ZSTC-Clove-V1, Ubora-AI), CashewAI phenology-aware orchard monitoring, and Zanzibar coastal seaweed Ice-Ice disease and marine heatwave sensing.
@@ -41,7 +41,7 @@
 - GitHub Repositories: https://saaillab.github.io/github/
 - Conference & Field Gallery: https://saaillab.github.io/gallery/
 - News, Awards & Lab Milestones: https://saaillab.github.io/news/
-- Speaking Calendar & Official Media Kit: https://saaillab.github.io/resources/#speaking
+- Conference Presentations & Official Media Kit: https://saaillab.github.io/resources/#speaking
 - Interactive Global Collaboration Map: https://saaillab.github.io/collaborations/#network-map
 - Dual Cloves & Cassava ONNX WASM Live Demo: https://saaillab.github.io/tools/#live-demo
 - AgriAI Bias Card & Audit Generator: https://saaillab.github.io/tools/#bias-card

@@ -15,15 +15,15 @@ interface NewsItem {
 
 const NEWS_ITEMS: NewsItem[] = [
 	{
-		id: 'zstc-5th-conf-2026',
-		category: 'conferences',
-		dateLabel: 'December 2-3, 2026',
-		badge: 'Upcoming Conference · ZSTC',
-		title: 'Principal Investigator Attending the 5th ZSTC Conference',
-		summary: 'Innocent Nyalala will attend the 5th Conference for the Zanzibar State Trading Corporation (ZSTC) on December 2-3, 2026. Session details and presentation updates will be published after the meeting.',
+		id: 'etri-journal-2026',
+		category: 'publications',
+		dateLabel: 'October 2026',
+		badge: 'ETRI Journal · Q2 SCI',
+		title: 'Compositional XAI for Clove Grading Published in ETRI Journal',
+		summary: 'Published in ETRI Journal (DOI 10.4218/etrij.2026-0225), documenting segmentation-first compositional rules that raise Explanation Evidence Ratio (EER) to 100% and eliminate background confounding across commercial clove inspection models.',
 		links: [
-			{ label: 'Speaking Calendar', href: '/resources/#speaking' },
-			{ label: 'Ubora-AI ZSTC Grading', href: '/projects/ubora-ai/' }
+			{ label: 'ETRI Paper Page', href: '/papers/clove-xai-etri2026/' },
+			{ label: 'Live ONNX Demo', href: '/tools/#live-demo' }
 		]
 	},
 	{
@@ -36,6 +36,18 @@ const NEWS_ITEMS: NewsItem[] = [
 		links: [
 			{ label: 'DGS-Bench Paper Page', href: '/papers/dgs-bench/' },
 			{ label: 'Event Photos', href: '/gallery/#dli-2026' }
+		]
+	},
+	{
+		id: 'cashew-ai-icsr-grant-2026',
+		category: 'awards',
+		dateLabel: 'August 2026',
+		badge: 'IC&SR Grant · IIT Madras',
+		title: 'CashewAI Awarded IC&SR IIT Madras Exploratory Research Project (ERP 2026-27)',
+		summary: 'SAAIL Lab received Exploratory Research Project funding (Rs. 9.35 lakhs, August 2026 to July 2027) from Industrial Consultancy and Sponsored Research (IC&SR), IIT Madras to develop phenology-aware dual-stream vision models for smallholder Tanzanian cashew orchards.',
+		links: [
+			{ label: 'CashewAI Project', href: '/projects/cashew-ai/' },
+			{ label: 'Precision Agriculture', href: '/research/#agriculture' }
 		]
 	},
 	{
@@ -63,15 +75,15 @@ const NEWS_ITEMS: NewsItem[] = [
 		]
 	},
 	{
-		id: 'oxford-tais-2026',
-		category: 'conferences',
-		dateLabel: 'March 2026',
-		badge: 'Oxford Martin School · UK',
-		title: 'East African AI Policy Harmonization Presented at TAIS 2026',
-		summary: 'Presented at the 3rd Technical AI Safety Conference at Oxford Martin School, comparing national AI frameworks across Ethiopia, Kenya, and Rwanda alongside compute, water, energy, and Ubuntu/Harambee/Ujamaa governance principles.',
+		id: 'mtech-first-cohort-2026',
+		category: 'publications',
+		dateLabel: '2026',
+		badge: 'Lab Milestone · Graduation',
+		title: 'Inaugural SAAIL Lab Cohort of Four MTech Researchers Graduates at IITMZ',
+		summary: 'Patrick Vincent Ndowo, Duen Michael Chombo, Shivam Vyas, and Makame Mohammed Haji completed their MTech Data Science & AI degrees at IIT Madras Zanzibar, shipping offline Android TFLite agricultural apps, federated privacy workflows, and clinical preterm screening pipelines.',
 		links: [
-			{ label: 'TAIS 2026 Paper Page', href: '/papers/ai-policy-harmonization-tais2026/' },
-			{ label: 'Responsible AI Project', href: '/projects/responsible-ai-global-south/' }
+			{ label: 'Alumni Theses & Profiles', href: '/people/#alumni' },
+			{ label: 'Mobile Apps', href: '/tools/' }
 		]
 	},
 	{
@@ -83,6 +95,18 @@ const NEWS_ITEMS: NewsItem[] = [
 		summary: 'Accepted at the ICLR 2026 Workshop on Principled Design for Trustworthy AI in Rio de Janeiro, demonstrating how single-pass data re-weighting addresses subgroup disparities and shortcut bias without demographic group labels.',
 		links: [
 			{ label: 'ICLR 2026 Paper Page', href: '/papers/trustworthy-ai-iclr2026/' }
+		]
+	},
+	{
+		id: 'oxford-tais-2026',
+		category: 'conferences',
+		dateLabel: 'March 2026',
+		badge: 'Oxford Martin School · UK',
+		title: 'East African AI Policy Harmonization Presented at TAIS 2026',
+		summary: 'Presented at the 3rd Technical AI Safety Conference at Oxford Martin School, comparing national AI frameworks across Ethiopia, Kenya, and Rwanda alongside compute, water, energy, and Ubuntu/Harambee/Ujamaa governance principles.',
+		links: [
+			{ label: 'TAIS 2026 Paper Page', href: '/papers/ai-policy-harmonization-tais2026/' },
+			{ label: 'Responsible AI Project', href: '/projects/responsible-ai-global-south/' }
 		]
 	},
 	{
@@ -98,42 +122,6 @@ const NEWS_ITEMS: NewsItem[] = [
 		]
 	},
 	{
-		id: 'etri-journal-2026',
-		category: 'publications',
-		dateLabel: 'October 2026',
-		badge: 'ETRI Journal · Q2 SCI',
-		title: 'Compositional XAI for Clove Grading Published in ETRI Journal',
-		summary: 'Published in ETRI Journal (DOI 10.4218/etrij.2026-0225), documenting segmentation-first compositional rules that raise Explanation Evidence Ratio (EER) to 100% and eliminate background confounding across commercial clove inspection models.',
-		links: [
-			{ label: 'ETRI Paper Page', href: '/papers/clove-xai-etri2026/' },
-			{ label: 'Live ONNX Demo', href: '/tools/#live-demo' }
-		]
-	},
-	{
-		id: 'cara-fm-pmlr-2026',
-		category: 'publications',
-		dateLabel: '2026',
-		badge: 'PMLR Vol. 302 · CC BY 4.0',
-		title: 'CARA-FM Published in Proceedings of Machine Learning Research',
-		summary: 'Following its DLI 2025 Best Poster win, Culturally Attuned and Resource-Aware Foundation Models for East African Agriculture (CARA-FM) appeared in PMLR Vol. 302 with open technical readiness indices (CEI and DFS) validated across 1-4 GB Android constraints.',
-		links: [
-			{ label: 'CARA-FM Paper Page', href: '/papers/cara-fm/' },
-			{ label: 'CEI & DFS Calculator', href: '/tools/#calculators' }
-		]
-	},
-	{
-		id: 'mtech-first-cohort-2026',
-		category: 'publications',
-		dateLabel: '2026',
-		badge: 'Lab Milestone · Graduation',
-		title: 'Inaugural SAAIL Lab Cohort of Four MTech Researchers Graduates at IITMZ',
-		summary: 'Patrick Vincent Ndowo, Duen Michael Chombo, Shivam Vyas, and Makame Mohammed Haji completed their MTech Data Science & AI degrees at IIT Madras Zanzibar, shipping offline Android TFLite agricultural apps, federated privacy workflows, and clinical preterm screening pipelines.',
-		links: [
-			{ label: 'Alumni Theses & Profiles', href: '/people/#alumni' },
-			{ label: 'Mobile Apps', href: '/tools/' }
-		]
-	},
-	{
 		id: 'aaai-2026-sovereignty',
 		category: 'conferences',
 		dateLabel: 'January 2026',
@@ -142,6 +130,18 @@ const NEWS_ITEMS: NewsItem[] = [
 		summary: 'Accepted at the AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI) in Philadelphia, analyzing four structural dependency vectors alongside regional compute pooling and South-South coordination across the African Union and ASEAN.',
 		links: [
 			{ label: 'AAAI 2026 Paper Page', href: '/papers/ai-sovereignty-global-south-aaai2026/' }
+		]
+	},
+	{
+		id: 'cara-fm-pmlr-2026',
+		category: 'publications',
+		dateLabel: 'January 2026',
+		badge: 'PMLR Vol. 302 · CC BY 4.0',
+		title: 'CARA-FM Published in Proceedings of Machine Learning Research',
+		summary: 'Following its DLI 2025 Best Poster win, Culturally Attuned and Resource-Aware Foundation Models for East African Agriculture (CARA-FM) appeared in PMLR Vol. 302 with open technical readiness indices (CEI and DFS) validated across 1-4 GB Android constraints.',
+		links: [
+			{ label: 'CARA-FM Paper Page', href: '/papers/cara-fm/' },
+			{ label: 'CEI & DFS Calculator', href: '/tools/#calculators' }
 		]
 	},
 	{

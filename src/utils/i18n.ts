@@ -118,7 +118,7 @@ export const SW_TRANSLATIONS: Record<string, string> = {
 	'resources.eyebrow': 'Sayansi Huria na Uthibitishaji',
 	'resources.title': 'Daftari la Uthibitishaji na Rasilimali za Maabara',
 	'resources.lead_pre': 'SAAIL Lab huchapisha orodha za data zilizothibitishwa, mifumo ya ONNX/TFLite, nukuu za BibTeX, na mwongozo wa utafiti katika IIT Madras Zanzibar chini ya',
-	'resources.speaking_title': 'Ratiba ya Mikutano Ijayo na Mihadhara',
+	'resources.speaking_title': 'Mihadhara na Mawasilisho ya Mikutano',
 	'resources.media_title': 'Vifaa Rasmi vya Habari na Wasifu',
 	'gallery.eyebrow': 'Mikutano, Shughuli za Shambani na Tuzo',
 	'gallery.title': 'Maktaba ya Picha na Mabango ya Mikutano',

@@ -6,7 +6,9 @@
         "http://localhost/index.html",
         "http://localhost/tools/index.html",
         "http://localhost/collaborations/index.html",
-        "http://localhost/publications/index.html"
+        "http://localhost/publications/index.html",
+        "http://localhost/annual-report/index.html",
+        "http://localhost/datasets/index.html"
       ],
       "numberOfRuns": 1
     },

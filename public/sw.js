@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saail-lab-v3';
+const CACHE_NAME = 'saail-lab-v4';
 const CORE_SHELL = [
   '/',
   '/tools/',
