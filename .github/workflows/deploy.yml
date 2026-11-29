@@ -5,6 +5,11 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_run:
+    workflows:
+      - "Refresh Google Scholar Metrics"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -17,7 +22,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.guard.outputs.should_deploy }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Guard against unchanged Scholar workflow_run
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          HEAD_SUBJECT=$(git log -1 --pretty=%s)
+          HEAD_TS=$(git log -1 --pretty=%ct)
+          RUN_TS=$(date -d "${{ github.event.workflow_run.created_at }}" +%s)
+          if [ "$HEAD_SUBJECT" = "data: sync Google Scholar citation metrics" ] && [ "$HEAD_TS" -ge "$RUN_TS" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new Scholar metrics commit generated; skipping redundant Pages rebuild."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check-deploy
+    if: ${{ needs.check-deploy.outputs.should_deploy == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

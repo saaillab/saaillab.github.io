@@ -813,8 +813,8 @@ export const PUBLICATIONS: Publication[] = [
     venueShort: 'PMLR Vol. 302 · DLI 2025/2026',
     venueUrl: 'https://proceedings.mlr.press/v302/nyalala26a.html',
     year: 2026,
-    month: 'Jan',
-    dateISO: '2026-01-20',
+    month: 'Feb',
+    dateISO: '2026-02-13',
     category: 'conference',
     status: 'Published in PMLR Vol. 302 · Oral & Poster',
     award: 'Best Poster Award (Publication & Dataset Category), Deep Learning Indaba 2025, Kigali',
@@ -1389,8 +1389,8 @@ export const PUBLICATIONS: Publication[] = [
     venue: '3rd Technical AI Safety Conference (TAIS 2026), University of Oxford, UK',
     venueShort: 'TAIS 2026 · University of Oxford',
     year: 2026,
-    month: 'Mar',
-    dateISO: '2026-03-15',
+    month: 'May',
+    dateISO: '2026-05-14',
     category: 'conference',
     status: 'Published · Oxford TAIS 2026',
     openAccess: true,
@@ -1436,10 +1436,10 @@ export const PUBLICATIONS: Publication[] = [
   booktitle={3rd Technical AI Safety Conference (TAIS 2026)},
   address={University of Oxford, UK},
   year={2026},
-  month={March},
+  month={May},
   doi={10.13140/rg.2.2.19812.13443}
 }`,
-    apa: `McCoy, H. K., & Nyalala, I. (2026, March). AI Policy Harmonization in East Africa: Cultural Sustainability in the New Technological Age. 3rd Technical AI Safety Conference (TAIS 2026), University of Oxford. https://doi.org/10.13140/rg.2.2.19812.13443`
+    apa: `McCoy, H. K., & Nyalala, I. (2026, May). AI Policy Harmonization in East Africa: Cultural Sustainability in the New Technological Age. 3rd Technical AI Safety Conference (TAIS 2026), University of Oxford. https://doi.org/10.13140/rg.2.2.19812.13443`
   },
 
   {
@@ -1454,12 +1454,12 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Soumya Banerjee', url: 'https://www.cl.cam.ac.uk/~sb2333/', affiliations: [5] }
     ],
     affiliations: [AFFILIATIONS.IITMZ, AFFILIATIONS.WSAI, AFFILIATIONS.NAU, AFFILIATIONS.DEAKIN, AFFILIATIONS.CAMBRIDGE, AFFILIATIONS.SALFORD],
-    venue: 'AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI), Philadelphia, USA',
+    venue: 'AAAI 2026 Empowering Global South AI Community Activity (EGSAI), Singapore',
     venueShort: 'AAAI 2026 Workshop (EGSAI)',
     venueUrl: 'https://aaai.org/conference/aaai/',
     year: 2026,
     month: 'Jan',
-    dateISO: '2026-01-25',
+    dateISO: '2026-01-24',
     category: 'workshop',
     status: 'Published · AAAI 2026 Workshop',
     openAccess: true,
@@ -1473,7 +1473,7 @@ export const PUBLICATIONS: Publication[] = [
       'Global South'
     ],
     highlights: [
-      { value: 'AAAI 2026', label: 'EGSAI Workshop', sublabel: 'Philadelphia, USA' },
+      { value: 'AAAI 2026', label: 'EGSAI Workshop', sublabel: 'Singapore EXPO' },
       { value: '4 Vectors', label: 'Dependency Audit', sublabel: 'Compute, APIs, Data, Policy' },
       { value: 'AU + ASEAN', label: 'Multipolar Alliances', sublabel: 'South-South AI governance' },
       { value: 'Shared Pool', label: 'Strategic Agenda', sublabel: 'Regional compute & datasets' }
@@ -1499,12 +1499,12 @@ export const PUBLICATIONS: Publication[] = [
     bibtex: `@inproceedings{davies2026sovereignty,
   title={AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures},
   author={Davies, S. and Nagaraja, V. H. and Nyalala, Innocent and Bhatt, N. and Banerjee, S.},
-  booktitle={AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI)},
-  address={Philadelphia, USA},
+  booktitle={AAAI 2026 Empowering Global South AI Community Activity (EGSAI)},
+  address={Singapore},
   year={2026},
   month={January}
 }`,
-    apa: `Davies, S., Nagaraja, V. H., Nyalala, I., Bhatt, N., & Banerjee, S. (2026, January). AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures. AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI), Philadelphia.`
+    apa: `Davies, S., Nagaraja, V. H., Nyalala, I., Bhatt, N., & Banerjee, S. (2026, January). AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures. AAAI 2026 Empowering Global South AI Community Activity (EGSAI), Singapore.`
   },
 
   // =========================================================================
@@ -1729,7 +1729,7 @@ export const PUBLICATIONS: Publication[] = [
     venueUrl: 'https://dl.acm.org/conference/africhi',
     year: 2025,
     month: 'Nov',
-    dateISO: '2025-11-10',
+    dateISO: '2025-11-08',
     category: 'conference',
     status: 'Published · ACM AfriCHI 2025',
     codeUrl: 'https://github.com/saaillab/zstc-clove-v1',

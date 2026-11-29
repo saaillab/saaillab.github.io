@@ -2,8 +2,8 @@ name: Refresh Google Scholar Metrics
 
 on:
   schedule:
-    # Weekly on Mondays at 04:00 UTC (07:00 EAT)
-    - cron: "0 4 * * 1"
+    # Every 3 days at 04:00 UTC (07:00 EAT)
+    - cron: "0 4 */3 * *"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/data/scholar-metrics.json
-            git commit -m "data: sync weekly Google Scholar citation metrics"
+            git commit -m "data: sync Google Scholar citation metrics"
             git push
           else
             echo "No changes to scholar-metrics.json."
