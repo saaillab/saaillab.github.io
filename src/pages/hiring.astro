@@ -122,6 +122,61 @@ import ModernFooter from '../components/ModernFooter.astro';
 					</div>
 				</div>
 
+				<div class="matcher-card" id="track-matcher">
+					<div class="matcher-head">
+						<div>
+							<span class="page-eyebrow" data-i18n="hiring.matcher_eyebrow">Interactive Eligibility Check</span>
+							<h3 data-i18n="hiring.matcher_title">Prospective Track Matcher &amp; Custom Inquiry Builder</h3>
+						</div>
+						<span class="opp-badge badge-open" id="tmStatusBadge">Open Track</span>
+					</div>
+					<div class="matcher-controls">
+						<div class="tm-field">
+							<label for="tmStage" data-i18n="hiring.tm_stage_lbl">Academic Stage</label>
+							<select id="tmStage">
+								<option value="mtech" data-i18n="hiring.tm_stage_mtech">MTech / Postgraduate Student (IITMZ or Partner)</option>
+								<option value="bs" data-i18n="hiring.tm_stage_bs">BS / Undergraduate Student</option>
+								<option value="visiting" data-i18n="hiring.tm_stage_visiting">Visiting Researcher / External Collaborator</option>
+								<option value="phd" data-i18n="hiring.tm_stage_phd">Doctoral / Cotutelle PhD Applicant</option>
+							</select>
+						</div>
+						<div class="tm-field">
+							<label for="tmPillar" data-i18n="hiring.tm_pillar_lbl">Primary Research Pillar</label>
+							<select id="tmPillar">
+								<option value="agri" data-i18n="hiring.tm_pillar_agri">Agricultural &amp; Coastal Vision (Cloves, CropGuard, Seaweed)</option>
+								<option value="swahili" data-i18n="hiring.tm_pillar_sw">Swahili NLP &amp; Coastal Dira Provenance</option>
+								<option value="rai" data-i18n="hiring.tm_pillar_rai">Responsible AI, Fairness &amp; DGS-Bench Audits</option>
+								<option value="health" data-i18n="hiring.tm_pillar_health">Clinical &amp; Maternal Health Machine Learning</option>
+							</select>
+						</div>
+						<div class="tm-field">
+							<label for="tmWindow" data-i18n="hiring.tm_window_lbl">Target Start Window</label>
+							<select id="tmWindow">
+								<option value="immediate" data-i18n="hiring.tm_win_now">Current Semester / Immediate</option>
+								<option value="next" data-i18n="hiring.tm_win_next">Next Academic Intake (Jan / Jul)</option>
+								<option value="remote" data-i18n="hiring.tm_win_remote">Remote Co-Research / Short Fellowship</option>
+							</select>
+						</div>
+					</div>
+					<div class="matcher-result" aria-live="polite">
+						<div class="tm-rec-top">
+							<h4 id="tmRecTitle">Track 01 · MTech Thesis &amp; Capstone Research</h4>
+							<p id="tmRecDesc"></p>
+						</div>
+						<div class="tm-readings">
+							<span class="tm-read-lbl" data-i18n="hiring.tm_readings_lbl">Recommended Pre-Inquiry Readings:</span>
+							<div id="tmReadLinks" class="tm-read-links"></div>
+						</div>
+						<pre id="tmDraftBox" class="tm-draft-pre"></pre>
+						<div class="tm-actions">
+							<button type="button" id="tmCopyBtn" class="btn btn-primary" data-i18n="hiring.tm_copy_btn">Copy Custom Draft</button>
+							<a id="tmMailtoLink" href="mailto:saail_lab@iitmz.ac.in" class="btn btn-secondary" data-i18n="hiring.tm_mailto_btn">Open Email App</a>
+							<a id="tmGmailLink" href="https://mail.google.com/mail/?view=cm&to=saail_lab@iitmz.ac.in" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="hiring.tm_gmail_btn">Open in Gmail Web</a>
+							<a id="tmContactLink" href="/contact/" class="btn btn-secondary" data-i18n="hiring.tm_contact_btn">Open Pre-Filled Contact Form &rarr;</a>
+						</div>
+					</div>
+				</div>
+
 				<div class="checklist-card">
 					<div class="checklist-head">
 						<div>
@@ -180,11 +235,28 @@ Sincerely,
 	const toggleTplBtn = document.getElementById('toggleApplyTpl');
 	const copyTplBtn = document.getElementById('copyApplyTpl');
 	const tplEl = document.getElementById('applyTemplateText');
+
+	function getLang(): 'en' | 'sw' {
+		return document.documentElement.lang === 'sw' || document.documentElement.getAttribute('data-lang') === 'sw' ? 'sw' : 'en';
+	}
+
+	function syncChecklistBtnLabels() {
+		const isSw = getLang() === 'sw';
+		if (toggleTplBtn && tplEl) {
+			toggleTplBtn.textContent = tplEl.hidden
+				? (isSw ? 'Onyesha Kiolezo' : 'Preview Template')
+				: (isSw ? 'Ficha Kiolezo' : 'Hide Template');
+		}
+		if (copyTplBtn) {
+			copyTplBtn.textContent = isSw ? 'Nakili Kiolezo cha Barua' : 'Copy Email Template';
+		}
+	}
+
 	toggleTplBtn?.addEventListener('click', () => {
 		if (!tplEl) return;
 		tplEl.hidden = !tplEl.hidden;
 		toggleTplBtn.setAttribute('aria-expanded', String(!tplEl.hidden));
-		toggleTplBtn.textContent = tplEl.hidden ? 'Preview Template' : 'Hide Template';
+		syncChecklistBtnLabels();
 	});
 	copyTplBtn?.addEventListener('click', async () => {
 		const txt = tplEl?.textContent?.trim() || '';
@@ -204,14 +276,204 @@ Sincerely,
 			document.body.removeChild(area);
 		}
 		if (ok) {
-			copyTplBtn.textContent = 'Template Copied!';
+			const isSw = getLang() === 'sw';
+			copyTplBtn.textContent = isSw ? 'Kiolezo Kimenakiliwa!' : 'Template Copied!';
 			const liveEl = document.getElementById('saailLiveStatus');
 			if (liveEl) {
 				liveEl.textContent = '';
-				requestAnimationFrame(() => { liveEl.textContent = 'Application email template copied to clipboard.'; });
+				requestAnimationFrame(() => {
+					liveEl.textContent = isSw
+						? 'Kiolezo cha barua pepe ya maombi kimenakiliwa.'
+						: 'Application email template copied to clipboard.';
+				});
 			}
-			setTimeout(() => { copyTplBtn.textContent = 'Copy Email Template'; }, 1800);
+			setTimeout(() => { syncChecklistBtnLabels(); }, 1800);
 		}
+	});
+
+	const tmStageEl = document.getElementById('tmStage') as HTMLSelectElement | null;
+	const tmPillarEl = document.getElementById('tmPillar') as HTMLSelectElement | null;
+	const tmWindowEl = document.getElementById('tmWindow') as HTMLSelectElement | null;
+	const tmBadgeEl = document.getElementById('tmStatusBadge');
+	const tmRecTitleEl = document.getElementById('tmRecTitle');
+	const tmRecDescEl = document.getElementById('tmRecDesc');
+	const tmReadLinksEl = document.getElementById('tmReadLinks');
+	const tmDraftBoxEl = document.getElementById('tmDraftBox');
+	const tmCopyBtn = document.getElementById('tmCopyBtn');
+	const tmMailtoEl = document.getElementById('tmMailtoLink') as HTMLAnchorElement | null;
+	const tmGmailEl = document.getElementById('tmGmailLink') as HTMLAnchorElement | null;
+	const tmContactEl = document.getElementById('tmContactLink') as HTMLAnchorElement | null;
+
+	const PILLAR_INFO = {
+		agri: {
+			enName: 'Agricultural & Coastal Computer Vision (Cloves, CropGuardNet, Seaweed)',
+			swName: 'Maono ya Kompyuta kwa Kilimo na Pwani (Karafuu, CropGuardNet, Mwani)',
+			topic: 'Agriculture & Blue Economy Research',
+			readings: [
+				{ href: '/papers/cloves-4603/', label: 'CLOVES-4603 (CVPR 2026 V4A)', swLabel: 'CLOVES-4603 (CVPR 2026 V4A)' },
+				{ href: '/papers/cropguardnet/', label: 'CropGuardNet (481.6K Edge Vision)', swLabel: 'CropGuardNet (Maono ya Vigezo 481.6K)' }
+			]
+		},
+		swahili: {
+			enName: 'Swahili NLP & Coastal Dira Provenance',
+			swName: 'Kiswahili na Mfumo wa Asili wa Dira (Kiunguja)',
+			topic: 'Swahili NLP & Dira Provenance',
+			readings: [
+				{ href: '/projects/swahili-dira/', label: 'Zanzibar Swahili Corpus & Dira', swLabel: 'Hazina ya Kiswahili Zanzibar na Dira' },
+				{ href: '/papers/cara-fm/', label: 'CARA-FM Cultural Alignment (PMLR 2026)', swLabel: 'Ulinganifu wa Kiutamaduni CARA-FM (PMLR 2026)' }
+			]
+		},
+		rai: {
+			enName: 'Responsible AI, Deployment Audits & DGS-Bench',
+			swName: 'Akili Mnemba ya Uwajibikaji na Ukaguzi wa DGS-Bench',
+			topic: 'Responsible AI & DGS-Bench',
+			readings: [
+				{ href: '/papers/dgs-bench/', label: 'DGS-Bench (DLI 2026 Best Poster)', swLabel: 'DGS-Bench (Bango Bora DLI 2026)' },
+				{ href: '/papers/trustworthy-ai-iclr2026/', label: 'Trustworthy AI & DDR (ICLR 2026)', swLabel: 'Akili Mnemba ya Kuaminika na DDR (ICLR 2026)' }
+			]
+		},
+		health: {
+			enName: 'Clinical & Maternal Health Machine Learning',
+			swName: 'Ujifunzaji wa Mashine katika Afya ya Mama na Kliniki',
+			topic: 'Healthcare & Clinical AI',
+			readings: [
+				{ href: '/papers/bafnet-polyp-2025/', label: 'BAFNet Polyp Segmentation (ESWA 2025)', swLabel: 'Utenganishaji wa BAFNet (ESWA 2025)' },
+				{ href: '/projects/placentavision/', label: 'PlacentaVision Clinical Cohort', swLabel: 'Kundi la Kliniki la PlacentaVision' }
+			]
+		}
+	} as const;
+
+	const WINDOW_LABELS = {
+		en: { immediate: 'Current Semester', next: 'Next Intake (Jan / Jul)', remote: 'Remote Co-Research Window' },
+		sw: { immediate: 'Muhula wa Sasa', next: 'Muhula Ujao (Jan / Jul)', remote: 'Ushirikiano wa Mbali' }
+	} as const;
+
+	function updateTrackMatcher() {
+		const stage = (tmStageEl?.value || 'mtech') as 'mtech' | 'bs' | 'visiting' | 'phd';
+		const pillar = (tmPillarEl?.value || 'agri') as keyof typeof PILLAR_INFO;
+		const win = (tmWindowEl?.value || 'immediate') as 'immediate' | 'next' | 'remote';
+		const isSw = getLang() === 'sw';
+		const pInfo = PILLAR_INFO[pillar];
+		const winLabel = WINDOW_LABELS[isSw ? 'sw' : 'en'][win];
+
+		let badgeText = isSw ? 'Nafasi Ipo · Mkondo 01' : 'Open · Track 01';
+		let badgeClass = 'opp-badge badge-open';
+		let recTitle = '';
+		let recDesc = '';
+		let subjPrefix = '[MTech Thesis]';
+		let contactTopic: string = pInfo.topic;
+
+		if (stage === 'mtech') {
+			badgeText = isSw ? 'Nafasi Ipo · Mkondo 01' : 'Open · Track 01';
+			recTitle = isSw ? 'Mkondo 01 · Tasnifu ya Shahada ya Uzamili (MTech)' : 'Track 01 · MTech Thesis & Capstone Research';
+			recDesc = isSw
+				? 'Unastahili kuomba mradi wa tasnifu ya MTech katika Sayansi ya Data na Akili Mnemba (IITMZ au IITM) ukizingatia makala teule hapa chini.'
+				: 'Eligible for semester or year-long MTech research thesis supervision across Data Science & AI at IITMZ or partner IITM programs.';
+			subjPrefix = '[MTech Thesis]';
+			contactTopic = 'MTech or BS Student Inquiry';
+		} else if (stage === 'bs') {
+			badgeText = isSw ? 'Nafasi Ipo · Mkondo 02' : 'Open · Track 02';
+			recTitle = isSw ? 'Mkondo 02 · Utafiti wa Shahada ya Kwanza (BS)' : 'Track 02 · BS Undergraduate Research';
+			recDesc = isSw
+				? 'Unastahili kujiunga na timu za ukusanyaji data shambani, uhakiki wa mifumo ya ukingoni (edge deployment), au programu za Android/TFLite.'
+				: 'Eligible for hands-on dataset auditing, edge quantization benchmarking, or Android/Flutter inference workflows alongside PhD/MTech leads.';
+			subjPrefix = '[BS Fellowship]';
+			contactTopic = 'MTech or BS Student Inquiry';
+		} else if (stage === 'visiting') {
+			badgeText = isSw ? 'Wazi kwa Ushirikiano · Mkondo 03' : 'Open (Collaboration) · Track 03';
+			recTitle = isSw ? 'Mkondo 03 · Mtafiti Mgeni au Mshirika wa Kimataifa' : 'Track 03 · Visiting Researcher & Co-Investigator';
+			recDesc = isSw
+				? 'Inafaa kwa wanafunzi wa uzamili/uzamifu au watafiti wa kimataifa wanaotaka ushirikiano wa makala au ukaguzi wa seti za data za Afrika Mashariki.'
+				: 'Suited for external graduate fellows, postdoctoral peers, and institutional collaborators seeking joint benchmark audits or field validation.';
+			subjPrefix = '[Visiting]';
+			contactTopic = pInfo.topic;
+		} else {
+			badgeText = isSw ? 'Kundi Limejaa · Mkondo 04' : 'Cohort Filled · Track 04';
+			badgeClass = 'opp-badge badge-closed';
+			recTitle = isSw
+				? 'Mkondo 04 Umejaa (2025-2026) · Chagua Ushirikiano Mbadala'
+				: 'Track 04 Cohort Filled (2025-2026) · Alternative Collaboration Track';
+			recDesc = isSw
+				? 'Nafasi za ufadhili wa PhD ya pamoja kati ya IITMZ na Chuo Kikuu cha Deakin (Australia) kwa kundi la 2025-2026 zimejaa. Unaweza kutuma pendekezo la ushirikiano kama Mtafiti Mgeni (Mkondo 03) au MTech (Mkondo 01).'
+				: 'Funded IITMZ-Deakin University (Australia) Cotutelle PhD fellowship seats for the 2025-2026 cohort are filled. Consider initiating a Visiting Research collaboration (Track 03) ahead of future cycles.';
+			subjPrefix = '[Visiting]';
+			contactTopic = pInfo.topic;
+		}
+
+		if (tmBadgeEl) {
+			tmBadgeEl.textContent = badgeText;
+			tmBadgeEl.className = badgeClass;
+		}
+		if (tmRecTitleEl) tmRecTitleEl.textContent = recTitle;
+		if (tmRecDescEl) tmRecDescEl.textContent = recDesc;
+		if (tmReadLinksEl) {
+			tmReadLinksEl.innerHTML = '';
+			pInfo.readings.forEach((r) => {
+				const a = document.createElement('a');
+				a.href = r.href;
+				a.className = 'tm-read-chip';
+				a.textContent = isSw ? r.swLabel : r.label;
+				tmReadLinksEl.appendChild(a);
+			});
+		}
+
+		const topicTitle = isSw ? pInfo.swName : pInfo.enName;
+		const subject = `${subjPrefix} ${topicTitle} (${winLabel})`;
+		const draft = isSw
+			? `Kwa Innocent Nyalala na Timu ya SAAIL Lab,\n\nMimi ni mwombaji wa ${recTitle} kwa kipindi cha ${winLabel}.\n\nMwelekeo wa Utafiti: ${pInfo.swName}\n\nNinaambatanisha CV yangu ya sasa, nakala ya matokeo/GitHub, na maelezo ya maneno 150 kuhusu jinsi uzoefu wangu unavyoendana na chapisho la SAAIL Lab (${pInfo.readings.map((r) => r.swLabel).join(', ')}).\n\nAsante kwa kuzingatia ombi langu.`
+			: `Dear Innocent Nyalala and SAAIL Lab Team,\n\nI am writing to express interest in ${recTitle} targeting ${winLabel}.\n\nProposed Research Pillar: ${pInfo.enName}\n\nAttached are my current CV, unofficial transcripts / GitHub portfolio link, and a 150-word note connecting my background to SAAIL Lab findings in ${pInfo.readings.map((r) => r.label).join(' and ')}.\n\nThank you for your consideration.`;
+
+		const fullText = `Subject: ${subject}\nTo: saail_lab@iitmz.ac.in\n\n${draft}`;
+		if (tmDraftBoxEl) tmDraftBoxEl.textContent = fullText;
+
+		const encSubj = encodeURIComponent(subject);
+		const encBody = encodeURIComponent(draft);
+		if (tmMailtoEl) tmMailtoEl.href = `mailto:saail_lab@iitmz.ac.in?subject=${encSubj}&body=${encBody}`;
+		if (tmGmailEl) tmGmailEl.href = `https://mail.google.com/mail/?view=cm&to=saail_lab@iitmz.ac.in&su=${encSubj}&body=${encBody}`;
+		if (tmContactEl) tmContactEl.href = `/contact/?topic=${encodeURIComponent(contactTopic)}&draft=${encodeURIComponent(`${subject}\n\n${draft}`)}`;
+		if (tmCopyBtn) tmCopyBtn.textContent = isSw ? 'Nakili Rasimu ya Maombi' : 'Copy Custom Draft';
+	}
+
+	[tmStageEl, tmPillarEl, tmWindowEl].forEach((sel) => sel?.addEventListener('change', updateTrackMatcher));
+
+	tmCopyBtn?.addEventListener('click', async () => {
+		const txt = tmDraftBoxEl?.textContent?.trim() || '';
+		if (!txt) return;
+		let ok = false;
+		try {
+			await navigator.clipboard.writeText(txt);
+			ok = true;
+		} catch (_e) {
+			const area = document.createElement('textarea');
+			area.value = txt;
+			area.style.position = 'fixed';
+			area.style.opacity = '0';
+			document.body.appendChild(area);
+			area.select();
+			try { ok = document.execCommand('copy'); } catch (_e2) {}
+			document.body.removeChild(area);
+		}
+		if (ok) {
+			const isSw = getLang() === 'sw';
+			tmCopyBtn.textContent = isSw ? 'Rasimu Imenakiliwa!' : 'Custom Draft Copied!';
+			const liveEl = document.getElementById('saailLiveStatus');
+			if (liveEl) {
+				liveEl.textContent = '';
+				requestAnimationFrame(() => {
+					liveEl.textContent = isSw
+						? 'Rasimu ya maombi imenakiliwa kwenye ubao.'
+						: 'Custom inquiry draft copied to clipboard.';
+				});
+			}
+			setTimeout(() => { updateTrackMatcher(); }, 1800);
+		}
+	});
+
+	updateTrackMatcher();
+	syncChecklistBtnLabels();
+	window.addEventListener('saail:langchange', () => {
+		syncChecklistBtnLabels();
+		updateTrackMatcher();
 	});
 </script>
 
@@ -380,6 +642,116 @@ Sincerely,
 	}
 
 	@media (max-width: 860px) {
-		.opp-grid, .steps-grid, .checklist-cols { grid-template-columns: minmax(0, 1fr); }
+		.opp-grid, .steps-grid, .checklist-cols, .matcher-controls { grid-template-columns: minmax(0, 1fr); }
+	}
+
+	.matcher-card {
+		margin-top: 1.5rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 1rem;
+		padding: 1.65rem;
+	}
+	.matcher-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-bottom: 1.1rem;
+	}
+	.matcher-head h3 { font-size: 1.2rem; color: var(--text-primary); }
+	.matcher-controls {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.9rem;
+		margin-bottom: 1.15rem;
+	}
+	.tm-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+	.tm-field label {
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+	.tm-field select {
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--border-color);
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+		font-family: inherit;
+		font-size: 0.85rem;
+	}
+	.matcher-result {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 0.85rem;
+		padding: 1.2rem;
+	}
+	.tm-rec-top h4 {
+		font-size: 1.05rem;
+		color: var(--accent-primary);
+		margin-bottom: 0.3rem;
+	}
+	.tm-rec-top p {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		line-height: 1.55;
+		margin-bottom: 0.85rem;
+	}
+	.tm-readings {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin-bottom: 0.9rem;
+	}
+	.tm-read-lbl {
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+	.tm-read-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+	:global(.tm-read-chip) {
+		display: inline-block;
+		padding: 0.28rem 0.65rem;
+		border-radius: 999px;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		color: var(--accent-primary);
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	:global(.tm-read-chip:hover) {
+		border-color: var(--accent-primary);
+		text-decoration: underline;
+	}
+	.tm-draft-pre {
+		margin: 0 0 0.95rem;
+		padding: 0.95rem 1.05rem;
+		border-radius: 0.65rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.78rem;
+		line-height: 1.55;
+		color: var(--text-primary);
+		white-space: pre-wrap;
+		overflow-x: auto;
+	}
+	.tm-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
 	}
 </style>

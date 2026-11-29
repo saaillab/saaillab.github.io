@@ -119,6 +119,9 @@ def main() -> int:
         "collaborations/index.html",
         "resources/index.html",
         "annual-report/index.html",
+        "fact-sheet/index.html",
+        "images/media-kit/saail-share-card-en.png",
+        "images/media-kit/saail-share-card-sw.png",
         "models/cloves_mobilenetv3s.onnx",
         "models/cloves_mobilenetv3s_meta.json",
         "models/cassava_mobilenetv3s.onnx",
@@ -163,6 +166,10 @@ def main() -> int:
         for extra in models_dir.glob("*.data"):
             errors.append(f"Unexpected external ONNX weight sidecar found: dist/models/{extra.name}")
 
+    gallery_thumbs = DIST / "images" / "gallery" / "thumbs"
+    if not gallery_thumbs.exists() or len(list(gallery_thumbs.glob("*.webp"))) < 9:
+        errors.append("Expected at least 9 optimized WebP gallery thumbnails in dist/images/gallery/thumbs/")
+
     news_html = DIST / "news" / "index.html"
     if news_html.exists():
         news_raw = news_html.read_text(encoding="utf-8", errors="ignore")
@@ -184,11 +191,21 @@ def main() -> int:
                 errors.append(f"sitemap.xml has only {len(locs)} URLs (expected >= 40)")
             if "https://saaillab.github.io/news/" not in locs:
                 errors.append("sitemap.xml missing https://saaillab.github.io/news/")
+            if "https://saaillab.github.io/fact-sheet/" not in locs:
+                errors.append("sitemap.xml missing https://saaillab.github.io/fact-sheet/")
             for loc in locs:
                 if loc.startswith("https://saaillab.github.io/"):
                     rel_path = "/" + loc[len("https://saaillab.github.io/") :]
-                    if resolve_html_file(rel_path) is None:
+                    html_file = resolve_html_file(rel_path)
+                    if html_file is None:
                         errors.append(f"sitemap.xml URL missing in dist/: {loc}")
+                    elif html_file.suffix == ".html":
+                        raw_can = html_file.read_text(encoding="utf-8", errors="ignore")
+                        cm = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', raw_can)
+                        if not cm or cm.group(1) != loc:
+                            errors.append(
+                                f"Canonical mismatch in dist/{html_file.relative_to(DIST).as_posix()}: got '{cm.group(1) if cm else 'MISSING'}', expected '{loc}'"
+                            )
             for iloc in img_locs:
                 if iloc.startswith("https://saaillab.github.io/"):
                     rel_path = "/" + iloc[len("https://saaillab.github.io/") :]
@@ -219,7 +236,7 @@ def main() -> int:
             if not isinstance(entries, list) or len(entries) < 25:
                 errors.append("search-index.json missing expected entries")
             urls = {e.get("url") for e in entries if isinstance(e, dict)}
-            for expected_url in ["/news/", "/tools/#live-demo", "/tools/#bias-card", "/collaborations/#network-map", "/resources/#speaking", "/annual-report/", "/datasets/#explorer"]:
+            for expected_url in ["/news/", "/tools/#live-demo", "/tools/#bias-card", "/collaborations/#network-map", "/resources/#speaking", "/annual-report/", "/datasets/#explorer", "/fact-sheet/", "/hiring/#track-matcher"]:
                 if expected_url not in urls:
                     errors.append(f"search-index.json missing {expected_url}")
             for u in urls:

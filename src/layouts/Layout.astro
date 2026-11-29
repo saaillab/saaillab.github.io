@@ -348,7 +348,7 @@ const {
 
 				const applyFullSwDom = (dict: SwFullDict) => {
 					if (window.location.pathname.startsWith('/papers/')) return;
-					const blocks = dict.blocks;
+					const blocks: Record<string, string> = { ...(dict.ui || {}), ...(dict.blocks || {}) };
 
 					// 1. Lossless template pass for mixed text + inline markup blocks
 					const candidates = Array.from(document.body.querySelectorAll<HTMLElement>(TEMPLATE_SELECTOR));
@@ -462,6 +462,7 @@ const {
 					});
 
 					document.documentElement.lang = lang === 'sw' ? 'sw' : 'en';
+					document.documentElement.setAttribute('data-lang', lang === 'sw' ? 'sw' : 'en');
 					safeSetLang(lang);
 					if (backToTopBtn) {
 						backToTopBtn.setAttribute('aria-label', lang === 'sw' ? 'Rudi juu' : 'Back to top');

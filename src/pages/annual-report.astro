@@ -14,6 +14,14 @@ const count2026 = saailPubs.filter((p) => p.year === 2026).length;
 const count2025 = saailPubs.filter((p) => p.year === 2025).length;
 const countJournals = saailPubs.filter((p) => p.category === 'journal').length;
 const countConfWksp = saailPubs.filter((p) => p.category === 'conference' || p.category === 'workshop').length;
+const count2025Journal = saailPubs.filter((p) => p.year === 2025 && p.category === 'journal').length;
+const count2025Conf = saailPubs.filter((p) => p.year === 2025 && (p.category === 'conference' || p.category === 'workshop')).length;
+const count2025Review = saailPubs.filter((p) => p.year === 2025 && p.category === 'preprint').length;
+const count2026Journal = saailPubs.filter((p) => p.year === 2026 && p.category === 'journal').length;
+const count2026Conf = saailPubs.filter((p) => p.year === 2026 && (p.category === 'conference' || p.category === 'workshop')).length;
+const count2026Review = saailPubs.filter((p) => p.year === 2026 && p.category === 'preprint').length;
+const svgMaxYear = Math.max(count2025, count2026, 1);
+const barScale = (n: number) => Math.round((n / svgMaxYear) * 280);
 const countClinical = saailPubs.filter((p) =>
 	p.topics.some((t) => /medical|health|polyp/i.test(t))
 ).length;
@@ -207,6 +215,31 @@ const datasetAuditRows = [
 								<div class="bar-track"><div class="bar-fill" style={`width:${Math.round((countClinical / totalWorks) * 100)}%`}></div></div>
 							</div>
 						</div>
+					</div>
+					<div class="report-svg-box">
+						<div class="report-svg-head">
+							<h3>Research Output Trajectory (2025–2026)</h3>
+							<div class="report-svg-legend">
+								<span><i class="r-sw r-jour"></i> Journals ({countJournals})</span>
+								<span><i class="r-sw r-conf"></i> Conferences &amp; Workshops ({countConfWksp})</span>
+								<span><i class="r-sw r-rev"></i> Under Peer Review ({underReviewCount})</span>
+							</div>
+						</div>
+						<svg class="report-growth-svg" viewBox="0 0 560 96" role="img" aria-labelledby="repGrowthTitle repGrowthDesc">
+							<title id="repGrowthTitle">SAAIL Lab Yearly Research Output by Venue Tier</title>
+							<desc id="repGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences, {count2026Review} under peer review).</desc>
+							<text x="8" y="34" class="r-svg-yr">2025</text>
+							<rect x="64" y="16" width={barScale(count2025Journal)} height="22" rx="4" class="r-bar-jour" />
+							<rect x={64 + barScale(count2025Journal)} y="16" width={barScale(count2025Conf)} height="22" rx="4" class="r-bar-conf" />
+							{count2025Review > 0 && <rect x={64 + barScale(count2025Journal) + barScale(count2025Conf)} y="16" width={barScale(count2025Review)} height="22" rx="4" class="r-bar-rev" />}
+							<text x={72 + barScale(count2025)} y="32" class="r-svg-cnt">{count2025} works</text>
+
+							<text x="8" y="74" class="r-svg-yr">2026</text>
+							<rect x="64" y="56" width={barScale(count2026Journal)} height="22" rx="4" class="r-bar-jour" />
+							<rect x={64 + barScale(count2026Journal)} y="56" width={barScale(count2026Conf)} height="22" rx="4" class="r-bar-conf" />
+							{count2026Review > 0 && <rect x={64 + barScale(count2026Journal) + barScale(count2026Conf)} y="56" width={barScale(count2026Review)} height="22" rx="4" class="r-bar-rev" />}
+							<text x={72 + barScale(count2026)} y="72" class="r-svg-cnt">{count2026} works</text>
+						</svg>
 					</div>
 				</div>
 
@@ -544,13 +577,69 @@ const datasetAuditRows = [
 		}
 		:global(.page-eyebrow),
 		.block-kicker,
-		.snap-card strong {
+		.snap-card strong,
+		.edge-summary-box a,
+		.conf-list a {
 			color: #14532d !important;
 		}
-		.bar-fill {
-			background: #14532d !important;
+		.edge-summary-box a,
+		.conf-list a {
+			text-decoration: underline !important;
+		}
+		.bar-fill, .r-bar-jour, .r-bar-conf, .r-bar-rev {
 			-webkit-print-color-adjust: exact;
 			print-color-adjust: exact;
 		}
+		.bar-fill { background: #14532d !important; }
+		.report-svg-box { background: #ffffff !important; border-color: #d1d5db !important; }
+		.r-svg-yr, .report-svg-head h3 { color: #000000 !important; fill: #000000 !important; }
+		.r-svg-cnt, .report-svg-legend { color: #1f2937 !important; fill: #1f2937 !important; }
 	}
+	.report-svg-box {
+		margin-top: 1rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 0.9rem;
+		padding: 1rem 1.25rem;
+	}
+	.report-svg-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.5rem;
+	}
+	.report-svg-head h3 {
+		font-size: 0.84rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--accent-primary);
+		margin: 0;
+	}
+	.report-svg-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 1rem;
+		font-size: 0.78rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+	.r-sw {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		margin-right: 0.3rem;
+		vertical-align: middle;
+	}
+	.r-jour, .r-bar-jour { background: #14532d; fill: #14532d; }
+	.r-conf, .r-bar-conf { background: #15803d; fill: #15803d; }
+	.r-rev, .r-bar-rev { background: #d97706; fill: #d97706; }
+	:global([data-theme="dark"]) .r-jour, :global([data-theme="dark"]) .r-bar-jour { background: #22c55e; fill: #22c55e; }
+	:global([data-theme="dark"]) .r-conf, :global([data-theme="dark"]) .r-bar-conf { background: #4ade80; fill: #4ade80; }
+	:global([data-theme="dark"]) .r-rev, :global([data-theme="dark"]) .r-bar-rev { background: #f59e0b; fill: #f59e0b; }
+	.report-growth-svg { width: 100%; max-width: 560px; height: auto; display: block; }
+	.r-svg-yr { font-size: 13px; font-weight: 800; fill: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+	.r-svg-cnt { font-size: 12px; font-weight: 700; fill: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
 </style>

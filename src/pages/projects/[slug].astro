@@ -113,6 +113,35 @@ const { project } = Astro.props;
                     <p>Evaluates accurate grounding across local crop and commodity terminology such as <em>karafuu</em> (clove), <em>mpeta</em> (Grade IV defective buds), and <em>muhogo</em> (cassava).</p>
                   </div>
                 </div>
+
+                <div class="dira-comp-box" id="diraCompareBox">
+                  <div class="dira-comp-head">
+                    <div class="dira-domain-pills" role="group" aria-label="Select crop domain comparison sample">
+                      <button type="button" class="dira-pill is-active" data-dira-sample="karafuu" aria-pressed="true">Karafuu (ZSTC Cloves)</button>
+                      <button type="button" class="dira-pill" data-dira-sample="muhogo" aria-pressed="false">Muhogo (Cassava Field)</button>
+                      <button type="button" class="dira-pill" data-dira-sample="mwani" aria-pressed="false">Mwani (Coastal Seaweed)</button>
+                    </div>
+                    <button type="button" id="diraHighlightBtn" class="dira-hl-btn" aria-pressed="true">Highlight Markers</button>
+                  </div>
+
+                  <div class="dira-pair-grid">
+                    <div class="dira-card dira-native">
+                      <span class="dira-badge badge-ok">Authentic Coastal Kiunguja</span>
+                      <p id="diraNativeText" class="dira-sample-text">
+                        Kabla ya kupima daraja ya <mark class="hl-lex">karafuu</mark> kavu ghalani, mkaguzi hutenganisha kwanza makonyo na karafuu dhaifu za <mark class="hl-lex">mpeta</mark> ili mkulima alipwe haki yake.
+                      </p>
+                    </div>
+                    <div class="dira-card dira-mt">
+                      <span class="dira-badge badge-warn">Machine-Translated Translationese</span>
+                      <p id="diraMtText" class="dira-sample-text">
+                        Kabla ya kufanya tathmini ya ubora wa bidhaa ya karafuu kavu, ukaguzi wa awali <mark class="hl-calque">unaendeshwa na mfumo</mark> kutenga vipande vilivyoharibika kwa ajili ya malipo.
+                      </p>
+                    </div>
+                  </div>
+                  <p id="diraAuditNote" class="dira-audit-note">
+                    Diagnostic cue: Natural coastal inspector prose opens directly with active workflow verbs (hutenganisha) and commodity grades (mpeta), whereas translationese relies on abstract verbal-noun framing (kufanya tathmini ya ubora) and passive agentive clauses (unaendeshwa na mfumo).
+                  </p>
+                </div>
               </div>
 
               <div id="swPanelSplit" class="sw-panel" role="tabpanel" aria-labelledby="swTabSplit" hidden>
@@ -132,6 +161,11 @@ const { project } = Astro.props;
                   <p>
                     SAAIL Lab BS researchers pair Zanzibar editorial prose with spoken smallholder livelihood and crop diagnostic dialogues in Kiunguja. Community consent review is active; verified audio-text clips will be published directly in this panel upon completion of ethical clearance.
                   </p>
+                  <div class="dira-qa-schema" role="region" aria-label="Spoken QA release schema">
+                    <div><strong>Audio Format</strong><span>16 kHz Mono WAV / Ogg (Field-Verified)</span></div>
+                    <div><strong>Dialect Register</strong><span>Unguja &amp; Pemba Coastal Kiunguja</span></div>
+                    <div><strong>Release Gate</strong><span>Community Consent &amp; Ethics Clearance Active</span></div>
+                  </div>
                   <div class="sw-inline-links">
                     <a href="/datasets/#language" class="btn btn-secondary">Dataset Datasheet</a>
                     <a href="/people/" class="btn btn-secondary">Swahili NLP Team</a>
@@ -516,42 +550,219 @@ const { project } = Astro.props;
   }
   @media (max-width: 960px) {
     .proj-hero-grid, .proj-body-grid { grid-template-columns: minmax(0, 1fr); }
-    .sw-audit-grid { grid-template-columns: minmax(0, 1fr); }
+    .sw-audit-grid, .dira-pair-grid, .dira-qa-schema { grid-template-columns: minmax(0, 1fr); }
+  }
+  .dira-comp-box {
+    margin-top: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.85rem;
+    padding: 1rem;
+  }
+  .dira-comp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .dira-domain-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .dira-pill, .dira-hl-btn {
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dira-pill.is-active, .dira-hl-btn[aria-pressed="true"] {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+  }
+  :global([data-theme="dark"]) .dira-pill.is-active,
+  :global([data-theme="dark"]) .dira-hl-btn[aria-pressed="true"] { color: #062111; }
+  .dira-pair-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .dira-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.7rem;
+    padding: 0.9rem;
+  }
+  .dira-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+  }
+  .badge-ok { background: #ecfdf5; color: #14532d; }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  :global([data-theme="dark"]) .badge-ok { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+  :global([data-theme="dark"]) .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+  .dira-sample-text {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.58 !important;
+    color: var(--text-primary);
+  }
+  .dira-comp-box.no-hl mark {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+  :global(.hl-lex) {
+    background: #dcfce7;
+    color: #14532d;
+    padding: 0.04rem 0.25rem;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  :global(.hl-calque) {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.04rem 0.25rem;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  :global([data-theme="dark"] .hl-lex) { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+  :global([data-theme="dark"] .hl-calque) { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+  .dira-audit-note {
+    margin: 0.75rem 0 0 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    color: var(--text-muted);
+  }
+  .dira-qa-schema {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+  }
+  .dira-qa-schema div {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.8rem;
+  }
+  .dira-qa-schema strong {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-primary);
+    margin-bottom: 0.15rem;
+  }
+  .dira-qa-schema span {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    font-weight: 600;
   }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const tabs = Array.from(document.querySelectorAll('.sw-tab')) as HTMLButtonElement[];
-    if (!tabs.length) return;
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('data-sw-target');
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-          t.setAttribute('tabindex', active ? '0' : '-1');
-          const pid = t.getAttribute('data-sw-target');
-          const panel = pid ? document.getElementById(pid) : null;
-          if (panel) panel.hidden = !active;
+    if (tabs.length) {
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-sw-target');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            const pid = t.getAttribute('data-sw-target');
+            const panel = pid ? document.getElementById(pid) : null;
+            if (panel) panel.hidden = !active;
+          });
+          if (targetId) {
+            const activePanel = document.getElementById(targetId);
+            if (activePanel) activePanel.hidden = false;
+          }
         });
-        if (targetId) {
-          const activePanel = document.getElementById(targetId);
-          if (activePanel) activePanel.hidden = false;
+        tab.addEventListener('keydown', (e: KeyboardEvent) => {
+          let next: number | null = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next === null) return;
+          e.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+    }
+
+    const compBox = document.getElementById('diraCompareBox');
+    const pills = Array.from(document.querySelectorAll('.dira-pill')) as HTMLButtonElement[];
+    const hlBtn = document.getElementById('diraHighlightBtn') as HTMLButtonElement | null;
+    const natEl = document.getElementById('diraNativeText');
+    const mtEl = document.getElementById('diraMtText');
+    const noteEl = document.getElementById('diraAuditNote');
+    if (compBox && pills.length && natEl && mtEl && noteEl) {
+      const SAMPLES: Record<string, { natHtml: string; mtHtml: string; noteEn: string; noteSw: string }> = {
+        karafuu: {
+          natHtml: 'Kabla ya kupima daraja ya <mark class="hl-lex">karafuu</mark> kavu ghalani, mkaguzi hutenganisha kwanza makonyo na karafuu dhaifu za <mark class="hl-lex">mpeta</mark> ili mkulima alipwe haki yake.',
+          mtHtml: 'Kabla ya kufanya tathmini ya ubora wa bidhaa ya karafuu kavu, ukaguzi wa awali <mark class="hl-calque">unaendeshwa na mfumo</mark> kutenga vipande vilivyoharibika kwa ajili ya malipo.',
+          noteEn: 'Diagnostic cue: Natural coastal inspector prose opens directly with active workflow verbs (hutenganisha) and commodity grades (mpeta), whereas translationese relies on abstract verbal-noun framing (kufanya tathmini ya ubora) and passive agentive clauses (unaendeshwa na mfumo).',
+          noteSw: 'Kiashiria cha uchunguzi: Kiunguja asilia cha wakaguzi huanza moja kwa moja na vitenzi hai vya kazi (hutenganisha) na madaraja halisi ya karafuu (mpeta), ilhali tafsiri ya mashine hutegemea virai vizito (kufanya tathmini ya ubora) na kauli ya kutendwa (unaendeshwa na mfumo).'
+        },
+        muhogo: {
+          natHtml: 'Shambani wakulima huangalia kama majani ya <mark class="hl-lex">muhogo</mark> yamejikunja na kubadilika rangi mapema kwa dalili za <mark class="hl-lex">batobato</mark> kabla ya kung’oa shina.',
+          mtHtml: 'Katika mazingira ya kilimo cha shamba, wakulima <mark class="hl-calque">wanatakiwa kufanya ukaguzi wa</mark> majani ya muhogo yaliyoathiriwa na hali ya ugonjwa wa mosaic mapema.',
+          noteEn: 'Diagnostic cue: Spoken coastal usage names local symptoms directly (batobato), while translationese leaves untranslated loan phrases (ugonjwa wa mosaic) and stiff obligation calques.',
+          noteSw: 'Kiashiria: Matumizi asilia hutaja dalili za shambani moja kwa moja (batobato), ilhali tafsiri ya mashine huacha maneno ya Kiingereza (ugonjwa wa mosaic) na miundo migumu ya tafsiri sisisi.'
+        },
+        mwani: {
+          natHtml: 'Maji ya pwani yakipata joto kupita kiasi wakati wa bamvua dogo, kamba za <mark class="hl-lex">mwani</mark> hupauka haraka na kupatwa na <mark class="hl-lex">ugonjwa wa weupe</mark>.',
+          mtHtml: 'Wakati joto la uso wa bahari linapoongezeka kupita kiwango kinachotarajiwa, mimea ya baharini <mark class="hl-calque">hupitia mchakato wa kupoteza rangi</mark> katika kamba zake.',
+          noteEn: 'Diagnostic cue: Zanzibar coastal farmers pair tidal anchors (bamvua dogo) with concise active verbs (hupauka), contrasting sharply with literal calques (hupitia mchakato wa kupoteza rangi).',
+          noteSw: 'Kiashiria: Wakulima wa mwani Zanzibar hutumia maneno ya bahari kama bamvua dogo na vitenzi vifupi (hupauka), tofauti na tafsiri sisisi kama hupitia mchakato wa kupoteza rangi.'
         }
+      };
+      let activeKey = 'karafuu';
+      const renderSample = () => {
+        const s = SAMPLES[activeKey];
+        if (!s) return;
+        const isSw = document.documentElement.lang === 'sw';
+        natEl.innerHTML = s.natHtml;
+        mtEl.innerHTML = s.mtHtml;
+        noteEl.textContent = isSw ? s.noteSw : s.noteEn;
+      };
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          activeKey = p.getAttribute('data-dira-sample') || 'karafuu';
+          pills.forEach((x) => {
+            const on = x === p;
+            x.classList.toggle('is-active', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          renderSample();
+        });
       });
-      tab.addEventListener('keydown', (e: KeyboardEvent) => {
-        let next: number | null = null;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        if (next === null) return;
-        e.preventDefault();
-        tabs[next].focus();
-        tabs[next].click();
+      hlBtn?.addEventListener('click', () => {
+        const nextPressed = hlBtn.getAttribute('aria-pressed') !== 'true';
+        hlBtn.setAttribute('aria-pressed', String(nextPressed));
+        compBox.classList.toggle('no-hl', !nextPressed);
       });
-    });
+      window.addEventListener('saail:langchange', renderSample);
+    }
   });
 </script>

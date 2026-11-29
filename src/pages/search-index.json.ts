@@ -83,11 +83,11 @@ export const GET: APIRoute = () => {
 			keywords: 'calculator interactive mirage threshold p* cara-fm cei dfs edge readiness vikokotoo vifaa'
 		},
 		{
-			title: 'Dual ONNX Live Demo: Cloves & Cassava + CAM',
-			subtitle: 'Client-side MobileNetV3-Small WebAssembly inference, camera snap & visual saliency',
+			title: 'Dual ONNX Live Demo: Cloves, Cassava & CropGuardNet',
+			subtitle: 'Client-side MobileNetV3-Small WebAssembly inference, CropGuardNet (481.6K · 5.00 ms ONNX), camera snap & CAM',
 			category: 'Tool',
 			url: '/tools/#live-demo',
-			keywords: 'onnx wasm demo clove grading cassava disease cam saliency heatmap camera browser offline akili mnemba karafuu muhogo jaribio'
+			keywords: 'onnx wasm demo clove grading cassava disease cropguardnet 481.6k cam saliency heatmap camera browser offline akili mnemba karafuu muhogo jaribio'
 		},
 		{
 			title: 'AgriAI Bias Card & Dataset Audit Generator',
@@ -133,10 +133,24 @@ export const GET: APIRoute = () => {
 		},
 		{
 			title: 'Official Media & Press Kit',
-			subtitle: 'Approved lab/PI bios and downloadable high-res SAAIL Lab logos',
+			subtitle: 'Approved lab/PI bios, bilingual EN/SW share cards, and high-res SAAIL Lab logos',
 			category: 'Page',
 			url: '/resources/#media-kit',
-			keywords: 'media kit press logos crest portrait approved bio download habari nembo wasifu picha'
+			keywords: 'media kit press logos crest portrait approved bio share card download habari nembo wasifu picha'
+		},
+		{
+			title: 'SAAIL Lab 1-Page Print Fact Sheet',
+			subtitle: 'A4/Letter institutional summary: 4 pillars, ZSTC/CropGuard datasets & verified KPIs',
+			category: 'Page',
+			url: '/fact-sheet/',
+			keywords: 'fact sheet pdf print one page summary pillars grants partners zanzibar akili mnemba muhtasari maabara chapisha'
+		},
+		{
+			title: 'Prospective Student Eligibility & Track Matcher',
+			subtitle: 'Match MTech, BS, or Visiting Researcher track and generate a tailored draft email',
+			category: 'Page',
+			url: '/hiring/#track-matcher',
+			keywords: 'track matcher quiz mtech bs visiting researcher draft application apply fomu ya kujiunga masomo ushauri'
 		},
 		{
 			title: 'News, Awards & Lab Milestones',

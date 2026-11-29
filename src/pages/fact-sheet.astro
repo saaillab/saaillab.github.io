@@ -1,0 +1,399 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ModernHeader from '../components/ModernHeader.astro';
+import ModernFooter from '../components/ModernFooter.astro';
+import metrics from '../data/scholar-metrics.json';
+import { PUBLICATIONS } from '../data/publications';
+import { PROJECTS } from '../data/projects';
+
+const saailPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false);
+const totalWorks = saailPubs.length;
+const publishedCount = saailPubs.filter((p) => p.category !== 'preprint').length;
+const underReviewCount = saailPubs.filter((p) => p.category === 'preprint').length;
+const totalProjects = PROJECTS.length;
+---
+
+<Layout
+	title="1-Page Lab Fact Sheet | SAAIL Lab · IIT Madras Zanzibar"
+	description="Printable A4/Letter single-page institutional fact sheet summarizing SAAIL Lab research pillars, verified bibliometrics, open datasets, edge tools, and partners at IIT Madras Zanzibar."
+	canonical="https://saaillab.github.io/fact-sheet/"
+	ogImage="https://saaillab.github.io/images/media-kit/saail-share-card-en.png"
+>
+	<ModernHeader currentPage="resources" />
+
+	<main id="main-content" class="sheet-main">
+		<div class="container sheet-toolbar no-print">
+			<div class="toolbar-copy">
+				<span class="page-eyebrow" data-i18n="factsheet.eyebrow">Institutional Briefing</span>
+				<h1 data-i18n="factsheet.page_title">SAAIL Lab 1-Page Print Fact Sheet</h1>
+			</div>
+			<div class="toolbar-actions">
+				<a href="/resources/#media-kit" class="btn btn-secondary" data-i18n="factsheet.back_btn">Back to Media Kit</a>
+				<button type="button" id="printFactSheetBtn" class="btn btn-primary" data-i18n="factsheet.print_btn">Print / Save 1-Page PDF</button>
+			</div>
+		</div>
+
+		<div class="container sheet-shell">
+			<article class="fact-paper" aria-label="SAAIL Lab single-page institutional fact sheet">
+				<header class="fp-header">
+					<div class="fp-brand">
+						<img src="/images/logo/saail-crest.png" alt="SAAIL Lab crest" width="54" height="54" class="fp-crest" />
+						<div>
+							<p class="fp-kicker" data-i18n="factsheet.kicker">IIT MADRAS ZANZIBAR · SCHOOL OF ENGINEERING &amp; SCIENCE</p>
+							<h2>Sustainable AI for Agriculture and Intelligent Livelihoods (SAAIL Lab)</h2>
+							<p class="fp-sub" data-i18n="factsheet.sub">Resource-efficient vision, Kiunguja Swahili provenance, deployment gap audits, and clinical machine learning built for East Africa.</p>
+						</div>
+					</div>
+					<div class="fp-contact-box">
+						<p><strong>Principal Investigator:</strong> Innocent Nyalala</p>
+						<p><strong>Location:</strong> Room 105, Bweleo, Zanzibar</p>
+						<p><strong>Email:</strong> innocent@iitmz.ac.in · saail_lab@iitmz.ac.in</p>
+						<p><strong>Web:</strong> https://saaillab.github.io/</p>
+					</div>
+				</header>
+
+				<section class="fp-kpi-row" aria-label="Verified laboratory metrics">
+					<div class="fp-kpi">
+						<span class="kpi-num">{totalWorks}</span>
+						<span class="kpi-lbl" data-i18n="factsheet.kpi_papers">SAAIL Lab Works ({publishedCount} Published · {underReviewCount} Under Review)</span>
+					</div>
+					<div class="fp-kpi">
+						<span class="kpi-num">{metrics.citations.toLocaleString('en-US')}</span>
+						<span class="kpi-lbl" data-i18n="factsheet.kpi_cites">PI Google Scholar Citations (Updated {metrics.updatedAt})</span>
+					</div>
+					<div class="fp-kpi">
+						<span class="kpi-num">h-{metrics.hIndex} · i10-{metrics.i10Index}</span>
+						<span class="kpi-lbl" data-i18n="factsheet.kpi_impact">Verified Citation Indices (Researcher Profile)</span>
+					</div>
+					<div class="fp-kpi">
+						<span class="kpi-num">{totalProjects} Programs · 15+</span>
+						<span class="kpi-lbl" data-i18n="factsheet.kpi_team">5 PhD · 3 MTech · 3 BS · 4 MTech Alumni</span>
+					</div>
+				</section>
+
+				<div class="fp-cols">
+					<section class="fp-block">
+						<h3 data-i18n="factsheet.sec_pillars">Four Core Research Pillars</h3>
+						<ul class="fp-list">
+							<li>
+								<strong>1. Agricultural &amp; Coastal Computer Vision:</strong> Lot-aware clove grading (<code>ZSTC-Clove-V1</code> 5,298 images; <code>CLOVES-4603</code>) and cross-crop disease triage (<code>CropGuardNet</code> 481.6K params, 5.00 ms ONNX latency).
+							</li>
+							<li>
+								<strong>2. Swahili NLP &amp; Coastal Provenance:</strong> Native Zanzibar Kiunguja corpus auditing translationese calques and spoken QA under the <em>Dira</em> provenance protocol.
+							</li>
+							<li>
+								<strong>3. Responsible AI &amp; Deployment Audits:</strong> Closed-form bias mirages (<code>DGS-Bench</code>, DLI 2026 Best Poster), <code>CARA-FM</code> cultural adaptation (PMLR 2026, DLI 2025 Best Poster), and East African policy harmonization (Oxford TAIS 2026, AAAI 2026).
+							</li>
+							<li>
+								<strong>4. Maternal &amp; Clinical Machine Learning:</strong> Explainable preterm birth prediction workflows on Pemba maternal biomarkers (CPHK Pemba) and boundary-aware clinical segmentation (<code>BAFNet</code>, ESWA 2025).
+							</li>
+						</ul>
+					</section>
+
+					<section class="fp-block">
+						<h3 data-i18n="factsheet.sec_assets">Open Benchmarks, Edge Apps &amp; Recognition</h3>
+						<ul class="fp-list">
+							<li>
+								<strong>Offline Edge Inference:</strong> Dual browser WebAssembly ONNX demos at <code>/tools/#live-demo</code> (ZSTC clove grading and cassava disease triage), paired with the <code>CropGuardNet</code> peer-review checkpoint summary and Flutter INT8 mobile field builds (<code>Ubora-AI</code>, Maize TFLite).
+							</li>
+							<li>
+								<strong>Diagnostic Frameworks:</strong> Public <code>DGS-Bench</code> closed-form p* mirage calculator, <code>CARA-FM</code> equity scorer, and 5-dimension <code>AgriAI Bias Card</code> exporter.
+							</li>
+							<li>
+								<strong>Competitive Recognition:</strong> 2x Deep Learning Indaba Best Poster Awards (2025 &amp; 2026), AI4EAC 2026 Competitive Travel Grant ($980), CVPR 2026 V4A, ICLR 2026 Trustworthy AI, and peer-reviewed venues (Elsevier Q1 COMPAG and ESWA; Wiley/ETRI Q2).
+							</li>
+						</ul>
+					</section>
+				</div>
+
+				<div class="fp-bottom-grid">
+					<section class="fp-block fp-compact">
+						<h3 data-i18n="factsheet.sec_partners">Institutional &amp; Academic Collaborators</h3>
+						<p class="fp-prose">
+							Indian Institute of Technology Madras (Wadhwani School of Data Science and AI, Chennai), Zanzibar State Trading Corporation (ZSTC), Center for Public Health Kinetics (CPHK, Pemba), Penn State University, Columbia University, Deakin University, University of Cambridge, University of Salford, University of Oxford, and Nanjing Agricultural University.
+						</p>
+					</section>
+					<section class="fp-block fp-compact">
+						<h3 data-i18n="factsheet.sec_join">Prospective Students &amp; Collaborations</h3>
+						<p class="fp-prose" data-i18n="factsheet.join_copy">
+							MTech Data Science &amp; AI thesis openings, BS undergraduate research tracks, and international visiting collaborations are open. Review projects at saaillab.github.io/projects/ or generate a custom application draft via /hiring/#track-matcher.
+						</p>
+					</section>
+				</div>
+
+				<footer class="fp-footer">
+					<span>SAAIL Lab · School of Engineering &amp; Science · IIT Madras Zanzibar</span>
+					<span>https://saaillab.github.io/fact-sheet/ · Metrics Snapshot {metrics.updatedAt}</span>
+				</footer>
+			</article>
+		</div>
+	</main>
+
+	<ModernFooter />
+</Layout>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const btn = document.getElementById('printFactSheetBtn');
+		btn?.addEventListener('click', () => window.print());
+	});
+</script>
+
+<style>
+	.sheet-main {
+		padding-bottom: 4.5rem;
+	}
+	.sheet-toolbar {
+		padding-top: 2.5rem;
+		padding-bottom: 1.5rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+	}
+	.toolbar-copy h1 {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		color: var(--text-primary);
+		margin: 0.25rem 0 0;
+	}
+	.toolbar-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+	.sheet-shell {
+		margin-top: 0.5rem;
+	}
+	.fact-paper {
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 1rem;
+		padding: 2rem 2.2rem;
+		box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+		display: flex;
+		flex-direction: column;
+		gap: 1.35rem;
+	}
+	.fp-header {
+		display: grid;
+		grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+		gap: 1.25rem;
+		align-items: start;
+		padding-bottom: 1.1rem;
+		border-bottom: 2px solid var(--accent-primary);
+	}
+	.fp-brand {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.95rem;
+	}
+	.fp-crest {
+		border-radius: 50%;
+		background: #ffffff;
+		border: 1px solid var(--border-color);
+		padding: 2px;
+		flex-shrink: 0;
+	}
+	.fp-kicker {
+		margin: 0 0 0.2rem;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		color: var(--accent-primary);
+	}
+	.fp-brand h2 {
+		margin: 0 0 0.3rem;
+		font-size: 1.24rem;
+		line-height: 1.28;
+		color: var(--text-primary);
+	}
+	.fp-sub {
+		margin: 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+	.fp-contact-box {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		padding: 0.8rem 0.95rem;
+		font-size: 0.8rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+	.fp-contact-box p {
+		margin: 0;
+	}
+	.fp-contact-box strong {
+		color: var(--text-primary);
+	}
+	.fp-kpi-row {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.85rem;
+	}
+	.fp-kpi {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		padding: 0.85rem 0.95rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.kpi-num {
+		font-size: 1.28rem;
+		font-weight: 800;
+		color: var(--accent-primary);
+		line-height: 1.15;
+	}
+	.kpi-lbl {
+		font-size: 0.76rem;
+		line-height: 1.38;
+		color: var(--text-secondary);
+	}
+	.fp-cols,
+	.fp-bottom-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.35rem;
+	}
+	.fp-block h3 {
+		font-size: 0.98rem;
+		color: var(--accent-primary);
+		margin: 0 0 0.5rem;
+		padding-bottom: 0.3rem;
+		border-bottom: 1px solid var(--border-color);
+	}
+	.fp-list {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		font-size: 0.85rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+	.fp-list strong {
+		color: var(--text-primary);
+	}
+	.fp-list code,
+	.fp-prose code {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.78rem;
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+		padding: 0.05rem 0.3rem;
+		border-radius: 4px;
+	}
+	.fp-prose {
+		margin: 0;
+		font-size: 0.84rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+	.fp-footer {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--border-color);
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.72rem;
+		color: var(--text-muted);
+	}
+
+	@media (max-width: 860px) {
+		.fact-paper {
+			padding: 1.35rem 1.15rem;
+		}
+		.fp-header,
+		.fp-cols,
+		.fp-bottom-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.fp-kpi-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 480px) {
+		.fp-kpi-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media print {
+		@page {
+			size: A4 portrait;
+			margin: 10mm;
+		}
+		:global(body) {
+			background: #ffffff !important;
+			color: #000000 !important;
+		}
+		:global(header),
+		:global(footer.modern-footer),
+		:global(.back-to-top),
+		.no-print {
+			display: none !important;
+		}
+		.sheet-main {
+			padding: 0 !important;
+		}
+		.sheet-shell {
+			margin: 0 !important;
+			max-width: 100% !important;
+			padding: 0 !important;
+		}
+		.fact-paper {
+			background: #ffffff !important;
+			color: #0f172a !important;
+			border: none !important;
+			box-shadow: none !important;
+			padding: 0 !important;
+			gap: 0.85rem !important;
+		}
+		.fp-header {
+			border-bottom-color: #14532d !important;
+			padding-bottom: 0.7rem !important;
+		}
+		.fp-brand h2,
+		.fp-contact-box strong,
+		.fp-list strong {
+			color: #0f172a !important;
+		}
+		.fp-kicker,
+		.kpi-num,
+		.fp-block h3 {
+			color: #14532d !important;
+		}
+		.fp-sub,
+		.fp-contact-box,
+		.kpi-lbl,
+		.fp-list,
+		.fp-prose,
+		.fp-footer {
+			color: #334155 !important;
+		}
+		.fp-contact-box,
+		.fp-kpi,
+		.fp-list code,
+		.fp-prose code {
+			background: #f8fafc !important;
+			border-color: #cbd5e1 !important;
+			color: #0f172a !important;
+		}
+		.fp-header,
+		.fp-kpi-row,
+		.fp-block,
+		.fp-footer {
+			break-inside: avoid;
+			page-break-inside: avoid;
+		}
+	}
+</style>

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'saail-lab-v5';
+const CACHE_NAME = 'saail-lab-v6';
 const CORE_SHELL = [
   '/',
   '/tools/',
   '/datasets/',
   '/publications/',
   '/annual-report/',
+  '/fact-sheet/',
   '/news/',
   '/collaborations/',
   '/resources/',
@@ -45,6 +46,8 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/search-index.json' ||
     url.pathname.startsWith('/vendor/') ||
     url.pathname.startsWith('/images/demo/') ||
+    url.pathname.startsWith('/images/gallery/') ||
+    url.pathname.startsWith('/images/media-kit/') ||
     url.pathname.startsWith('/_astro/')
   ) {
     event.respondWith(

@@ -4,7 +4,7 @@ import ModernHeader from '../components/ModernHeader.astro';
 import ModernFooter from '../components/ModernFooter.astro';
 import metrics from '../data/scholar-metrics.json';
 import { PUBLICATIONS } from '../data/publications';
-import { publicationToRis } from '../utils/citations';
+import { publicationToRis, publicationToIeee, publicationToPlainText } from '../utils/citations';
 
 const saailPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false).sort((a, b) => {
 	if (a.slug === 'cropguardnet') return -1;
@@ -20,6 +20,16 @@ const count2026 = saailPubs.filter((p) => p.year === 2026).length;
 const count2025 = saailPubs.filter((p) => p.year === 2025).length;
 const countJournals = saailPubs.filter((p) => p.category === 'journal').length;
 const countConfWksp = saailPubs.filter((p) => p.category === 'conference' || p.category === 'workshop').length;
+
+// Year x Venue breakdown for the accessible SVG growth chart
+const count2025Journal = saailPubs.filter((p) => p.year === 2025 && p.category === 'journal').length;
+const count2025Conf = saailPubs.filter((p) => p.year === 2025 && (p.category === 'conference' || p.category === 'workshop')).length;
+const count2025Review = saailPubs.filter((p) => p.year === 2025 && p.category === 'preprint').length;
+const count2026Journal = saailPubs.filter((p) => p.year === 2026 && p.category === 'journal').length;
+const count2026Conf = saailPubs.filter((p) => p.year === 2026 && (p.category === 'conference' || p.category === 'workshop')).length;
+const count2026Review = saailPubs.filter((p) => p.year === 2026 && p.category === 'preprint').length;
+const svgMaxYear = Math.max(count2025, count2026, 1);
+const barScale = (n: number) => Math.round((n / svgMaxYear) * 280);
 const countClinical = saailPubs.filter((p) =>
 	p.topics.some((t) => /medical|health|polyp/i.test(t))
 ).length;
@@ -107,6 +117,32 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 							<div class="ana-track"><div class="ana-fill" style={`width:${Math.round((countClinical / totalWorks) * 100)}%`}></div></div>
 						</div>
 					</div>
+				</div>
+
+				<div class="ana-timeline-card">
+					<div class="ana-timeline-head">
+						<h3>Research Output Trajectory (2025–2026)</h3>
+						<div class="ana-legend">
+							<span><i class="lg-swatch sw-jour"></i> Journals ({countJournals})</span>
+							<span><i class="lg-swatch sw-conf"></i> Conferences &amp; Workshops ({countConfWksp})</span>
+							<span><i class="lg-swatch sw-rev"></i> Under Peer Review ({underReviewCount})</span>
+						</div>
+					</div>
+					<svg class="pub-growth-svg" viewBox="0 0 560 96" role="img" aria-labelledby="pubGrowthTitle pubGrowthDesc">
+						<title id="pubGrowthTitle">SAAIL Lab Yearly Research Output by Venue Tier</title>
+						<desc id="pubGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences, {count2026Review} under peer review).</desc>
+						<text x="8" y="34" class="svg-yr-lbl">2025</text>
+						<rect x="64" y="16" width={barScale(count2025Journal)} height="22" rx="4" class="svg-bar-jour" />
+						<rect x={64 + barScale(count2025Journal)} y="16" width={barScale(count2025Conf)} height="22" rx="4" class="svg-bar-conf" />
+						{count2025Review > 0 && <rect x={64 + barScale(count2025Journal) + barScale(count2025Conf)} y="16" width={barScale(count2025Review)} height="22" rx="4" class="svg-bar-rev" />}
+						<text x={72 + barScale(count2025)} y="32" class="svg-cnt-lbl">{count2025} works</text>
+
+						<text x="8" y="74" class="svg-yr-lbl">2026</text>
+						<rect x="64" y="56" width={barScale(count2026Journal)} height="22" rx="4" class="svg-bar-jour" />
+						<rect x={64 + barScale(count2026Journal)} y="56" width={barScale(count2026Conf)} height="22" rx="4" class="svg-bar-conf" />
+						{count2026Review > 0 && <rect x={64 + barScale(count2026Journal) + barScale(count2026Conf)} y="56" width={barScale(count2026Review)} height="22" rx="4" class="svg-bar-rev" />}
+						<text x={72 + barScale(count2026)} y="72" class="svg-cnt-lbl">{count2026} works</text>
+					</svg>
 				</div>
 
 				<div class="controls-bar">
@@ -236,15 +272,21 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 
 								<div id={`bib-${pub.slug}`} class="bib-drawer" hidden>
 									<div class="bib-drawer-top">
-										<span>BibTeX &amp; Reference Export</span>
+										<div class="cite-fmt-tabs" role="tablist" aria-label="Select citation format">
+											<button type="button" role="tab" id={`tab-bib-${pub.slug}`} aria-selected="true" aria-controls={`bibpre-${pub.slug}`} tabindex="0" class="cite-fmt-tab is-active" data-cite-fmt="bib" data-target-slug={pub.slug}>BibTeX</button>
+											<button type="button" role="tab" id={`tab-ris-${pub.slug}`} aria-selected="false" aria-controls={`ris-${pub.slug}`} tabindex="-1" class="cite-fmt-tab" data-cite-fmt="ris" data-target-slug={pub.slug}>RIS</button>
+											<button type="button" role="tab" id={`tab-ieee-${pub.slug}`} aria-selected="false" aria-controls={`ieee-${pub.slug}`} tabindex="-1" class="cite-fmt-tab" data-cite-fmt="ieee" data-target-slug={pub.slug}>IEEE</button>
+											<button type="button" role="tab" id={`tab-plain-${pub.slug}`} aria-selected="false" aria-controls={`plain-${pub.slug}`} tabindex="-1" class="cite-fmt-tab" data-cite-fmt="plain" data-target-slug={pub.slug}>Plain Text</button>
+										</div>
 										<div class="bib-drawer-actions">
-											<button type="button" class="copy-bib-inline" data-orig-label="Copy" data-bib-code={`code-${pub.slug}`}>Copy</button>
-											<button type="button" class="copy-ris-inline" data-orig-label="Copy RIS" data-ris-code={`ris-${pub.slug}`}>Copy RIS</button>
+											<button type="button" class="drawer-copy-active-btn" data-orig-label="Copy Active Citation" data-target-slug={pub.slug}>Copy Active Citation</button>
 											<button type="button" class="download-bib-btn drawer-action-btn" data-slug={pub.slug} data-bib-code={`code-${pub.slug}`}>Download .bib</button>
 										</div>
 									</div>
-									<pre><code id={`code-${pub.slug}`}>{pub.bibtex}</code></pre>
-									<pre id={`ris-${pub.slug}`} hidden>{publicationToRis(pub)}</pre>
+									<pre id={`bibpre-${pub.slug}`} role="tabpanel" aria-labelledby={`tab-bib-${pub.slug}`}><code id={`code-${pub.slug}`}>{pub.bibtex}</code></pre>
+									<pre id={`ris-${pub.slug}`} role="tabpanel" aria-labelledby={`tab-ris-${pub.slug}`} hidden><code id={`riscode-${pub.slug}`}>{publicationToRis(pub)}</code></pre>
+									<pre id={`ieee-${pub.slug}`} role="tabpanel" aria-labelledby={`tab-ieee-${pub.slug}`} hidden><code id={`ieeecode-${pub.slug}`}>{publicationToIeee(pub)}</code></pre>
+									<pre id={`plain-${pub.slug}`} role="tabpanel" aria-labelledby={`tab-plain-${pub.slug}`} hidden><code id={`plaincode-${pub.slug}`}>{publicationToPlainText(pub)}</code></pre>
 								</div>
 							</article>
 						);
@@ -387,21 +429,41 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 			syncUrlState();
 		}
 
-		window.addEventListener('saail:langchange', () => {
-			applyFilter();
+		function syncPubActionLocale() {
 			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
 			const isSw = document.documentElement.lang === 'sw';
-			document.querySelectorAll('.copy-bib-inline, .copy-ris-inline').forEach((b) => {
+			document.querySelectorAll('.copy-bib-inline, .copy-ris-inline, .drawer-copy-active-btn').forEach((b) => {
 				const orig = b.getAttribute('data-orig-label') || 'Copy';
 				b.textContent = tFn(orig);
 			});
+			document.querySelectorAll('.download-bib-btn').forEach((b) => {
+				b.textContent = tFn('Download .bib');
+			});
+			document.querySelectorAll('.bib-toggle-btn').forEach((b) => {
+				const expanded = b.getAttribute('aria-expanded') === 'true';
+				b.textContent = expanded ? (isSw ? 'Ficha' : 'Hide') : tFn('Preview');
+			});
+			document.querySelectorAll('.cite-fmt-tabs').forEach((tl) => {
+				tl.setAttribute('aria-label', isSw ? 'Chagua muundo wa nukuu' : 'Select citation format');
+				const plainTab = tl.querySelector('[data-cite-fmt="plain"]');
+				if (plainTab) plainTab.textContent = tFn('Plain Text');
+			});
 			if (copyFilterUrlBtn) copyFilterUrlBtn.textContent = tFn('Copy Filter Link');
+			const allBibBtn = document.getElementById('downloadAllBibBtn');
+			const allRisBtn = document.getElementById('downloadAllRisBtn');
+			if (allBibBtn) allBibBtn.textContent = tFn('Download All 20 (.bib)');
+			if (allRisBtn) allRisBtn.textContent = tFn('Download All 20 (.ris)');
 			document.querySelector('.filter-tabs')?.setAttribute(
 				'aria-label',
 				isSw ? 'Chuja machapisho ya SAAIL Lab' : 'Filter SAAIL Lab publications'
 			);
 			searchInput?.setAttribute('aria-label', isSw ? 'Tafuta machapisho ya SAAIL Lab' : 'Search SAAIL Lab publications');
 			sortSelect?.setAttribute('aria-label', isSw ? 'Panga machapisho ya SAAIL Lab' : 'Sort SAAIL Lab publications');
+		}
+
+		window.addEventListener('saail:langchange', () => {
+			applyFilter();
+			syncPubActionLocale();
 		});
 
 		tabs.forEach((tab, idx) => {
@@ -478,6 +540,98 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				if (drawer) {
 					drawer.hidden = !drawer.hidden;
 					btn.setAttribute('aria-expanded', String(!drawer.hidden));
+					const isSw = document.documentElement.lang === 'sw';
+					const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+					btn.textContent = !drawer.hidden ? (isSw ? 'Ficha' : 'Hide') : tFn('Preview');
+				}
+			});
+		});
+
+		function activateCiteTab(tab: Element) {
+			const fmt = tab.getAttribute('data-cite-fmt') || 'bib';
+			const slug = tab.getAttribute('data-target-slug') || '';
+			const drawer = document.getElementById(`bib-${slug}`);
+			if (!drawer) return;
+			drawer.querySelectorAll('.cite-fmt-tab').forEach((t) => {
+				const active = t === tab;
+				t.classList.toggle('is-active', active);
+				t.setAttribute('aria-selected', String(active));
+				t.setAttribute('tabindex', active ? '0' : '-1');
+			});
+			drawer.setAttribute('data-active-fmt', fmt);
+			const bibPre = document.getElementById(`bibpre-${slug}`);
+			const risPre = document.getElementById(`ris-${slug}`);
+			const ieeePre = document.getElementById(`ieee-${slug}`);
+			const plainPre = document.getElementById(`plain-${slug}`);
+			if (bibPre) bibPre.hidden = fmt !== 'bib';
+			if (risPre) risPre.hidden = fmt !== 'ris';
+			if (ieeePre) ieeePre.hidden = fmt !== 'ieee';
+			if (plainPre) plainPre.hidden = fmt !== 'plain';
+		}
+
+		document.querySelectorAll('.cite-fmt-tabs').forEach((tabList) => {
+			const fmtTabs = Array.from(tabList.querySelectorAll('.cite-fmt-tab')) as HTMLButtonElement[];
+			fmtTabs.forEach((tab, idx) => {
+				tab.addEventListener('click', () => activateCiteTab(tab));
+				tab.addEventListener('keydown', (e: Event) => {
+					const ke = e as KeyboardEvent;
+					let nextIdx: number | null = null;
+					if (ke.key === 'ArrowRight') nextIdx = (idx + 1) % fmtTabs.length;
+					else if (ke.key === 'ArrowLeft') nextIdx = (idx - 1 + fmtTabs.length) % fmtTabs.length;
+					else if (ke.key === 'Home') nextIdx = 0;
+					else if (ke.key === 'End') nextIdx = fmtTabs.length - 1;
+					if (nextIdx === null) return;
+					ke.preventDefault();
+					fmtTabs[nextIdx].focus();
+					activateCiteTab(fmtTabs[nextIdx]);
+				});
+			});
+		});
+
+		document.querySelectorAll('.drawer-copy-active-btn').forEach((btn) => {
+			btn.addEventListener('click', async () => {
+				const slug = btn.getAttribute('data-target-slug') || '';
+				const drawer = document.getElementById(`bib-${slug}`);
+				const fmt = drawer?.getAttribute('data-active-fmt') || 'bib';
+				const codeId =
+					fmt === 'ris'
+						? `riscode-${slug}`
+						: fmt === 'ieee'
+							? `ieeecode-${slug}`
+							: fmt === 'plain'
+								? `plaincode-${slug}`
+								: `code-${slug}`;
+				const txt = document.getElementById(codeId)?.textContent?.trim() || '';
+				if (!txt) return;
+				let copied = false;
+				try {
+					await navigator.clipboard.writeText(txt);
+					copied = true;
+				} catch (_err) {
+					const area = document.createElement('textarea');
+					area.value = txt;
+					area.style.position = 'fixed';
+					area.style.opacity = '0';
+					document.body.appendChild(area);
+					area.select();
+					try { copied = document.execCommand('copy'); } catch (_e2) {}
+					document.body.removeChild(area);
+				}
+				if (copied) {
+					const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+					const isSw = document.documentElement.lang === 'sw';
+					const origKey = btn.getAttribute('data-orig-label') || 'Copy Active Citation';
+					btn.textContent = tFn('Copied!');
+					const liveEl = document.getElementById('saailLiveStatus');
+					if (liveEl) {
+						liveEl.textContent = '';
+						requestAnimationFrame(() => {
+							liveEl.textContent = isSw
+								? `Nukuu ya ${fmt.toUpperCase()} imenakiliwa.`
+								: `${fmt.toUpperCase()} citation copied to clipboard.`;
+						});
+					}
+					setTimeout(() => { btn.textContent = tFn(origKey); }, 1600);
 				}
 			});
 		});
@@ -803,6 +957,7 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 	}
 	.bib-drawer .copy-bib-inline,
 	.bib-drawer .copy-ris-inline,
+	.drawer-copy-active-btn,
 	.drawer-action-btn {
 		padding: 0.25rem 0.65rem;
 		border-radius: 6px;
@@ -814,6 +969,80 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 		font-size: 0.75rem;
 		cursor: pointer;
 	}
+	.cite-fmt-tabs {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+	.cite-fmt-tab {
+		padding: 0.22rem 0.58rem;
+		border-radius: 6px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		color: var(--text-secondary);
+		font-family: inherit;
+		font-size: 0.74rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.cite-fmt-tab.is-active {
+		background: var(--accent-primary);
+		border-color: var(--accent-primary);
+		color: #ffffff;
+	}
+	:global([data-theme="dark"]) .cite-fmt-tab.is-active { color: #062111; }
+	.ana-timeline-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 0.9rem;
+		padding: 1rem 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+	.ana-timeline-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.55rem;
+	}
+	.ana-timeline-head h3 {
+		font-size: 0.84rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--accent-primary);
+		margin: 0;
+	}
+	.ana-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 1rem;
+		font-size: 0.78rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+	.lg-swatch {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		margin-right: 0.3rem;
+		vertical-align: middle;
+	}
+	.sw-jour, .svg-bar-jour { background: #14532d; fill: #14532d; }
+	.sw-conf, .svg-bar-conf { background: #15803d; fill: #15803d; }
+	.sw-rev, .svg-bar-rev { background: #d97706; fill: #d97706; }
+	:global([data-theme="dark"]) .sw-jour, :global([data-theme="dark"]) .svg-bar-jour { background: #22c55e; fill: #22c55e; }
+	:global([data-theme="dark"]) .sw-conf, :global([data-theme="dark"]) .svg-bar-conf { background: #4ade80; fill: #4ade80; }
+	:global([data-theme="dark"]) .sw-rev, :global([data-theme="dark"]) .svg-bar-rev { background: #f59e0b; fill: #f59e0b; }
+	.pub-growth-svg {
+		width: 100%;
+		max-width: 560px;
+		height: auto;
+		display: block;
+	}
+	.svg-yr-lbl { font-size: 13px; font-weight: 800; fill: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+	.svg-cnt-lbl { font-size: 12px; font-weight: 700; fill: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
 	.bib-drawer .copy-bib-inline:hover,
 	.bib-drawer .copy-ris-inline:hover,
 	.drawer-action-btn:hover {

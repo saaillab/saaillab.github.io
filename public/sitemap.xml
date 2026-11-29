@@ -429,4 +429,14 @@
       <image:caption>ZSTC-Clove-V1 Feasibility Study (AI4EAC 2026) | SAAIL Lab · IIT Madras Zanzibar</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://saaillab.github.io/fact-sheet/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://saaillab.github.io/images/media-kit/saail-share-card-en.png</image:loc>
+      <image:caption>SAAIL Lab 1-Page Print Fact Sheet | IIT Madras Zanzibar</image:caption>
+    </image:image>
+  </url>
 </urlset>

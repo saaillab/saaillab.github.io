@@ -250,6 +250,30 @@ import ModernFooter from '../components/ModernFooter.astro';
 								<a href="/images/people/innocent-nyalala-saail-lab-zanzibar.jpg" download="innocent-nyalala-portrait.jpg" class="row-link">Download JPG</a>
 							</div>
 						</div>
+						<div class="media-asset-card">
+							<img src="/images/media-kit/saail-share-card-en.png" alt="SAAIL Lab English social share card (1200x630)" width="96" height="50" class="media-thumb media-wide" />
+							<div>
+								<h3>Social Share Card (EN)</h3>
+								<p>1200 x 630 PNG · Verified Lab KPIs</p>
+								<a href="/images/media-kit/saail-share-card-en.png" download="saail-lab-share-card-en.png" class="row-link">Download EN PNG</a>
+							</div>
+						</div>
+						<div class="media-asset-card">
+							<img src="/images/media-kit/saail-share-card-sw.png" alt="Kadi ya Taarifa ya Maabara ya SAAIL kwa Kiswahili (1200x630)" width="96" height="50" class="media-thumb media-wide" />
+							<div>
+								<h3>Social Share Card (SW)</h3>
+								<p>1200 x 630 PNG · Akili Mnemba</p>
+								<a href="/images/media-kit/saail-share-card-sw.png" download="saail-lab-share-card-sw.png" class="row-link">Download SW PNG</a>
+							</div>
+						</div>
+						<div class="media-asset-card">
+							<img src="/images/logo/saail-crest.png" alt="SAAIL Lab 1-Page Fact Sheet print emblem" width="68" height="68" class="media-thumb" />
+							<div>
+								<h3>1-Page Lab Fact Sheet</h3>
+								<p>A4/Letter print PDF briefing</p>
+								<a href="/fact-sheet/" class="row-link">Open Print Sheet &rarr;</a>
+							</div>
+						</div>
 					</div>
 
 					<div class="bio-copy-grid">
@@ -303,16 +327,29 @@ import ModernFooter from '../components/ModernFooter.astro';
 					document.body.removeChild(area);
 				}
 				if (ok) {
-					btn.textContent = 'Copied!';
+					const isSw = document.documentElement.lang === 'sw' || document.documentElement.getAttribute('data-lang') === 'sw';
+					btn.textContent = isSw ? 'Imenakiliwa!' : 'Copied!';
 					const liveEl = document.getElementById('saailLiveStatus');
 					if (liveEl) {
 						liveEl.textContent = '';
-						requestAnimationFrame(() => { liveEl.textContent = 'Biography text copied to clipboard.'; });
+						requestAnimationFrame(() => { liveEl.textContent = isSw ? 'Wasifu umenakiliwa.' : 'Biography text copied to clipboard.'; });
 					}
-					setTimeout(() => { btn.textContent = 'Copy Bio'; }, 1600);
+					setTimeout(() => {
+						const swNow = document.documentElement.lang === 'sw' || document.documentElement.getAttribute('data-lang') === 'sw';
+						btn.textContent = swNow ? 'Nakili Wasifu' : 'Copy Bio';
+					}, 1600);
 				}
 			});
 		});
+
+		const syncBioBtns = () => {
+			const isSw = document.documentElement.lang === 'sw' || document.documentElement.getAttribute('data-lang') === 'sw';
+			document.querySelectorAll('.copy-bio-btn').forEach((b) => {
+				b.textContent = isSw ? 'Nakili Wasifu' : 'Copy Bio';
+			});
+		};
+		syncBioBtns();
+		window.addEventListener('saail:langchange', syncBioBtns);
 	});
 </script>
 
@@ -513,6 +550,16 @@ import ModernFooter from '../components/ModernFooter.astro';
 		}
 		.row-tag {
 			width: fit-content;
+		}
+	}
+	@media (max-width: 480px) {
+		.media-asset-card {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.media-asset-card .row-link {
+			white-space: normal;
+			word-break: break-word;
 		}
 	}
 </style>

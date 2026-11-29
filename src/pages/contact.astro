@@ -271,15 +271,37 @@ import ModernFooter from '../components/ModernFooter.astro';
 		});
 
 		copyBtn?.addEventListener('click', async function () {
+			let ok = false;
 			try {
 				await navigator.clipboard.writeText(LAB_EMAIL);
-				showBanner(true, 'copied');
+				ok = true;
 			} catch (_e) {
-				showBanner(true, 'inbox');
+				const area = document.createElement('textarea');
+				area.value = LAB_EMAIL;
+				area.style.position = 'fixed';
+				area.style.opacity = '0';
+				document.body.appendChild(area);
+				area.select();
+				try { ok = document.execCommand('copy'); } catch (_e2) {}
+				document.body.removeChild(area);
 			}
+			showBanner(true, ok ? 'copied' : 'inbox');
 		});
 
 		if (!(form instanceof HTMLFormElement)) return;
+
+		const qParams = new URLSearchParams(window.location.search);
+		const preTopic = qParams.get('topic');
+		const preDraft = qParams.get('draft');
+		const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
+		const msgInputEl = document.getElementById('message') as HTMLTextAreaElement | null;
+		if (preTopic && topicEl) {
+			const hasOpt = Array.from(topicEl.options).some((o) => o.value === preTopic);
+			if (hasOpt) topicEl.value = preTopic;
+		}
+		if (preDraft && msgInputEl && !msgInputEl.value) {
+			msgInputEl.value = preDraft;
+		}
 
 		function setFieldError(id: string, msg: string) {
 			const inputEl = document.getElementById(id) as (HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null);
