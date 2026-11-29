@@ -223,15 +223,40 @@ import ModernFooter from '../components/ModernFooter.astro';
 			return { subject, body: lines.join('\n') };
 		}
 
-		function showBanner(ok: boolean, text: string) {
+		let lastBannerKey: 'copied' | 'inbox' | 'err-fields' | 'sent' | 'err-endpoint' | 'err-network' | null = null;
+
+		function getBannerText(key: typeof lastBannerKey, isSw: boolean): string {
+			if (key === 'copied') return isSw ? `Anwani ${LAB_EMAIL} imenakiliwa.` : `Copied ${LAB_EMAIL} to clipboard.`;
+			if (key === 'inbox') return isSw ? `Barua pepe rasmi ya maabara: ${LAB_EMAIL}` : `Official lab inbox: ${LAB_EMAIL}`;
+			if (key === 'err-fields') return isSw ? 'Kagua sehemu zilizowekwa alama nyekundu kabla ya kutuma.' : 'Please review the highlighted fields below before submitting.';
+			if (key === 'sent') {
+				return isSw
+					? 'Ujumbe umetumwa kwenda saail_lab@iitmz.ac.in. Unaweza pia kuhifadhi nakala kupitia "Fungua Programu ya Barua Pepe" au "Fungua katika Gmail Web" hapa chini.'
+					: 'Inquiry transmitted toward saail_lab@iitmz.ac.in. You can also keep a copy via "Open Email App" or "Open in Gmail Web" below.';
+			}
+			if (key === 'err-endpoint') {
+				return isSw
+					? 'Huduma ya kutuma moja kwa moja haikuthibitisha; tafadhali tumia "Fungua Programu ya Barua Pepe" au "Fungua katika Gmail Web" hapa chini kwenda saail_lab@iitmz.ac.in.'
+					: 'Direct endpoint delivery did not confirm; please use "Open Email App" or "Open in Gmail Web" below to send straight to saail_lab@iitmz.ac.in.';
+			}
+			return isSw
+				? 'Mtandao umezuiwa kutuma fomu. Bofya "Fungua Programu ya Barua Pepe" au "Fungua katika Gmail Web" hapa chini kuwasiliana na saail_lab@iitmz.ac.in.'
+				: 'Network blocked form submission. Click "Open Email App" or "Open in Gmail Web" below to send directly to saail_lab@iitmz.ac.in.';
+		}
+
+		function showBanner(ok: boolean, key: NonNullable<typeof lastBannerKey>, focusBanner = true) {
 			if (!banner) return;
+			const isSw = document.documentElement.lang === 'sw';
+			lastBannerKey = key;
 			banner.hidden = false;
 			banner.setAttribute('role', ok ? 'status' : 'alert');
 			banner.className = `form-banner ${ok ? 'banner-ok' : 'banner-err'}`;
-			banner.textContent = text;
-			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			banner.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
-			banner.focus();
+			banner.textContent = getBannerText(key, isSw);
+			if (focusBanner) {
+				const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				banner.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+				banner.focus();
+			}
 		}
 
 		mailtoBtn?.addEventListener('click', function () {
@@ -248,9 +273,9 @@ import ModernFooter from '../components/ModernFooter.astro';
 		copyBtn?.addEventListener('click', async function () {
 			try {
 				await navigator.clipboard.writeText(LAB_EMAIL);
-				showBanner(true, `Copied ${LAB_EMAIL} to clipboard.`);
+				showBanner(true, 'copied');
 			} catch (_e) {
-				showBanner(true, `Official lab inbox: ${LAB_EMAIL}`);
+				showBanner(true, 'inbox');
 			}
 		});
 
@@ -276,7 +301,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 			return true;
 		}
 
-		function validateForm(): boolean {
+		function validateForm(moveFocus = true): boolean {
 			const first = (document.getElementById('firstName') as HTMLInputElement | null)?.value.trim() || '';
 			const last = (document.getElementById('lastName') as HTMLInputElement | null)?.value.trim() || '';
 			const mail = (document.getElementById('email') as HTMLInputElement | null)?.value.trim() || '';
@@ -296,8 +321,8 @@ import ModernFooter from '../components/ModernFooter.astro';
 
 			const firstBad = checks.find(([, ok]) => !ok);
 			if (firstBad) {
-				document.getElementById(firstBad[0])?.focus();
-				showBanner(false, isSw ? 'Kagua sehemu zilizowekwa alama nyekundu kabla ya kutuma.' : 'Please review the highlighted fields below before submitting.');
+				if (moveFocus) document.getElementById(firstBad[0])?.focus();
+				showBanner(false, 'err-fields', moveFocus);
 				return false;
 			}
 			return true;
@@ -311,10 +336,11 @@ import ModernFooter from '../components/ModernFooter.astro';
 
 		form.addEventListener('submit', async function (e) {
 			e.preventDefault();
-			if (!validateForm()) return;
+			if (!validateForm(true)) return;
+			const isSw = document.documentElement.lang === 'sw';
 			if (submitBtn instanceof HTMLButtonElement) {
 				submitBtn.disabled = true;
-				submitBtn.textContent = 'Sending...';
+				submitBtn.textContent = isSw ? 'Inatuma...' : 'Sending...';
 			}
 			try {
 				const formData = new FormData(form);
@@ -324,18 +350,33 @@ import ModernFooter from '../components/ModernFooter.astro';
 					headers: { Accept: 'application/json' }
 				});
 				if (response.ok) {
-					showBanner(true, 'Inquiry transmitted toward saail_lab@iitmz.ac.in. You can also keep a copy via "Open Email App" or "Open in Gmail Web" below.');
+					showBanner(true, 'sent');
 					form.reset();
 				} else {
-					showBanner(false, 'Direct endpoint delivery did not confirm; please use "Open Email App" or "Open in Gmail Web" below to send straight to saail_lab@iitmz.ac.in.');
+					showBanner(false, 'err-endpoint');
 				}
 			} catch (_err) {
-				showBanner(false, 'Network blocked form submission. Click "Open Email App" or "Open in Gmail Web" below to send directly to saail_lab@iitmz.ac.in.');
+				showBanner(false, 'err-network');
 			} finally {
 				if (submitBtn instanceof HTMLButtonElement) {
 					submitBtn.disabled = false;
-					submitBtn.textContent = 'Send to saail_lab@iitmz.ac.in →';
+					const nowSw = document.documentElement.lang === 'sw';
+					submitBtn.textContent = nowSw ? 'Tuma kwenda saail_lab@iitmz.ac.in →' : 'Send to saail_lab@iitmz.ac.in →';
 				}
+			}
+		});
+		window.addEventListener('saail:langchange', () => {
+			const isSw = document.documentElement.lang === 'sw';
+			if (submitBtn instanceof HTMLButtonElement && !submitBtn.disabled) {
+				submitBtn.textContent = isSw ? 'Tuma kwenda saail_lab@iitmz.ac.in →' : 'Send to saail_lab@iitmz.ac.in →';
+			}
+			const hasErr = ['firstName', 'lastName', 'email', 'topic', 'portfolioUrl', 'message'].some(
+				(fid) => document.getElementById(fid)?.getAttribute('aria-invalid') === 'true'
+			);
+			if (hasErr) {
+				validateForm(false);
+			} else if (banner && !banner.hidden && lastBannerKey) {
+				banner.textContent = getBannerText(lastBannerKey, isSw);
 			}
 		});
 	});

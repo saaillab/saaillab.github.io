@@ -110,6 +110,7 @@ def main() -> int:
         "search-index.json",
         "robots.txt",
         "llms.txt",
+        "i18n/sw-full.json",
         "news/index.html",
         "datasets/index.html",
         "tools/index.html",
@@ -142,6 +143,15 @@ def main() -> int:
     sw_path = DIST / "sw.js"
     if sw_path.exists():
         sw_txt = sw_path.read_text(encoding="utf-8", errors="ignore")
+        sw_cache_m = re.search(r"CACHE_NAME\s*=\s*'([^']+)'", sw_txt)
+        tools_astro = ROOT / "src" / "pages" / "tools.astro"
+        if sw_cache_m and tools_astro.exists():
+            t_txt = tools_astro.read_text(encoding="utf-8", errors="ignore")
+            t_cache_m = re.search(r"caches\.open\('([^']+)'\)", t_txt)
+            if t_cache_m and t_cache_m.group(1) != sw_cache_m.group(1):
+                errors.append(
+                    f"PWA cache name mismatch: sw.js has '{sw_cache_m.group(1)}' vs tools.astro '{t_cache_m.group(1)}'"
+                )
         core_block = re.search(r"CORE_SHELL\s*=\s*\[(.*?)\]", sw_txt, re.S)
         if core_block:
             for route in re.findall(r"'(/[^']*)'", core_block.group(1)):
@@ -217,8 +227,45 @@ def main() -> int:
                     ok, why = resolve_dist_target(u)
                     if not ok:
                         errors.append(f"search-index.json broken URL {u}: {why}")
+            for e in entries:
+                if isinstance(e, dict) and e.get("category") in {"Paper", "Project"}:
+                    kw = str(e.get("keywords", "")).lower()
+                    if "akili mnemba" not in kw:
+                        errors.append(f"search-index.json missing Kiswahili keywords for '{e.get('title', '')[:45]}'")
         except Exception as exc:
             errors.append(f"Invalid search-index.json: {exc}")
+
+    # Check SW_TRANSLATIONS + sw-full.json terminology ('bandia' strictly forbidden; use 'Akili Mnemba')
+    for src_root in (ROOT / "src", ROOT / "public" / "i18n"):
+        if src_root.exists():
+            for f in sorted(src_root.rglob("*")):
+                if f.is_file() and f.suffix.lower() in {".ts", ".js", ".astro", ".json"}:
+                    ftxt = f.read_text(encoding="utf-8", errors="ignore")
+                    if re.search(r"bandia", ftxt, re.I):
+                        errors.append(f"Forbidden Kiswahili term 'bandia' (use 'Akili Mnemba') in {f.relative_to(ROOT).as_posix()}")
+
+    sw_json_path = DIST / "i18n" / "sw-full.json"
+    if sw_json_path.exists():
+        try:
+            sw_data = json.loads(sw_json_path.read_text(encoding="utf-8"))
+            sw_blocks = sw_data.get("blocks", {})
+            sw_titles = sw_data.get("titles", {})
+            sw_placeholders = sw_data.get("placeholders", {})
+            sw_ui = sw_data.get("ui", {})
+            if not isinstance(sw_blocks, dict) or len(sw_blocks) < 1000:
+                errors.append(f"dist/i18n/sw-full.json has unexpected small blocks count: {len(sw_blocks)}")
+            for sec_name, sec_dict in (("blocks", sw_blocks), ("titles", sw_titles), ("placeholders", sw_placeholders), ("ui", sw_ui)):
+                for k, v in sec_dict.items():
+                    if not isinstance(v, str) or not v.strip():
+                        errors.append(f"Empty Kiswahili translation in sw-full.json [{sec_name}]: {k[:60]}")
+                    elif re.search(r"bandia", v, re.I):
+                        errors.append(f"Forbidden 'bandia' in sw-full.json [{sec_name}]: {k[:60]}")
+                    k_ph = sorted(re.findall(r"\[\[\d+\]\]", k))
+                    v_ph = sorted(re.findall(r"\[\[\d+\]\]", v))
+                    if k_ph != v_ph:
+                        errors.append(f"Placeholder mismatch in sw-full.json [{sec_name}] '{k[:50]}': {k_ph} != {v_ph}")
+        except Exception as exc:
+            errors.append(f"Invalid dist/i18n/sw-full.json: {exc}")
 
     # Validate all HTML outputs (including 404.html)
     restricted_patterns = [
@@ -229,6 +276,7 @@ def main() -> int:
         (r"@egerton\.ac\.ke", "@egerton.ac.ke email"),
         (r"\u2014", "em-dash character"),
         (r"iitmz\.ac\.in/labs", "invalid iitmz.ac.in/labs URL"),
+        (r"akili\s+bandia", "deprecated 'akili bandia' term (use 'Akili Mnemba')"),
     ]
 
     for html_file in sorted(DIST.rglob("*.html")):

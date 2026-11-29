@@ -445,8 +445,11 @@ const ALBUMS: EventAlbum[] = [
 		const modalLinksWrap = document.getElementById('modalLinksWrap');
 
 		let activeAlbum = null;
+		let activeAlbumIdx = -1;
 		let slideIndex = 0;
 		let lastTriggerEl = null;
+
+		const tFn = (s) => (window.__saailT ? window.__saailT(s) : s);
 
 		function renderSlide() {
 			if (!activeAlbum || !stageImg || !stageTitle || !stageCaption || !stageCounter || !stageThumbs) return;
@@ -456,14 +459,15 @@ const ALBUMS: EventAlbum[] = [
 			const current = slides[slideIndex];
 
 			stageImg.src = current.src;
-			stageImg.alt = current.title;
-			stageTitle.textContent = current.title;
-			stageCaption.textContent = current.caption;
+			stageImg.alt = tFn(current.title);
+			stageTitle.textContent = tFn(current.title);
+			stageCaption.textContent = tFn(current.caption);
 			stageCounter.textContent = `${slideIndex + 1} / ${slides.length}`;
 
 			if (stagePaperLink instanceof HTMLAnchorElement) {
 				if (current.paperLink) {
 					stagePaperLink.href = current.paperLink;
+					stagePaperLink.textContent = tFn('Read Linked Paper →');
 					stagePaperLink.hidden = false;
 				} else {
 					stagePaperLink.hidden = true;
@@ -478,20 +482,21 @@ const ALBUMS: EventAlbum[] = [
 
 		function openAlbum(idx, triggerEl) {
 			activeAlbum = ALBUMS[idx];
+			activeAlbumIdx = idx;
 			if (!activeAlbum || !modal) return;
 			lastTriggerEl = triggerEl || document.activeElement;
 			slideIndex = 0;
 
-			if (modalMeta) modalMeta.textContent = `${activeAlbum.venue} · ${activeAlbum.date}`;
-			if (modalTitle) modalTitle.textContent = activeAlbum.title;
-			if (modalSummary) modalSummary.textContent = activeAlbum.summary;
+			if (modalMeta) modalMeta.textContent = `${tFn(activeAlbum.venue)} · ${tFn(activeAlbum.date)}`;
+			if (modalTitle) modalTitle.textContent = tFn(activeAlbum.title);
+			if (modalSummary) modalSummary.textContent = tFn(activeAlbum.summary);
 
 			if (modalLinksWrap) {
 				modalLinksWrap.innerHTML = '';
 				(activeAlbum.links || []).forEach((lnk) => {
 					const a = document.createElement('a');
 					a.href = lnk.href;
-					a.textContent = lnk.label + ' →';
+					a.textContent = tFn(lnk.label) + ' →';
 					a.className = 'modal-link-btn';
 					if (lnk.href.startsWith('http')) {
 						a.target = '_blank';
@@ -507,11 +512,11 @@ const ALBUMS: EventAlbum[] = [
 					const btn = document.createElement('button');
 					btn.type = 'button';
 					btn.className = 'thumb-btn';
-					btn.setAttribute('aria-label', `Slide ${i + 1}: ${s.title}`);
+					btn.setAttribute('aria-label', `${tFn('Slide')} ${i + 1}: ${tFn(s.title)}`);
 					btn.setAttribute('aria-pressed', String(i === 0));
 					const img = document.createElement('img');
 					img.src = s.src;
-					img.alt = s.title;
+					img.alt = tFn(s.title);
 					btn.appendChild(img);
 					btn.addEventListener('click', () => {
 						slideIndex = i;
@@ -523,12 +528,41 @@ const ALBUMS: EventAlbum[] = [
 
 			renderSlide();
 			modal.hidden = false;
+			updateModalLocaleTexts();
 			document.body.style.overflow = 'hidden';
 			document.querySelectorAll('header.modern-header, main#main-content, footer.modern-footer').forEach((el) => {
 				el.inert = true;
 			});
 			closeBtn?.focus();
 		}
+
+		function updateModalLocaleTexts() {
+			if (!modal || !activeAlbum || modal.hidden) return;
+			const isSw = document.documentElement.lang === 'sw';
+			if (closeBtn) closeBtn.setAttribute('aria-label', isSw ? 'Funga onyesho la picha' : 'Close slideshow');
+			if (prevBtn) prevBtn.setAttribute('aria-label', isSw ? 'Picha iliyotangulia' : 'Previous slide');
+			if (nextBtn) nextBtn.setAttribute('aria-label', isSw ? 'Picha inayofuata' : 'Next slide');
+			if (modalMeta) modalMeta.textContent = `${tFn(activeAlbum.venue)} · ${tFn(activeAlbum.date)}`;
+			if (modalTitle) modalTitle.textContent = tFn(activeAlbum.title);
+			if (modalSummary) modalSummary.textContent = tFn(activeAlbum.summary);
+			if (modalLinksWrap) {
+				Array.from(modalLinksWrap.querySelectorAll('a')).forEach((a, idx) => {
+					const lnk = activeAlbum.links?.[idx];
+					if (lnk) a.textContent = tFn(lnk.label) + ' →';
+				});
+			}
+			if (stageThumbs) {
+				Array.from(stageThumbs.querySelectorAll('button')).forEach((b, i) => {
+					const s = activeAlbum.slides[i];
+					if (s) b.setAttribute('aria-label', `${tFn('Slide')} ${i + 1}: ${tFn(s.title)}`);
+				});
+			}
+			renderSlide();
+		}
+
+		window.addEventListener('saail:langchange', () => {
+			updateModalLocaleTexts();
+		});
 
 		function closeModal() {
 			if (!modal) return;

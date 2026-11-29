@@ -531,13 +531,17 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				document.body.removeChild(area);
 			}
 			if (ok) {
-				btn.textContent = 'Copied!';
+				const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+				const isSw = document.documentElement.lang === 'sw';
+				btn.textContent = tFn('Copied!');
 				const liveEl = document.getElementById('saailLiveStatus');
 				if (liveEl) {
 					liveEl.textContent = '';
-					requestAnimationFrame(() => { liveEl.textContent = 'Command copied to clipboard.'; });
+					requestAnimationFrame(() => {
+						liveEl.textContent = isSw ? 'Amri imenakiliwa.' : 'Command copied to clipboard.';
+					});
 				}
-				setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+				setTimeout(() => { btn.textContent = tFn('Copy'); }, 1600);
 			}
 		});
 	});
@@ -568,8 +572,9 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const dgsAcc = accL - accF;
 			const denom = r1 - rm;
 			const pStarEl = document.getElementById('dgsPStarOut')!;
+			const isSw = document.documentElement.lang === 'sw';
 			if (Math.abs(denom) < 0.05) {
-				pStarEl.textContent = 'Undefined';
+				pStarEl.textContent = isSw ? 'Haijafafanuliwa' : 'Undefined';
 			} else {
 				const pStarPct = ((accL - rm) / denom) * 100;
 				pStarEl.textContent = `${pStarPct.toFixed(1)}%`;
@@ -580,17 +585,24 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const alertBox = document.getElementById('dgsAlertBox')!;
 			if (dgsAcc < 0 && p > 30) {
 				alertBox.className = 'calc-alert alert-warn';
-				alertBox.textContent = 'Evaluation Mirage Active (DGS_Acc < 0 under >30% skew): report DGS_F1 as primary metric.';
+				alertBox.textContent = isSw
+					? 'Udanganyifu wa Tathmini Upo Wazi (DGS_Acc < 0 chini ya mwelekeo >30%): tumia DGS_F1 kama kipimo kikuu.'
+					: 'Evaluation Mirage Active (DGS_Acc < 0 under >30% skew): report DGS_F1 as primary metric.';
 			} else if (p > 30) {
 				alertBox.className = 'calc-alert alert-ok';
-				alertBox.textContent = 'Majority >30% without accuracy sign reversal; still inspect per-class recall and DGS_F1.';
+				alertBox.textContent = isSw
+					? 'Daraja kuu >30% bila kubadilika kwa ishara ya usahihi; endelea kukagua usahihi kwa kila daraja na DGS_F1.'
+					: 'Majority >30% without accuracy sign reversal; still inspect per-class recall and DGS_F1.';
 			} else {
 				alertBox.className = 'calc-alert alert-ok';
-				alertBox.textContent = 'Low prior skew (<=30% majority): raw accuracy does not reverse sign.';
+				alertBox.textContent = isSw
+					? 'Mgawanyo mdogo wa awali (<=30% daraja kuu): usahihi ghafi haubadilishi ishara.'
+					: 'Low prior skew (<=30% majority): raw accuracy does not reverse sign.';
 			}
 		}
 
 		[labIn, r1In, rmIn, pvIn].forEach((el) => el.addEventListener('input', updateDgs));
+		window.addEventListener('saail:langchange', updateDgs);
 		document.querySelectorAll('.dgs-preset').forEach((btn) => {
 			btn.addEventListener('click', () => {
 				labIn.value = btn.getAttribute('data-lab') || '55.85';
@@ -655,16 +667,22 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			document.getElementById('caraMeanOut')!.textContent = meanTech.toFixed(3);
 
 			const alertBox = document.getElementById('caraAlertBox')!;
+			const isSw = document.documentElement.lang === 'sw';
 			if (dfs >= 0.999) {
 				alertBox.className = 'calc-alert alert-ok';
-				alertBox.textContent = `Edge-Ready (DFS = 1.000): clears 500 MB storage, ${(0.65 * deviceRam).toFixed(2)} GB RAM headroom, offline CPU, and 250 ms gates.`;
+				alertBox.textContent = isSw
+					? `Tayari kwa Kifaa (DFS = 1.000): inapita vigezo vya hifadhi ya 500 MB, RAM ${(0.65 * deviceRam).toFixed(2)} GB, CPU bila mtandao, na chini ya 250 ms.`
+					: `Edge-Ready (DFS = 1.000): clears 500 MB storage, ${(0.65 * deviceRam).toFixed(2)} GB RAM headroom, offline CPU, and 250 ms gates.`;
 			} else {
 				alertBox.className = 'calc-alert alert-warn';
-				alertBox.textContent = `Constrained/Cloud Bound (DFS = ${dfs.toFixed(3)}): requires pruning, quantization, or connectivity.`;
+				alertBox.textContent = isSw
+					? `Inahitaji Nguvu Kubwa / Wingu (DFS = ${dfs.toFixed(3)}): inahitaji kupunguzwa ukubwa, kubanwa (quantization), au mtandao.`
+					: `Constrained/Cloud Bound (DFS = ${dfs.toFixed(3)}): requires pruning, quantization, or connectivity.`;
 			}
 		}
 
 		[baccIn, sizeIn, ramIn, devRamIn, latIn, offIn, cpuIn].forEach((el) => el.addEventListener('input', updateCara));
+		window.addEventListener('saail:langchange', updateCara);
 		document.querySelectorAll('.cara-preset').forEach((btn) => {
 			btn.addEventListener('click', () => {
 				const size = parseFloat(btn.getAttribute('data-size') || '5.95');
@@ -752,6 +770,9 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		let lastBestClassEn: string | null = null;
 		let lastBestProbPct = 0;
 		let lastLatencyMs = 0;
+		let lastInputSource: { kind: 'sample' | 'file' | 'camera'; key: string } | null = null;
+		let lastDemoError = false;
+		let runtimeLoaded = false;
 
 		function trClass(clsEn: string): string {
 			const lang = document.documentElement.lang === 'sw' ? 'sw' : 'en';
@@ -759,16 +780,33 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			return clsEn;
 		}
 
+		function formatInputNote(): string {
+			const isSw = document.documentElement.lang === 'sw';
+			if (!lastInputSource) return isSw ? 'Hakuna picha iliyojaribiwa bado' : 'No image executed yet';
+			if (lastInputSource.kind === 'sample') {
+				return (isSw ? 'Sampuli ya jaribio: ' : 'Held-out test sample: ') + trClass(lastInputSource.key);
+			}
+			if (lastInputSource.kind === 'file') {
+				return (isSw ? 'Faili la kifaa: ' : 'Local file: ') + lastInputSource.key;
+			}
+			return (isSw ? 'Kamera ya shambani: ' : 'Field camera: ') + lastInputSource.key;
+		}
+
 		function drawPlaceholder() {
 			lastBaseImageData = null;
 			lastCamSlice = null;
 			lastBestClassEn = null;
+			lastInputSource = null;
+			lastDemoError = false;
+			predEl?.removeAttribute('data-i18n-lock');
+			statusBox?.removeAttribute('data-i18n-lock');
+			const isSw = document.documentElement.lang === 'sw';
 			ctx!.fillStyle = '#0f172a';
 			ctx!.fillRect(0, 0, 224, 224);
 			ctx!.fillStyle = '#cbd5e1';
 			ctx!.font = '600 13px Inter, sans-serif';
 			ctx!.textAlign = 'center';
-			ctx!.fillText('224x224 Input + CAM', 112, 114);
+			ctx!.fillText(isSw ? 'Picha 224x224 + CAM' : '224x224 Input + CAM', 112, 114);
 		}
 		drawPlaceholder();
 
@@ -805,12 +843,17 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const existing = sessionPromises[modelKey];
 			if (existing) return existing;
 			sessionPromises[modelKey] = (async () => {
+				const isSwNow = document.documentElement.lang === 'sw';
 				statusBox!.className = 'calc-alert alert-ok';
-				statusBox!.textContent = `Loading WebAssembly runtime and ${cfg.sizeMb} MB MobileNetV3-Small ONNX weights...`;
+				statusBox!.setAttribute('data-i18n-lock', 'true');
+				statusBox!.textContent = isSwNow
+					? `Inapakia injini ya WebAssembly na mfumo wa ${cfg.sizeMb} MB MobileNetV3-Small ONNX...`
+					: `Loading WebAssembly runtime and ${cfg.sizeMb} MB MobileNetV3-Small ONNX weights...`;
 				const ort = await loadOrtScript();
 				const session = await ort.InferenceSession.create(cfg.url, {
 					executionProviders: ['wasm']
 				});
+				runtimeLoaded = true;
 				if (backendEl) backendEl.textContent = 'WebAssembly CPU';
 				return { ort, session };
 			})();
@@ -983,7 +1026,10 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				lastBestClassEn = cfg.classes[bestIdx];
 				lastBestProbPct = probs[bestIdx] * 100;
 				lastLatencyMs = dtMs;
+				lastDemoError = false;
 
+				predEl!.setAttribute('data-i18n-lock', 'true');
+				statusBox!.setAttribute('data-i18n-lock', 'true');
 				predEl!.textContent = trClass(lastBestClassEn);
 				latEl!.textContent = `${dtMs.toFixed(1)} ms`;
 				probs.forEach((p, idx) => {
@@ -1018,8 +1064,14 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			} catch (err) {
 				if (reqId !== activeReqId) return;
 				sessionPromises[modelKey] = null;
+				lastDemoError = true;
+				statusBox!.setAttribute('data-i18n-lock', 'true');
 				statusBox!.className = 'calc-alert alert-warn';
-				statusBox!.textContent = `Browser inference error: ${err instanceof Error ? err.message : 'Unable to initialize WebAssembly session.'}`;
+				const isSwNow = document.documentElement.lang === 'sw';
+				const msg = err instanceof Error ? err.message : 'WebAssembly initialization failed.';
+				statusBox!.textContent = isSwNow
+					? `Hitilafu ya ukokotoaji kwenye kivinjari: ${msg}`
+					: `Browser inference error: ${msg}`;
 			}
 		}
 
@@ -1061,17 +1113,21 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				const reqId = ++activeReqId;
 				const mKey = activeModel;
 				const img = new Image();
-				img.onload = () => runInferenceOnImage(img, `Held-out test sample: ${trClass(lbl)}`, reqId, mKey);
+				lastInputSource = { kind: 'sample', key: lbl };
+				img.onload = () => runInferenceOnImage(img, formatInputNote(), reqId, mKey);
 				img.onerror = () => {
 					if (reqId !== activeReqId) return;
+					lastDemoError = true;
+					statusBox!.setAttribute('data-i18n-lock', 'true');
 					statusBox!.className = 'calc-alert alert-warn';
-					statusBox!.textContent = `Failed to load sample image ${src}.`;
+					const isSwNow = document.documentElement.lang === 'sw';
+					statusBox!.textContent = isSwNow ? `Imeshindwa kupakia picha ya mfano ${src}.` : `Failed to load sample image ${src}.`;
 				};
 				img.src = src;
 			});
 		});
 
-		function handleLocalImageFile(file: File, prefix: string) {
+		function handleLocalImageFile(file: File, kind: 'file' | 'camera') {
 			const reqId = ++activeReqId;
 			const mKey = activeModel;
 			const fname = file.name || 'camera_snap.jpg';
@@ -1079,9 +1135,12 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const reader = new FileReader();
 			reader.onload = () => {
 				const img = new Image();
-				img.onload = () => runInferenceOnImage(img, `${prefix}: ${fname}`, reqId, mKey);
+				lastInputSource = { kind, key: fname };
+				img.onload = () => runInferenceOnImage(img, formatInputNote(), reqId, mKey);
 				img.onerror = () => {
 					if (reqId !== activeReqId) return;
+					lastDemoError = true;
+					statusBox!.setAttribute('data-i18n-lock', 'true');
 					const isSwNow = document.documentElement.lang === 'sw';
 					statusBox!.className = 'calc-alert alert-warn';
 					statusBox!.textContent = isSwNow
@@ -1101,8 +1160,11 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			};
 			reader.onerror = () => {
 				if (reqId !== activeReqId) return;
+				lastDemoError = true;
+				statusBox!.setAttribute('data-i18n-lock', 'true');
 				statusBox!.className = 'calc-alert alert-warn';
-				statusBox!.textContent = `Could not read local file ${fname}.`;
+				const isSwNow = document.documentElement.lang === 'sw';
+				statusBox!.textContent = isSwNow ? `Imeshindwa kusoma faili ${fname}.` : `Could not read local file ${fname}.`;
 			};
 			reader.readAsDataURL(file);
 		}
@@ -1113,13 +1175,13 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const file = fileInput.files?.[0];
 			if (!file) return;
 			fileInput.value = '';
-			handleLocalImageFile(file, 'Local file');
+			handleLocalImageFile(file, 'file');
 		});
 		cameraInput?.addEventListener('change', () => {
 			const file = cameraInput.files?.[0];
 			if (!file) return;
 			cameraInput.value = '';
-			handleLocalImageFile(file, 'Field camera');
+			handleLocalImageFile(file, 'camera');
 		});
 
 		let offlineState: 'idle' | 'cached' | 'unsupported' | 'error' = 'idle';
@@ -1141,7 +1203,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 					: 'Caching ONNX weights and demo images for offline field use...';
 			}
 			try {
-				const cache = await caches.open('saail-lab-v4');
+				const cache = await caches.open('saail-lab-v5');
 				const assets = [
 					'/vendor/ort/ort.wasm.min.js',
 					'/vendor/ort/ort-wasm-simd-threaded.mjs',
@@ -1192,22 +1254,36 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		window.addEventListener('saail:langchange', () => {
 			const cfg = MODELS[activeModel];
 			const isSw = document.documentElement.lang === 'sw';
+			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+			document.querySelectorAll('.copy-cmd-btn').forEach((b) => { b.textContent = tFn('Copy'); });
+			if (backendEl) {
+				backendEl.textContent = runtimeLoaded
+					? 'WebAssembly CPU'
+					: tFn('WASM CPU (Lazy)');
+			}
 			for (let i = 0; i < cfg.classes.length; i++) {
 				const nm = document.getElementById(`demoProbName${i}`);
 				if (nm) nm.textContent = trClass(cfg.classes[i]);
 			}
+			if (inputNoteEl) inputNoteEl.textContent = formatInputNote();
 			if (lastBestClassEn) {
 				const disp = trClass(lastBestClassEn);
 				predEl!.textContent = disp;
-				statusBox!.textContent = isSw
-					? `Utabiri: ${disp} (uhakika wa ${lastBestProbPct.toFixed(1)}%) ndani ya ${lastLatencyMs.toFixed(1)} ms kwenye kifaa chako.`
-					: `Predicted ${disp} (${lastBestProbPct.toFixed(1)}% confidence) in ${lastLatencyMs.toFixed(1)} ms locally on your device.`;
+				if (!lastDemoError) {
+					statusBox!.className = 'calc-alert alert-ok';
+					statusBox!.textContent = isSw
+						? `Utabiri: ${disp} (uhakika wa ${lastBestProbPct.toFixed(1)}%) ndani ya ${lastLatencyMs.toFixed(1)} ms kwenye kifaa chako.`
+						: `Predicted ${disp} (${lastBestProbPct.toFixed(1)}% confidence) in ${lastLatencyMs.toFixed(1)} ms locally on your device.`;
+				}
 			} else {
 				predEl!.textContent = isSw ? 'Chagua picha ya mfano' : 'Select a sample image';
-				if (inputNoteEl) inputNoteEl.textContent = isSw ? 'Hakuna picha iliyojaribiwa bado' : 'No image executed yet';
-				statusBox!.textContent = isSw
-					? 'Tayari: uzito wa ONNX hupakiwa tu unapobofya picha.'
-					: `Ready: ${cfg.sizeMb} MB ONNX model + 7x7 CAM saliency loads on first click.`;
+				if (!lastBaseImageData) drawPlaceholder();
+				if (!lastDemoError) {
+					statusBox!.className = 'calc-alert alert-ok';
+					statusBox!.textContent = isSw
+						? 'Tayari: uzito wa ONNX hupakiwa tu unapobofya picha.'
+						: `Ready: ${cfg.sizeMb} MB ONNX model + 7x7 CAM saliency loads on first click.`;
+				}
 			}
 			if (offlineNote) {
 				if (offlineState === 'idle') {
@@ -1243,13 +1319,43 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		const dlJsonBtn = document.getElementById('downloadBiasJsonBtn') as HTMLButtonElement | null;
 		if (!nameIn || !geoSel || !senSel || !balSel || !dedSel || !shfSel || !banner) return;
 
+		const EN_BIAS_NOTES: Record<string, Record<string, string>> = {
+			biasGeo: {
+				'2': '2 - East African / target regional field sites verified',
+				'1': '1 - Partial regional provenance listed',
+				'0': '0 - Single lab or undocumented origin'
+			},
+			biasSensor: {
+				'2': '2 - Authentic smartphone field lighting & canopy clutter',
+				'1': '1 - Mixed backgrounds documented without field validation',
+				'0': '0 - Uniform studio background only'
+			},
+			biasBalance: {
+				'2': '2 - Gini balance <= 0.10 or stratified balanced validation',
+				'1': '1 - Natural field skew documented with Macro-F1 (CMD 65.8%)',
+				'0': '0 - Severe imbalance unaddressed in reporting'
+			},
+			biasDedup: {
+				'2': '2 - Quality screening & resolution standards verified',
+				'1': '1 - Basic resolution filtering applied',
+				'0': '0 - Low-resolution or motion-blur artifacts unaudited'
+			},
+			biasShift: {
+				'2': '2 - Multi-stage symptom progression & leaf variance covered',
+				'1': '1 - Multiple disease stages partially represented',
+				'0': '0 - Single symptom severity stage or cultivar only'
+			}
+		};
+
 		function getAuditData() {
+			const noteOf = (sel: HTMLSelectElement, key: string) =>
+				EN_BIAS_NOTES[key]?.[sel.value] || sel.options[sel.selectedIndex].text;
 			const dims = [
-				{ dimension: 'Geography & Regional Provenance', score: Number(geoSel!.value), note: geoSel!.options[geoSel!.selectedIndex].text },
-				{ dimension: 'Imaging Environment & Canopy Clutter', score: Number(senSel!.value), note: senSel!.options[senSel!.selectedIndex].text },
-				{ dimension: 'Class Balance (Gini <= 0.10)', score: Number(balSel!.value), note: balSel!.options[balSel!.selectedIndex].text },
-				{ dimension: 'Image Quality & Resolution Fidelity', score: Number(dedSel!.value), note: dedSel!.options[dedSel!.selectedIndex].text },
-				{ dimension: 'Morphological Diversity & Symptom Coverage', score: Number(shfSel!.value), note: shfSel!.options[shfSel!.selectedIndex].text }
+				{ dimension: 'Geography & Regional Provenance', score: Number(geoSel!.value), note: noteOf(geoSel!, 'biasGeo') },
+				{ dimension: 'Imaging Environment & Canopy Clutter', score: Number(senSel!.value), note: noteOf(senSel!, 'biasSensor') },
+				{ dimension: 'Class Balance (Gini <= 0.10)', score: Number(balSel!.value), note: noteOf(balSel!, 'biasBalance') },
+				{ dimension: 'Image Quality & Resolution Fidelity', score: Number(dedSel!.value), note: noteOf(dedSel!, 'biasDedup') },
+				{ dimension: 'Morphological Diversity & Symptom Coverage', score: Number(shfSel!.value), note: noteOf(shfSel!, 'biasShift') }
 			];
 			const total = dims.reduce((acc, d) => acc + d.score, 0);
 			const tier = total >= 8
@@ -1268,13 +1374,21 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 
 		function updateBiasBanner() {
 			const data = getAuditData();
+			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+			const isSw = document.documentElement.lang === 'sw';
 			banner!.className = data.scoreOutOf10 >= 8 ? 'calc-alert alert-ok' : 'calc-alert alert-warn';
-			banner!.textContent = `AgriAI Audit Score: ${data.scoreOutOf10} / 10 (${data.tier})`;
+			const prefix = isSw ? 'Alama ya Ukaguzi wa AgriAI' : 'AgriAI Audit Score';
+			banner!.textContent = `${prefix}: ${data.scoreOutOf10} / 10 (${tFn(data.tier)})`;
 		}
 
 		[nameIn, geoSel, senSel, balSel, dedSel, shfSel].forEach((el) => {
 			el.addEventListener('input', updateBiasBanner);
 			el.addEventListener('change', updateBiasBanner);
+		});
+		window.addEventListener('saail:langchange', () => {
+			updateBiasBanner();
+			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+			if (copyMdBtn) copyMdBtn.textContent = tFn('Copy Markdown Card');
 		});
 		updateBiasBanner();
 
@@ -1304,13 +1418,19 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				document.body.removeChild(area);
 			}
 			if (ok) {
-				copyMdBtn.textContent = 'Markdown Copied!';
+				const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+				const isSw = document.documentElement.lang === 'sw';
+				copyMdBtn.textContent = tFn('Markdown Copied!');
 				const liveEl = document.getElementById('saailLiveStatus');
 				if (liveEl) {
 					liveEl.textContent = '';
-					requestAnimationFrame(() => { liveEl.textContent = 'AgriAI Bias Card Markdown copied to clipboard.'; });
+					requestAnimationFrame(() => {
+						liveEl.textContent = isSw
+							? 'Kadi ya Markdown ya AgriAI imenakiliwa.'
+							: 'AgriAI Bias Card Markdown copied to clipboard.';
+					});
 				}
-				setTimeout(() => { copyMdBtn.textContent = 'Copy Markdown Card'; }, 1600);
+				setTimeout(() => { copyMdBtn.textContent = tFn('Copy Markdown Card'); }, 1600);
 			}
 		});
 
@@ -1327,8 +1447,13 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			URL.revokeObjectURL(url);
 			const liveEl = document.getElementById('saailLiveStatus');
 			if (liveEl) {
+				const isSw = document.documentElement.lang === 'sw';
 				liveEl.textContent = '';
-				requestAnimationFrame(() => { liveEl.textContent = 'Downloaded AgriAI Bias Card JSON report.'; });
+				requestAnimationFrame(() => {
+					liveEl.textContent = isSw
+						? 'Imepakua ripoti ya JSON ya AgriAI Bias Card.'
+						: 'Downloaded AgriAI Bias Card JSON report.';
+				});
 			}
 		});
 	})();

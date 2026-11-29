@@ -61,17 +61,44 @@
 			return loadingPromise;
 		}
 
+		const t = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+
+		function updateSearchChrome() {
+			const isSw = document.documentElement.lang === 'sw';
+			if (input) {
+				input.setAttribute(
+					'placeholder',
+					isSw ? 'Tafuta machapisho 20, miradi, seti za data, vifaa, watafiti...' : 'Search 20 lab papers, projects, datasets, tools, people...'
+				);
+			}
+			if (list) {
+				list.setAttribute(
+					'aria-label',
+					isSw ? 'Matokeo yanayolingana ya SAAIL Lab' : 'Matching SAAIL Lab entries'
+				);
+			}
+			const closeBtn = modal?.querySelector('.search-close-btn');
+			if (closeBtn) {
+				closeBtn.setAttribute('aria-label', isSw ? 'Funga kisanduku cha utafutaji' : 'Close search modal');
+			}
+			if (modal && !modal.hidden && entries) {
+				renderResults(input?.value || '');
+			}
+		}
+		window.addEventListener('saail:langchange', updateSearchChrome);
+
 		function renderResults(query: string) {
 			if (!list) return;
 			if (!entries) {
-				list.innerHTML = '<li class="search-empty">Loading search index...</li>';
+				list.innerHTML = `<li class="search-empty">${t('Loading search index...')}</li>`;
 				return;
 			}
 			const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 			visibleItems = tokens.length === 0
 				? entries.slice(0, 10)
 				: entries.filter((item) => {
-					const hay = `${item.title} ${item.subtitle} ${item.category} ${item.keywords}`.toLowerCase();
+					const catSw = t(item.category);
+					const hay = `${item.title} ${t(item.title)} ${item.subtitle} ${t(item.subtitle)} ${item.category} ${catSw} ${item.keywords}`.toLowerCase();
 					return tokens.every((tok) => hay.includes(tok));
 				}).slice(0, 12);
 
@@ -83,7 +110,7 @@
 				input?.removeAttribute('aria-activedescendant');
 				const li = document.createElement('li');
 				li.className = 'search-empty';
-				li.textContent = 'No SAAIL Lab pages match those terms.';
+				li.textContent = t('No SAAIL Lab pages match those terms.');
 				list.appendChild(li);
 				return;
 			}
@@ -100,18 +127,18 @@
 
 				const main = document.createElement('div');
 				main.className = 'search-row-main';
-				const t = document.createElement('span');
-				t.className = 'search-row-title';
-				t.textContent = item.title;
+				const tEl = document.createElement('span');
+				tEl.className = 'search-row-title';
+				tEl.textContent = t(item.title);
 				const s = document.createElement('span');
 				s.className = 'search-row-sub';
-				s.textContent = item.subtitle;
-				main.appendChild(t);
+				s.textContent = t(item.subtitle);
+				main.appendChild(tEl);
 				main.appendChild(s);
 
 				const badge = document.createElement('span');
 				badge.className = 'search-row-cat';
-				badge.textContent = item.category;
+				badge.textContent = t(item.category);
 
 				a.appendChild(main);
 				a.appendChild(badge);
@@ -137,7 +164,7 @@
 			lastFocused = document.activeElement as HTMLElement | null;
 			modal.hidden = false;
 			document.body.style.overflow = 'hidden';
-			document.querySelectorAll('main, footer').forEach((el) => {
+			document.querySelectorAll('header.modern-header, main, footer').forEach((el) => {
 				(el as HTMLElement).inert = true;
 			});
 			input.value = '';
@@ -151,7 +178,7 @@
 			if (!modal) return;
 			modal.hidden = true;
 			document.body.style.overflow = '';
-			document.querySelectorAll('main, footer').forEach((el) => {
+			document.querySelectorAll('header.modern-header, main, footer').forEach((el) => {
 				(el as HTMLElement).inert = false;
 			});
 			input?.setAttribute('aria-expanded', 'false');
@@ -322,7 +349,8 @@
 	}
 	.search-foot {
 		display: flex;
-		gap: 1.15rem;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.15rem;
 		padding: 0.6rem 1rem;
 		border-top: 1px solid var(--border-color);
 		background: var(--bg-secondary);

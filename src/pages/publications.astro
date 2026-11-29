@@ -307,8 +307,10 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 			t.setAttribute('tabindex', match ? '0' : '-1');
 		});
 
+		const hadLangParam = urlParams.has('lang');
 		function syncUrlState() {
 			const params = new URLSearchParams();
+			if (hadLangParam) params.set('lang', document.documentElement.lang === 'sw' ? 'sw' : 'en');
 			if (activeFilter !== 'all') params.set('filter', activeFilter);
 			const qVal = searchInput?.value.trim() || '';
 			if (qVal) params.set('q', qVal);
@@ -374,13 +376,33 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 			}
 
 			if (countEl) {
-				const nextText = `Showing ${shown} of ${items.length} SAAIL Lab works`;
+				const isSw = document.documentElement.lang === 'sw';
+				const nextText = isSw
+					? `Inaonyesha ${shown} kati ya machapisho ${items.length} ya SAAIL Lab`
+					: `Showing ${shown} of ${items.length} SAAIL Lab works`;
 				if (countEl.textContent !== nextText) {
 					countEl.textContent = nextText;
 				}
 			}
 			syncUrlState();
 		}
+
+		window.addEventListener('saail:langchange', () => {
+			applyFilter();
+			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+			const isSw = document.documentElement.lang === 'sw';
+			document.querySelectorAll('.copy-bib-inline, .copy-ris-inline').forEach((b) => {
+				const orig = b.getAttribute('data-orig-label') || 'Copy';
+				b.textContent = tFn(orig);
+			});
+			if (copyFilterUrlBtn) copyFilterUrlBtn.textContent = tFn('Copy Filter Link');
+			document.querySelector('.filter-tabs')?.setAttribute(
+				'aria-label',
+				isSw ? 'Chuja machapisho ya SAAIL Lab' : 'Filter SAAIL Lab publications'
+			);
+			searchInput?.setAttribute('aria-label', isSw ? 'Tafuta machapisho ya SAAIL Lab' : 'Search SAAIL Lab publications');
+			sortSelect?.setAttribute('aria-label', isSw ? 'Panga machapisho ya SAAIL Lab' : 'Sort SAAIL Lab publications');
+		});
 
 		tabs.forEach((tab, idx) => {
 			tab.addEventListener('click', () => {
@@ -432,14 +454,20 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				document.body.removeChild(area);
 			}
 			if (copied) {
-				const orig = 'Copy Filter Link';
-				copyFilterUrlBtn.textContent = 'Link Copied!';
+				const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+				const isSw = document.documentElement.lang === 'sw';
+				const orig = tFn('Copy Filter Link');
+				copyFilterUrlBtn.textContent = tFn('Link Copied!');
 				const liveEl = document.getElementById('saailLiveStatus');
 				if (liveEl) {
 					liveEl.textContent = '';
-					requestAnimationFrame(() => { liveEl.textContent = 'Shareable publications filter URL copied to clipboard.'; });
+					requestAnimationFrame(() => {
+						liveEl.textContent = isSw
+							? 'Kiungo cha kichujio cha machapisho kimenakiliwa.'
+							: 'Shareable publications filter URL copied to clipboard.';
+					});
 				}
-				setTimeout(() => { copyFilterUrlBtn.textContent = orig; }, 1600);
+				setTimeout(() => { copyFilterUrlBtn.textContent = tFn('Copy Filter Link'); }, 1600);
 			}
 		});
 
@@ -475,14 +503,18 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 					document.body.removeChild(area);
 				}
 				if (copied) {
-					const orig = btn.getAttribute('data-orig-label') || 'Copy';
-					btn.textContent = 'Copied!';
+					const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+					const isSw = document.documentElement.lang === 'sw';
+					const origKey = btn.getAttribute('data-orig-label') || 'Copy';
+					btn.textContent = tFn('Copied!');
 					const liveEl = document.getElementById('saailLiveStatus');
 					if (liveEl) {
 						liveEl.textContent = '';
-						requestAnimationFrame(() => { liveEl.textContent = 'BibTeX citation copied to clipboard.'; });
+						requestAnimationFrame(() => {
+							liveEl.textContent = isSw ? 'Nukuu ya BibTeX imenakiliwa.' : 'BibTeX citation copied to clipboard.';
+						});
 					}
-					setTimeout(() => { btn.textContent = orig; }, 1600);
+					setTimeout(() => { btn.textContent = tFn(origKey); }, 1600);
 				}
 			});
 		});
@@ -508,14 +540,18 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 					document.body.removeChild(area);
 				}
 				if (copied) {
-					const orig = btn.getAttribute('data-orig-label') || 'Copy RIS';
-					btn.textContent = 'Copied!';
+					const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
+					const isSw = document.documentElement.lang === 'sw';
+					const origKey = btn.getAttribute('data-orig-label') || 'Copy RIS';
+					btn.textContent = tFn('Copied!');
 					const liveEl = document.getElementById('saailLiveStatus');
 					if (liveEl) {
 						liveEl.textContent = '';
-						requestAnimationFrame(() => { liveEl.textContent = 'RIS citation copied to clipboard.'; });
+						requestAnimationFrame(() => {
+							liveEl.textContent = isSw ? 'Nukuu ya RIS imenakiliwa.' : 'RIS citation copied to clipboard.';
+						});
 					}
-					setTimeout(() => { btn.textContent = orig; }, 1600);
+					setTimeout(() => { btn.textContent = tFn(origKey); }, 1600);
 				}
 			});
 		});
@@ -538,8 +574,11 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				setTimeout(() => URL.revokeObjectURL(url), 1000);
 				const liveEl = document.getElementById('saailLiveStatus');
 				if (liveEl) {
+					const isSw = document.documentElement.lang === 'sw';
 					liveEl.textContent = '';
-					requestAnimationFrame(() => { liveEl.textContent = `Downloaded ${slug}.bib.`; });
+					requestAnimationFrame(() => {
+						liveEl.textContent = isSw ? `Imepakua ${slug}.bib.` : `Downloaded ${slug}.bib.`;
+					});
 				}
 			});
 		});
@@ -559,8 +598,13 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 			setTimeout(() => URL.revokeObjectURL(url), 1000);
 			const liveEl = document.getElementById('saailLiveStatus');
 			if (liveEl) {
+				const isSw = document.documentElement.lang === 'sw';
 				liveEl.textContent = '';
-				requestAnimationFrame(() => { liveEl.textContent = `Downloaded ${filename} containing all 20 publications.`; });
+				requestAnimationFrame(() => {
+					liveEl.textContent = isSw
+						? `Imepakua ${filename} ikiwa na machapisho yote 20.`
+						: `Downloaded ${filename} containing all 20 publications.`;
+				});
 			}
 		}
 
@@ -897,5 +941,10 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 		.pub-actions { justify-content: flex-start; max-width: none; }
 		.search-input, .sort-select { min-width: 0; width: 100%; }
 		.pub-analytics { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 640px) {
+		.prior-callout { padding: 1.35rem 1.2rem; }
+		.prior-cta { flex-shrink: 1; max-width: 100%; white-space: normal; text-align: center; }
+		.bulk-btn { white-space: normal; }
 	}
 </style>

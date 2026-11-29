@@ -229,7 +229,7 @@ const {
 		</script>
 	</head>
 	<body>
-		<a href="#main-content" class="skip-link">Skip to main content</a>
+		<a href="#main-content" class="skip-link" data-i18n="skip.main">Skip to main content</a>
 		<slot />
 
 		<button id="backToTop" type="button" class="back-to-top" aria-label="Back to top">
@@ -241,6 +241,13 @@ const {
 
 		<script>
 			import { SW_TRANSLATIONS } from '../utils/i18n';
+
+			type SwFullDict = {
+				blocks: Record<string, string>;
+				placeholders: Record<string, string>;
+				titles: Record<string, string>;
+				ui: Record<string, string>;
+			};
 
 			document.addEventListener('DOMContentLoaded', function() {
 				const backToTopBtn = document.getElementById('backToTop');
@@ -256,10 +263,193 @@ const {
 					window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
 				});
 
-				// Bilingual EN / SW switcher
+				const safeGetLang = (): string | null => {
+					try { return localStorage.getItem('saail_lang'); } catch (_e) { return null; }
+				};
+				const safeSetLang = (v: 'en' | 'sw') => {
+					try { localStorage.setItem('saail_lang', v); } catch (_e) {}
+				};
 				const langBtn = document.getElementById('langToggle') as HTMLButtonElement | null;
-				const applyLang = (lang: 'en' | 'sw', announce: boolean) => {
+				const origTitle = document.title;
+				const origChildrenMap = new WeakMap<Element, Node[]>();
+				const origTextMap = new WeakMap<Text, string>();
+				const origPlaceholderMap = new WeakMap<HTMLInputElement | HTMLTextAreaElement, string>();
+				const translatedEls = new Set<Element>();
+				const translatedTextNodes = new Set<Text>();
+				const translatedInputs = new Set<HTMLInputElement | HTMLTextAreaElement>();
+
+				let cachedDict: SwFullDict | null = null;
+				let dictPromise: Promise<SwFullDict | null> | null = null;
+				let activeApplyToken = 0;
+
+				const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'PRE', 'CODE', 'KBD', 'SVG', 'NOSCRIPT', 'TEXTAREA']);
+				const SKIP_SELECTOR = '[data-i18n], [data-no-i18n], .pub-title, .pub-authors, .bib-drawer, .bib-code, .doi-pill, script, style, pre, code, kbd, svg, noscript';
+				const BLOCK_CHILDREN = new Set([
+					'DIV', 'P', 'UL', 'OL', 'LI', 'TABLE', 'THEAD', 'TBODY', 'TR',
+					'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'NAV', 'FORM', 'DETAILS',
+					'FIGURE', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'DL', 'DT', 'DD', 'SELECT'
+				]);
+				const TEMPLATE_SELECTOR = 'h1, h2, h3, h4, h5, p, li, dt, dd, td, th, label, button, summary, figcaption, option, span, a, div';
+
+				const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+				async function loadFullSwDict(): Promise<SwFullDict | null> {
+					if (cachedDict) return cachedDict;
+					if (!dictPromise) {
+						dictPromise = fetch('/i18n/sw-full.json')
+							.then((r) => (r.ok ? r.json() : null))
+							.then((data) => {
+								if (data && typeof data === 'object') {
+									cachedDict = {
+										blocks: data.blocks || {},
+										placeholders: data.placeholders || {},
+										titles: data.titles || {},
+										ui: data.ui || {}
+									};
+									(window as any).__saailSwDict = cachedDict;
+								}
+								return cachedDict;
+							})
+							.catch(() => null);
+					}
+					return dictPromise;
+				}
+
+				(window as any).__saailT = (en: string): string => {
+					const lang = document.documentElement.lang === 'sw' ? 'sw' : 'en';
+					if (lang !== 'sw' || !cachedDict) return en;
+					return cachedDict.ui[en] || cachedDict.blocks[en] || en;
+				};
+
+				const restoreFullDom = () => {
+					translatedTextNodes.forEach((node) => {
+						const orig = origTextMap.get(node);
+						if (orig !== undefined) node.nodeValue = orig;
+					});
+					translatedTextNodes.clear();
+
+					Array.from(translatedEls).reverse().forEach((el) => {
+						const origNodes = origChildrenMap.get(el);
+						if (origNodes) {
+							el.replaceChildren(...origNodes);
+						}
+					});
+					translatedEls.clear();
+
+					translatedInputs.forEach((inp) => {
+						const origPh = origPlaceholderMap.get(inp);
+						if (origPh !== undefined) inp.setAttribute('placeholder', origPh);
+					});
+					translatedInputs.clear();
+
+					if (origTitle) document.title = origTitle;
+					if (backToTopBtn) backToTopBtn.setAttribute('aria-label', 'Back to top');
+				};
+
+				const applyFullSwDom = (dict: SwFullDict) => {
+					if (window.location.pathname.startsWith('/papers/')) return;
+					const blocks = dict.blocks;
+
+					// 1. Lossless template pass for mixed text + inline markup blocks
+					const candidates = Array.from(document.body.querySelectorAll<HTMLElement>(TEMPLATE_SELECTOR));
+					candidates.forEach((el) => {
+						if (el.closest(SKIP_SELECTOR)) return;
+						if (el.querySelector('[data-i18n]')) return;
+						const childNodes = Array.from(el.childNodes);
+						let hasBlockChild = false;
+						let hasDirectText = false;
+						const childEls: Element[] = [];
+						let tmpl = '';
+
+						for (const n of childNodes) {
+							if (n.nodeType === Node.TEXT_NODE) {
+								const v = n.nodeValue || '';
+								if (v.trim()) hasDirectText = true;
+								tmpl += v;
+							} else if (n.nodeType === Node.ELEMENT_NODE) {
+								const childEl = n as Element;
+								if (BLOCK_CHILDREN.has(childEl.tagName)) {
+									hasBlockChild = true;
+									break;
+								}
+								tmpl += `[[${childEls.length}]]`;
+								childEls.push(childEl);
+							}
+						}
+
+						if (hasBlockChild || !hasDirectText || childEls.length === 0) return;
+						const key = norm(tmpl);
+						const swTmpl = blocks[key];
+						if (!swTmpl) return;
+
+						if (!origChildrenMap.has(el)) {
+							origChildrenMap.set(el, childNodes);
+						}
+						const frag = document.createDocumentFragment();
+						const parts = swTmpl.split(/(\[\[\d+\]\])/g);
+						for (const part of parts) {
+							const m = /^\[\[(\d+)\]\]$/.exec(part);
+							if (m) {
+								const idx = Number(m[1]);
+								if (childEls[idx]) frag.appendChild(childEls[idx]);
+							} else if (part) {
+								frag.appendChild(document.createTextNode(part));
+							}
+						}
+						el.replaceChildren(frag);
+						translatedEls.add(el);
+					});
+
+					// 2. Leaf text-node pass for standalone headings, cells, buttons, options, and inline children
+					const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+					const nodes: Text[] = [];
+					let curNode = walker.nextNode();
+					while (curNode) {
+						nodes.push(curNode as Text);
+						curNode = walker.nextNode();
+					}
+					for (const node of nodes) {
+						const parent = node.parentElement;
+						if (!parent || SKIP_TAGS.has(parent.tagName)) continue;
+						if (parent.closest(SKIP_SELECTOR)) continue;
+						const raw = node.nodeValue || '';
+						const trimmed = norm(raw);
+						if (!trimmed) continue;
+						const translated = blocks[trimmed];
+						if (!translated) continue;
+						if (!origTextMap.has(node)) {
+							origTextMap.set(node, raw);
+						}
+						const lead = /^\s/.test(raw) ? ' ' : '';
+						const trail = /\s$/.test(raw) ? ' ' : '';
+						node.nodeValue = lead + translated + trail;
+						if (node.isConnected) translatedTextNodes.add(node);
+					}
+
+					// 3. Placeholders and title
+					document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[placeholder], textarea[placeholder]').forEach((inp) => {
+						if (inp.closest(SKIP_SELECTOR)) return;
+						if (!origPlaceholderMap.has(inp)) {
+							origPlaceholderMap.set(inp, inp.getAttribute('placeholder') || '');
+						}
+						const origPh = origPlaceholderMap.get(inp) || '';
+						const swPh = dict.placeholders[origPh] || blocks[origPh];
+						if (swPh) {
+							inp.setAttribute('placeholder', swPh);
+							translatedInputs.add(inp);
+						}
+					});
+
+					if (origTitle && dict.titles[origTitle]) {
+						document.title = dict.titles[origTitle];
+					}
+				};
+
+				const applyLang = async (lang: 'en' | 'sw', announce: boolean) => {
+					const token = ++activeApplyToken;
+
 					document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+						if (el.getAttribute('data-i18n-lock') === 'true') return;
 						if (!el.hasAttribute('data-i18n-en-html')) {
 							el.setAttribute('data-i18n-en-html', el.innerHTML);
 						}
@@ -270,8 +460,12 @@ const {
 							el.innerHTML = el.getAttribute('data-i18n-en-html') || el.innerHTML;
 						}
 					});
+
 					document.documentElement.lang = lang === 'sw' ? 'sw' : 'en';
-					localStorage.setItem('saail_lang', lang);
+					safeSetLang(lang);
+					if (backToTopBtn) {
+						backToTopBtn.setAttribute('aria-label', lang === 'sw' ? 'Rudi juu' : 'Back to top');
+					}
 					if (langBtn) {
 						langBtn.textContent = lang === 'sw' ? 'EN' : 'SW';
 						langBtn.setAttribute('aria-pressed', String(lang === 'sw'));
@@ -280,6 +474,18 @@ const {
 							lang === 'sw' ? 'Switch language to English' : 'Switch language to Kiswahili'
 						);
 					}
+
+					if (lang === 'en') {
+						restoreFullDom();
+					} else {
+						const dict = await loadFullSwDict();
+						if (token !== activeApplyToken) return;
+						if (dict) {
+							restoreFullDom();
+							applyFullSwDom(dict);
+						}
+					}
+
 					window.dispatchEvent(new CustomEvent('saail:langchange', { detail: { lang } }));
 					if (announce) {
 						const liveEl = document.getElementById('saailLiveStatus');
@@ -292,16 +498,22 @@ const {
 					}
 				};
 
-				const savedLang = localStorage.getItem('saail_lang') === 'sw' ? 'sw' : 'en';
+				const urlLang = new URLSearchParams(window.location.search).get('lang');
+				const savedLang: 'en' | 'sw' =
+					urlLang === 'sw' ? 'sw' : urlLang === 'en' ? 'en' : safeGetLang() === 'sw' ? 'sw' : 'en';
+
 				if (savedLang === 'sw') {
 					applyLang('sw', false);
-				} else if (langBtn) {
-					langBtn.textContent = 'SW';
-					langBtn.setAttribute('aria-pressed', 'false');
+				} else {
+					if (urlLang === 'en') safeSetLang('en');
+					if (langBtn) {
+						langBtn.textContent = 'SW';
+						langBtn.setAttribute('aria-pressed', 'false');
+					}
 				}
 
 				langBtn?.addEventListener('click', function() {
-					const cur = localStorage.getItem('saail_lang') === 'sw' ? 'sw' : 'en';
+					const cur = document.documentElement.lang === 'sw' || safeGetLang() === 'sw' ? 'sw' : 'en';
 					applyLang(cur === 'sw' ? 'en' : 'sw', true);
 				});
 

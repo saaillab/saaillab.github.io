@@ -353,6 +353,13 @@ const { currentPage = '' } = Astro.props;
 		background: var(--bg-card);
 		color: var(--text-muted);
 	}
+	@media (max-width: 1260px) and (min-width: 1025px) {
+		.nav-content { gap: 0.75rem; }
+		.nav-menu { gap: 0.08rem; }
+		.nav-link { padding: 0.42rem 0.52rem; font-size: 0.83rem; }
+		.search-trigger-label, .search-trigger-kbd { display: none; }
+		.search-trigger { width: 44px; min-width: 44px; height: 44px; padding: 0; justify-content: center; }
+	}
 	@media (max-width: 1120px) {
 		.search-trigger-label, .search-trigger-kbd { display: none; }
 		.search-trigger { width: 44px; min-width: 44px; height: 44px; padding: 0; justify-content: center; }
@@ -464,6 +471,14 @@ const { currentPage = '' } = Astro.props;
 		.logo-crest { width: 30px; height: 30px; }
 		.nav-content { gap: 0.35rem; }
 		.nav-actions { gap: 0.25rem; }
+	}
+	@media (max-width: 380px) {
+		.navbar .container { padding: 0 0.55rem; }
+		.logo { gap: 0.3rem; }
+		.logo-title { font-size: 0.84rem; }
+		.logo-crest { width: 26px; height: 26px; }
+		.nav-content { gap: 0.2rem; }
+		.nav-actions { gap: 0.14rem; }
 	}
 </style>
 

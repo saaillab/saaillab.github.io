@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saail-lab-v4';
+const CACHE_NAME = 'saail-lab-v5';
 const CORE_SHELL = [
   '/',
   '/tools/',
@@ -8,6 +8,8 @@ const CORE_SHELL = [
   '/news/',
   '/collaborations/',
   '/resources/',
+  '/search-index.json',
+  '/i18n/sw-full.json',
   '/site.webmanifest',
   '/favicon.svg',
   '/images/logo/saail-crest.png',
@@ -36,9 +38,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first with background refresh for ONNX weights, demo imagery, and Astro assets
+  // Cache-first with background refresh for ONNX weights, i18n JSON, demo imagery, and Astro assets
   if (
     url.pathname.startsWith('/models/') ||
+    url.pathname.startsWith('/i18n/') ||
+    url.pathname === '/search-index.json' ||
     url.pathname.startsWith('/vendor/') ||
     url.pathname.startsWith('/images/demo/') ||
     url.pathname.startsWith('/_astro/')

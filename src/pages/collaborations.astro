@@ -1037,10 +1037,14 @@ import ModernFooter from '../components/ModernFooter.astro';
     const partnersEl = document.getElementById('hubPartners');
     const descEl = document.getElementById('hubDesc');
     const linksEl = document.getElementById('hubLinks');
+    let currentHubId = 'iitm-wsai';
+
+    const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
 
     function selectHub(id: string) {
       const h = HUBS[id];
       if (!h) return;
+      currentHubId = id;
       nodes.forEach((n) => {
         const active = n.getAttribute('data-hub') === id;
         n.classList.toggle('is-selected', active);
@@ -1053,14 +1057,18 @@ import ModernFooter from '../components/ModernFooter.astro';
       });
       arcs.forEach((a) => a.classList.toggle('is-active-arc', a.getAttribute('data-hub') === id));
 
-      if (badgeEl) badgeEl.textContent = h.regionTag;
-      if (titleEl) titleEl.textContent = h.title;
-      if (partnersEl) partnersEl.innerHTML = `<strong>Collaborators:</strong> ${h.partners}`;
-      if (descEl) descEl.textContent = h.desc;
+      if (badgeEl) badgeEl.textContent = tFn(h.regionTag);
+      if (titleEl) titleEl.textContent = tFn(h.title);
+      if (partnersEl) partnersEl.innerHTML = `<strong>${tFn('Collaborators:')}</strong> ${tFn(h.partners)}`;
+      if (descEl) descEl.textContent = tFn(h.desc);
       if (linksEl) {
-        linksEl.innerHTML = h.links.map((lk) => `<a href="${lk.href}">${lk.label}</a>`).join('');
+        linksEl.innerHTML = h.links.map((lk) => `<a href="${lk.href}">${tFn(lk.label)}</a>`).join('');
       }
     }
+
+    window.addEventListener('saail:langchange', () => {
+      selectHub(currentHubId);
+    });
 
     function applyRegionFilter(region: string) {
       let firstMatch = '';
@@ -1087,8 +1095,12 @@ import ModernFooter from '../components/ModernFooter.astro';
     }
 
     nodes.forEach((n) => {
-      n.addEventListener('click', () => selectHub(n.getAttribute('data-hub') || ''));
+      n.addEventListener('click', () => {
+        if (n.getAttribute('aria-disabled') === 'true') return;
+        selectHub(n.getAttribute('data-hub') || '');
+      });
       n.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (n.getAttribute('aria-disabled') === 'true') return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           selectHub(n.getAttribute('data-hub') || '');
