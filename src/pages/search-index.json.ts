@@ -14,7 +14,7 @@ function buildSwKeywords(text: string, isPaper: boolean): string {
 	const low = text.toLowerCase();
 	const tags: string[] = [isPaper ? 'chapisho makala utafiti akili mnemba' : 'mradi ruzuku akili mnemba'];
 	if (low.includes('clove') || low.includes('zstc')) tags.push('karafuu ubora daraja zanzibar saateni');
-	if (low.includes('cassava') || low.includes('cropguard') || low.includes('leaf') || low.includes('maize')) tags.push('muhogo mahindi magonjwa majani mazao kilimo');
+	if (low.includes('cassava') || low.includes('leaf') || low.includes('maize')) tags.push('muhogo mahindi magonjwa majani mazao kilimo');
 	if (low.includes('cashew')) tags.push('korosho mikorosho kilimo tanzania');
 	if (low.includes('seaweed') || low.includes('blue economy')) tags.push('mwani uchumi wa buluu pwani bahari');
 	if (low.includes('placenta') || low.includes('polyp') || low.includes('preterm') || low.includes('maternal')) tags.push('afya kliniki kondo la nyuma uzazi pemba');
@@ -62,13 +62,6 @@ export const GET: APIRoute = () => {
 			keywords: 'zstc clove v1 saateni dataset mpeta kappa karafuu pemba unguja'
 		},
 		{
-			title: 'CropGuard Deduplicated Multi-Crop Benchmark',
-			subtitle: '35,420 unique images · 8 crops · 38 classes',
-			category: 'Dataset',
-			url: '/datasets/#agriculture',
-			keywords: 'cropguard cassava leaf disease deduplicated phash benchmark muhogo magonjwa majani mazao'
-		},
-		{
 			title: 'DGS-Bench Field Deployment Protocol',
 			subtitle: '19,397 field cassava images · Tomato & Rice',
 			category: 'Dataset',
@@ -83,11 +76,11 @@ export const GET: APIRoute = () => {
 			keywords: 'calculator interactive mirage threshold p* cara-fm cei dfs edge readiness vikokotoo vifaa'
 		},
 		{
-			title: 'Dual ONNX Live Demo: Cloves, Cassava & CropGuardNet',
-			subtitle: 'Client-side MobileNetV3-Small WebAssembly inference, CropGuardNet (481.6K · 5.00 ms ONNX), camera snap & CAM',
+			title: 'Dual ONNX Live Demo: Cloves & Cassava + CAM',
+			subtitle: 'Client-side MobileNetV3-Small WebAssembly inference, camera snap & visual saliency',
 			category: 'Tool',
 			url: '/tools/#live-demo',
-			keywords: 'onnx wasm demo clove grading cassava disease cropguardnet 481.6k cam saliency heatmap camera browser offline akili mnemba karafuu muhogo jaribio'
+			keywords: 'onnx wasm demo clove grading cassava disease cam saliency heatmap camera browser offline akili mnemba karafuu muhogo jaribio'
 		},
 		{
 			title: 'AgriAI Bias Card & Dataset Audit Generator',
@@ -112,17 +105,17 @@ export const GET: APIRoute = () => {
 		},
 		{
 			title: 'Annual Impact Report (2025-2026)',
-			subtitle: 'Print-ready synthesis of 20 papers, grants, MTech alumni & open tools',
+			subtitle: 'Print-ready synthesis of 15 peer-reviewed papers, grants, MTech alumni & open tools',
 			category: 'Page',
 			url: '/annual-report/',
 			keywords: 'annual impact report pdf print summary publications alumni datasets ripoti ya mwaka athari machapisho ruzuku'
 		},
 		{
 			title: 'Dataset Explorer & Sample Browser',
-			subtitle: 'Interactive split bars and sample imagery for ZSTC, CLOVES, Cassava & CropGuard',
+			subtitle: 'Interactive split bars and sample imagery for ZSTC, CLOVES & Cassava',
 			category: 'Dataset',
 			url: '/datasets/#explorer',
-			keywords: 'dataset explorer sample browser zstc cloves cassava cropguard phash splits kichunguzi seti za data karafuu muhogo'
+			keywords: 'dataset explorer sample browser zstc cloves cassava splits kichunguzi seti za data karafuu muhogo'
 		},
 		{
 			title: 'Zanzibar Swahili Corpus & Dira Provenance Protocol',
@@ -140,14 +133,14 @@ export const GET: APIRoute = () => {
 		},
 		{
 			title: 'SAAIL Lab 1-Page Print Fact Sheet',
-			subtitle: 'A4/Letter institutional summary: 4 pillars, ZSTC/CropGuard datasets & verified KPIs',
+			subtitle: 'A4/Letter institutional summary: 4 pillars, ZSTC/DGS-Bench datasets & verified KPIs',
 			category: 'Page',
 			url: '/fact-sheet/',
 			keywords: 'fact sheet pdf print one page summary pillars grants partners zanzibar akili mnemba muhtasari maabara chapisha'
 		},
 		{
 			title: 'Prospective Student Eligibility & Track Matcher',
-			subtitle: 'Match MTech, BS, or Visiting Researcher track and generate a tailored draft email',
+			subtitle: 'Match MTech, BS, or Visiting Researcher track and generate a custom draft email',
 			category: 'Page',
 			url: '/hiring/#track-matcher',
 			keywords: 'track matcher quiz mtech bs visiting researcher draft application apply fomu ya kujiunga masomo ushauri'
@@ -161,7 +154,7 @@ export const GET: APIRoute = () => {
 		},
 		{
 			title: 'Mobile Applications & Open-Source Toolkits',
-			subtitle: 'Ubora-AI, Maize App, CropGuardNet, DGS-Bench, CARA-FM',
+			subtitle: 'Ubora-AI, Maize App, DGS-Bench, CARA-FM',
 			category: 'Tool',
 			url: '/tools/',
 			keywords: 'mobile app flutter tflite onnx pytorch python pip install programu za simu vifaa mahindi korosho mwani'

@@ -53,7 +53,6 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 						<button id="expTabZstc" type="button" role="tab" aria-selected="true" aria-controls="expPanelZstc" tabindex="0" class="exp-tab is-active" data-exp-target="expPanelZstc">ZSTC-Clove-V1 (5,298)</button>
 						<button id="expTabCloves" type="button" role="tab" aria-selected="false" aria-controls="expPanelCloves" tabindex="-1" class="exp-tab" data-exp-target="expPanelCloves">CLOVES-4603 (4,603)</button>
 						<button id="expTabCassava" type="button" role="tab" aria-selected="false" aria-controls="expPanelCassava" tabindex="-1" class="exp-tab" data-exp-target="expPanelCassava">DGS-Bench &amp; Cassava (19,397+)</button>
-						<button id="expTabCropguard" type="button" role="tab" aria-selected="false" aria-controls="expPanelCropguard" tabindex="-1" class="exp-tab" data-exp-target="expPanelCropguard">CropGuard Deduplicated (35,420)</button>
 					</div>
 
 					<div id="expPanelZstc" class="exp-panel" role="tabpanel" aria-labelledby="expTabZstc">
@@ -92,7 +91,7 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 					<div id="expPanelCloves" class="exp-panel" role="tabpanel" aria-labelledby="expTabCloves" hidden>
 						<div class="exp-grid">
 							<div class="exp-metrics">
-								<h3>Lot-Aware 5-Seed Stratified Split &amp; Session Integrity</h3>
+								<h3>Lot-Aware 5-Seed Stratified Split &amp; Compositional Auditing</h3>
 								<p>Standardized 224x224 RGB benchmark evaluated under strict 70/10/20 lot-aware splits (<em>n</em> = 921 held-out test buds) plus foreground mask EER auditing.</p>
 								<div class="exp-bars">
 									<div class="exp-bar-row"><span>Training Partition (Seed Lot-Grouped)</span><strong>70% (~3,222)</strong><div class="exp-track"><div class="exp-fill" style="width:70%"></div></div></div>
@@ -101,7 +100,7 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 								</div>
 								<div class="exp-links">
 									<a href="/papers/cloves-4603/" class="btn btn-primary">CLOVES-4603 Summary</a>
-									<a href="/papers/capture-session-confounding-cloves/" class="btn btn-secondary">Session Confounding Audit</a>
+									<a href="/papers/clove-xai-etri2026/" class="btn btn-secondary">ETRI 2026 XAI Paper</a>
 								</div>
 							</div>
 							<div class="exp-figures-pair">
@@ -110,8 +109,8 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 									<figcaption>Commercial clove grade counts across CLOVES-4603.</figcaption>
 								</figure>
 								<figure class="exp-fig-card">
-									<img src="/images/papers/cloves/fig6_confound.png" alt="Capture-session confounding diagnostic across clove tray lighting" loading="lazy" />
-									<figcaption>Background shortcut audit motivating segmentation-first grading.</figcaption>
+									<img src="/images/papers/cloves/cloves4603_pipeline.png" alt="CLOVES-4603 classical texture and deep vision benchmarking pipeline" loading="lazy" />
+									<figcaption>Classical texture and deep vision benchmarking pipeline.</figcaption>
 								</figure>
 							</div>
 						</div>
@@ -146,34 +145,6 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 										</figure>
 									))}
 								</div>
-							</div>
-						</div>
-					</div>
-
-					<div id="expPanelCropguard" class="exp-panel" role="tabpanel" aria-labelledby="expTabCropguard" hidden>
-						<div class="exp-grid">
-							<div class="exp-metrics">
-								<h3>Specimen UUID + 64-Bit pHash Deduplication Funnel</h3>
-								<p>Purges 80,238 leaked offline augmentations before 8-fold leave-one-crop-out evaluation across 38 disease classes.</p>
-								<div class="exp-bars">
-									<div class="exp-bar-row"><span>Raw Augmented Archive (Contaminated)</span><strong>115,658 (100%)</strong><div class="exp-track"><div class="exp-fill" style="width:100%"></div></div></div>
-									<div class="exp-bar-row"><span>Purged Duplicates (UUID + 64-bit pHash)</span><strong>80,238 (69.4%)</strong><div class="exp-track"><div class="exp-fill fill-warn" style="width:69%"></div></div></div>
-									<div class="exp-bar-row"><span>Verified Unique Specimens Retained</span><strong>35,420 (30.6%)</strong><div class="exp-track"><div class="exp-fill" style="width:31%"></div></div></div>
-								</div>
-								<div class="exp-links">
-									<a href="/papers/cropguardnet/" class="btn btn-primary">CropGuardNet Paper</a>
-									<a href="/tools/#live-demo" class="btn btn-secondary">Browser Inference Demo</a>
-								</div>
-							</div>
-							<div class="exp-figures-pair">
-								<figure class="exp-fig-card">
-									<img src="/images/papers/cropguardnet/fig01_dataset_distribution.png" alt="Deduplicated multi-crop specimen distribution across 8 species" loading="lazy" />
-									<figcaption>Deduplicated 8-crop, 38-class distribution.</figcaption>
-								</figure>
-								<figure class="exp-fig-card">
-									<img src="/images/papers/cropguardnet/fig_degradation_samples.png" alt="Field perturbation robustness test image samples" loading="lazy" />
-									<figcaption>Stress-test corruption profiles evaluated by CropGuardNet.</figcaption>
-								</figure>
 							</div>
 						</div>
 					</div>
@@ -245,39 +216,6 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 							<div class="ds-links">
 								<a href="/papers/zstc-clove-v1/" class="btn btn-primary">Project Page</a>
 								<a href="https://github.com/saaillab/zstc-clove-v1" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
-							</div>
-						</article>
-
-						<article class="ds-card">
-							<div class="ds-meta">
-								<span class="ds-badge">35,420 Unique Images</span>
-								<span class="ds-venue">Under Peer Review</span>
-							</div>
-							<h3>CropGuard Deduplicated Multi-Crop Benchmark</h3>
-							<p>
-								Leak-free cross-crop foliar pathology suite across 8 crops and 38 disease classes constructed by purging 80,238 offline-augmented duplicate PlantVillage copies via specimen UUID grouping and 64-bit DCT perceptual hashing.
-							</p>
-							<div class="spec-pills">
-								<span>8 crops · 38 classes</span><span>UUID + 64-bit pHash</span><span>CC BY-NC 4.0</span>
-							</div>
-							<div class="code-copy-bar">
-								<code>git clone https://github.com/saaillab/CropGuardNet.git</code>
-								<button type="button" class="copy-cmd-btn" data-copy="git clone https://github.com/saaillab/CropGuardNet.git">Copy</button>
-							</div>
-							<details class="datasheet-drawer">
-								<summary data-i18n="datasets.datasheet_summary">Datasheet &amp; Governance Card</summary>
-								<dl class="datasheet-dl">
-									<div><dt>Classes &amp; Labels</dt><dd>8 crops across 38 disease/healthy classes; 35,420 deduplicated leaf images</dd></div>
-									<div><dt>Modality &amp; Resolution</dt><dd>224x224 RGB foliar disease images with clean and field-transfer subsets</dd></div>
-									<div><dt>Split Protocol</dt><dd>80,238 duplicates purged via specimen UUID grouping + 64-bit DCT pHash; 8-fold leave-one-crop-out</dd></div>
-									<div><dt>Collection Context</dt><dd>Curated public multi-crop pathology cohorts plus PlantDoc uncurated smartphone test images</dd></div>
-									<div><dt>License &amp; Ethics</dt><dd>CC BY-NC 4.0 · Manifest-only redistribution preserving upstream crop dataset terms</dd></div>
-									<div><dt>Access &amp; Citation</dt><dd>Deduplication manifests &amp; scripts (<a href="/papers/cropguardnet/">CropGuardNet Paper</a>)</dd></div>
-								</dl>
-							</details>
-							<div class="ds-links">
-								<a href="/papers/cropguardnet/" class="btn btn-primary">Project Page</a>
-								<a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Manifests ↗</a>
 							</div>
 						</article>
 

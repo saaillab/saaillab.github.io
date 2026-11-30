@@ -66,11 +66,6 @@ export const PROJECTS: LabProject[] = [
         title: 'Digital Sovereignty or Digital Serfdom? AI Strategies, Geopolitics, and the Quest for an Equitable Global South',
         slug: 'digital-sovereignty-serfdom-2025',
         venue: 'PAIG Workshop @ EurIPS 2025'
-      },
-      {
-        title: 'AI-Powered Surveillance, Internet Shutdowns, and Digital Citizenship as Resistance in East Africa',
-        slug: 'digital-authoritarianism-east-africa',
-        venue: 'Under Review · Info. Tech. for Dev. (2026)'
       }
     ]
   },
@@ -114,7 +109,7 @@ export const PROJECTS: LabProject[] = [
   },
   {
     slug: 'ubora-ai',
-    title: 'Ubora-AI: Auditable Commercial Clove Grading & Capture-Session Integrity',
+    title: 'Ubora-AI: Auditable Commercial Clove Grading & Explainable Vision',
     shortTitle: 'Ubora-AI Clove Grading',
     pillar: 'Precision Agriculture',
     badge: 'ETRI Q2 + CVPR 2026 V4A',
@@ -124,10 +119,10 @@ export const PROJECTS: LabProject[] = [
     team: ['Patrick Vincent Ndowo'],
     partners: ['Zanzibar State Trading Corporation (ZSTC)', 'IIT Madras Zanzibar'],
     summary:
-      'Participatory computer vision datasets (CLOVES-4603, ZSTC-Clove-V1), compositional Explanation Evidence Ratio (EER) auditing, capture-session confounding diagnostics, and the offline Ubora-AI Flutter mobile grading app.',
+      'Participatory computer vision datasets (CLOVES-4603, ZSTC-Clove-V1), compositional Explanation Evidence Ratio (EER) auditing, and the offline Ubora-AI Flutter mobile grading app.',
     description: [
       'Zanzibar clove grading directly governs farmer payouts across up to a 53% price gap between Commercial Grade I and lower grades, yet inspection at ZSTC warehouses remains manual and subjective.',
-      'In partnership with ZSTC Saateni inspectors, SAAIL Lab released public commercial benchmarks (CLOVES-4603 and ZSTC-Clove-V1), proved in ETRI Journal (2026) that segmentation-first compositional pipelines achieve 100% Explanation Evidence Ratio on true clove tissue, identified capture-session background shortcuts, and shipped the quantized INT8 Ubora-AI Flutter app.'
+      'In partnership with ZSTC Saateni inspectors, SAAIL Lab released public commercial benchmarks (CLOVES-4603 and ZSTC-Clove-V1), proved in ETRI Journal (2026) that segmentation-first compositional pipelines achieve 100% Explanation Evidence Ratio on true clove tissue, and shipped the quantized INT8 Ubora-AI Flutter app.'
     ],
     objectives: [
       'Release standardized, multi-grade commercial clove imagery collected under authentic ZSTC grading workflows.',
@@ -154,9 +149,9 @@ export const PROJECTS: LabProject[] = [
         venue: 'CVPR 2026 V4A Workshop'
       },
       {
-        title: 'Capture-session confounding undermines measurement validity in deep clove grading',
-        slug: 'capture-session-confounding-cloves',
-        venue: 'Manuscript Under Peer Review'
+        title: 'Deep Learning Feasibility Study for Automated Clove Quality Classification (ZSTC-Clove-V1)',
+        slug: 'zstc-clove-v1',
+        venue: 'AI4EAC / EAC STI 2026 (Travel Grant)'
       },
       {
         title: 'From Art to Algorithms: Co-Designing AI for Clove Grading with Zanzibar Indigenous Experts',
@@ -167,11 +162,11 @@ export const PROJECTS: LabProject[] = [
   },
   {
     slug: 'cropguard-pathology',
-    title: 'CropGuardNet & DGS-Bench: Leak-Free Field Crop Pathology & Auditing',
-    shortTitle: 'CropGuardNet & DGS-Bench',
+    title: 'Field Crop Pathology & Deployment Auditing (DGS-Bench)',
+    shortTitle: 'Field Crop Pathology & DGS-Bench',
     pillar: 'Precision Agriculture',
-    badge: 'DLI 2026 Best Poster · 200 FPS ONNX',
-    status: 'Published Suite + Manuscript Under Review',
+    badge: 'DLI 2026 Best Poster · DSA 2026 Oral',
+    status: 'Published Benchmark Suite',
     funding: 'IIT Madras Zanzibar & Deakin Cotutelle Collaboration',
     lead: 'Innocent Nyalala',
     team: [
@@ -183,30 +178,25 @@ export const PROJECTS: LabProject[] = [
     ],
     partners: ['IIT Madras Zanzibar', 'Deakin University', 'Nanjing Agricultural University'],
     summary:
-      'Leak-free UUID and 64-bit pHash deduplication across 35,420 unique leaf images, sub-megabyte CropGuardNet ONNX inference (481.6K params, 5.00 ms), DGS-Bench field gap auditing, and DSA 2026 data-efficiency bounds.',
+      'Balanced field deployment gap auditing (DGS-Bench), AgriAI Bias Card representativeness checks, few-shot and synthetic scarcity bounds at DSA 2026, and offline TFLite INT8 foliar triage.',
     description: [
-      'Prior plant disease detectors report inflated >99% accuracies driven by augmented duplicate leakage across splits and break catastrophically when evaluated on authentic smallholder field photographs.',
-      'This core research thrust pairs leak-free multi-crop modeling (CropGuardNet across 8 crops and 38 classes) with formal deployment auditing (DGS-Bench Best Poster at DLI 2026), few-shot budget scaling and DCGAN failure proofs at DSA 2026 Kampala, and offline TFLite INT8 Android tooling.'
+      'Plant disease classifiers trained on skewed laboratory splits often mask minority-class failure and background shortcuts when deployed on smartphone field photographs across East Africa.',
+      'This core research thrust pairs formal deployment auditing (DGS-Bench Best Poster at DLI 2026 Lagos) with few-shot budget scaling and DCGAN failure proofs at DSA 2026 Kampala, signal-rectification mechanisms in COMPAG (2025), and offline TFLite INT8 Android field tooling.'
     ],
     objectives: [
-      'Eliminate offline-augmented train/test contamination via specimen UUID grouping and 64-bit DCT perceptual hashing.',
-      'Engineer sub-0.5M parameter hybrid CNN-Transformer architectures running at 200 FPS in single-thread CPU ONNX.',
-      'Quantify field deployment collapse across minority diseases and publish reproducible Kaggle T4 benchmark suites.'
+      'Quantify field deployment degradation across minority diseases using balanced evaluation metrics and closed-form mirage bounds.',
+      'Evaluate low-shot transfer scaling and generative augmentation failure thresholds on 21,397 Ugandan field cassava photographs.',
+      'Deliver quantized offline TFLite INT8 smartphone workflows pairing foliar lesion segmentation with disease classification.'
     ],
     deliverables: [
-      'CropGuardNet framework & 80,238-duplicate purge audit',
       'DGS-Bench Best Poster deployment gap benchmark (DLI 2026 Lagos)',
-      'Three DSA 2026 Kampala papers + DeepLabV3+/MobileViT offline Maize field app'
+      'Three DSA 2026 Kampala empirical studies & AgriAI Bias Card protocol',
+      'DeepLabV3+ + MobileViT offline Maize TFLite INT8 Android inspector & COMPAG (2025) model'
     ],
-    heroImage: '/images/papers/cropguardnet/fig_xai_master_8crops.png',
-    heroAlt: 'CropGuardNet quad-method explainable AI attribution across eight crop species',
-    githubUrl: 'https://github.com/saaillab/CropGuardNet',
+    heroImage: '/images/papers/dgs2026/fig1_dgs_bar.png',
+    heroAlt: 'DGS-Bench balanced deployment gap metrics across East African cassava field diagnostics',
+    githubUrl: 'https://github.com/saaillab/dgs-bench',
     relatedPapers: [
-      {
-        title: 'CropGuardNet: Unified Lightweight CNN-Transformer with Multi-Scale Attention & XAI',
-        slug: 'cropguardnet',
-        venue: 'Manuscript Under Peer Review (2026)'
-      },
       {
         title: 'DGS-Bench: Measuring the Deployment Gap Requires Balanced Metrics',
         slug: 'dgs-bench',
@@ -221,6 +211,11 @@ export const PROJECTS: LabProject[] = [
         title: 'Few-Shot Transfer Learning for Cassava Leaf Disease Detection Under East African Conditions',
         slug: 'few-shot-cassava-dsa2026',
         venue: 'DSA 2026 Kampala'
+      },
+      {
+        title: 'Rectifying the extremely weakened signals for cassava leaf disease detection',
+        slug: 'cassava-weakened-signals-2025',
+        venue: 'Comput. Electron. Agric. (Elsevier Q1, 2025)'
       }
     ]
   },

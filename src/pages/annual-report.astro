@@ -8,18 +8,14 @@ import { PROJECTS } from '../data/projects';
 
 const saailPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false);
 const totalWorks = saailPubs.length;
-const publishedCount = saailPubs.filter((p) => p.category !== 'preprint').length;
-const underReviewCount = saailPubs.filter((p) => p.category === 'preprint').length;
 const count2026 = saailPubs.filter((p) => p.year === 2026).length;
 const count2025 = saailPubs.filter((p) => p.year === 2025).length;
 const countJournals = saailPubs.filter((p) => p.category === 'journal').length;
 const countConfWksp = saailPubs.filter((p) => p.category === 'conference' || p.category === 'workshop').length;
 const count2025Journal = saailPubs.filter((p) => p.year === 2025 && p.category === 'journal').length;
 const count2025Conf = saailPubs.filter((p) => p.year === 2025 && (p.category === 'conference' || p.category === 'workshop')).length;
-const count2025Review = saailPubs.filter((p) => p.year === 2025 && p.category === 'preprint').length;
 const count2026Journal = saailPubs.filter((p) => p.year === 2026 && p.category === 'journal').length;
 const count2026Conf = saailPubs.filter((p) => p.year === 2026 && (p.category === 'conference' || p.category === 'workshop')).length;
-const count2026Review = saailPubs.filter((p) => p.year === 2026 && p.category === 'preprint').length;
 const svgMaxYear = Math.max(count2025, count2026, 1);
 const barScale = (n: number) => Math.round((n / svgMaxYear) * 280);
 const countClinical = saailPubs.filter((p) =>
@@ -69,12 +65,6 @@ const datasetAuditRows = [
 		status: 'Published · AI4EAC / EAC STI 2026'
 	},
 	{
-		name: 'CropGuard Deduplicated',
-		scope: '35,420 Unique Leaf Images · 8 Crops · 38 Classes',
-		protocol: 'Purged 80,238 duplicates via UUID grouping & 64-bit pHash',
-		status: 'Manifests Public · Manuscript Under Review'
-	},
-	{
 		name: 'DGS-Bench Field Suite',
 		scope: '19,397 Field Cassava + Tomato (10) & Rice (4)',
 		protocol: 'Deterministic 10-seed balanced vs. natural skew (65.8% CMD)',
@@ -103,7 +93,7 @@ const datasetAuditRows = [
 
 <Layout
 	title="Annual Impact Report (2025-2026) | SAAIL Lab · IIT Madras Zanzibar"
-	description="Print-ready annual research and field impact report from SAAIL Lab at IIT Madras Zanzibar covering 20 publications, open datasets, MTech alumni theses, grants, and browser AI tools."
+	description="Print-ready annual research and field impact report from SAAIL Lab at IIT Madras Zanzibar covering 15 peer-reviewed publications, open datasets, MTech alumni theses, grants, and browser AI tools."
 	canonical="https://saaillab.github.io/annual-report/"
 >
 	<ModernHeader currentPage="resources" />
@@ -139,7 +129,7 @@ const datasetAuditRows = [
 						<div class="snap-card">
 							<strong>{totalWorks}</strong>
 							<span class="snap-lbl">SAAIL Lab Papers</span>
-							<span class="snap-sub">{publishedCount} published/accepted · {underReviewCount} under review</span>
+							<span class="snap-sub">{countJournals} journals · {countConfWksp} conf./workshops</span>
 						</div>
 						<div class="snap-card">
 							<strong>2</strong>
@@ -162,7 +152,7 @@ const datasetAuditRows = [
 							<span class="snap-sub">5 PhD · 3 MTech · 3 BS · 4 MTech Alumni</span>
 						</div>
 						<div class="snap-card">
-							<strong>7</strong>
+							<strong>6</strong>
 							<span class="snap-lbl">Open GitHub Repositories</span>
 							<span class="snap-sub">CC BY-NC 4.0 &amp; PMLR CC BY 4.0 code/splits</span>
 						</div>
@@ -195,10 +185,6 @@ const datasetAuditRows = [
 								<span>Conferences &amp; Workshops</span><strong>{countConfWksp}</strong>
 								<div class="bar-track"><div class="bar-fill" style={`width:${Math.round((countConfWksp / totalWorks) * 100)}%`}></div></div>
 							</div>
-							<div class="bar-row">
-								<span>Under Peer Review</span><strong>{underReviewCount}</strong>
-								<div class="bar-track"><div class="bar-fill" style={`width:${Math.round((underReviewCount / totalWorks) * 100)}%`}></div></div>
-							</div>
 						</div>
 						<div class="track-card">
 							<h3>By Primary Research Track</h3>
@@ -222,22 +208,19 @@ const datasetAuditRows = [
 							<div class="report-svg-legend">
 								<span><i class="r-sw r-jour"></i> Journals ({countJournals})</span>
 								<span><i class="r-sw r-conf"></i> Conferences &amp; Workshops ({countConfWksp})</span>
-								<span><i class="r-sw r-rev"></i> Under Peer Review ({underReviewCount})</span>
 							</div>
 						</div>
 						<svg class="report-growth-svg" viewBox="0 0 560 96" role="img" aria-labelledby="repGrowthTitle repGrowthDesc">
 							<title id="repGrowthTitle">SAAIL Lab Yearly Research Output by Venue Tier</title>
-							<desc id="repGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences, {count2026Review} under peer review).</desc>
+							<desc id="repGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences).</desc>
 							<text x="8" y="34" class="r-svg-yr">2025</text>
 							<rect x="64" y="16" width={barScale(count2025Journal)} height="22" rx="4" class="r-bar-jour" />
 							<rect x={64 + barScale(count2025Journal)} y="16" width={barScale(count2025Conf)} height="22" rx="4" class="r-bar-conf" />
-							{count2025Review > 0 && <rect x={64 + barScale(count2025Journal) + barScale(count2025Conf)} y="16" width={barScale(count2025Review)} height="22" rx="4" class="r-bar-rev" />}
 							<text x={72 + barScale(count2025)} y="32" class="r-svg-cnt">{count2025} works</text>
 
 							<text x="8" y="74" class="r-svg-yr">2026</text>
 							<rect x="64" y="56" width={barScale(count2026Journal)} height="22" rx="4" class="r-bar-jour" />
 							<rect x={64 + barScale(count2026Journal)} y="56" width={barScale(count2026Conf)} height="22" rx="4" class="r-bar-conf" />
-							{count2026Review > 0 && <rect x={64 + barScale(count2026Journal) + barScale(count2026Conf)} y="56" width={barScale(count2026Review)} height="22" rx="4" class="r-bar-rev" />}
 							<text x={72 + barScale(count2026)} y="72" class="r-svg-cnt">{count2026} works</text>
 						</svg>
 					</div>

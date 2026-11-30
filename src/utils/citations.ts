@@ -11,14 +11,9 @@ function formatRisAuthor(fullName: string): string {
 
 export function publicationToRis(pub: Publication): string {
 	const cleanDoi = pub.doi ? pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim() : '';
-	const isPreprint = pub.category === 'preprint' || /under peer review|under review/i.test(pub.status);
 	let ty = 'GEN';
-	if (!isPreprint) {
-		if (pub.category === 'journal') ty = 'JOUR';
-		else if (pub.category === 'conference' || pub.category === 'workshop') ty = 'CONF';
-	} else {
-		ty = 'UNPB';
-	}
+	if (pub.category === 'journal') ty = 'JOUR';
+	else if (pub.category === 'conference' || pub.category === 'workshop') ty = 'CONF';
 
 	const lines: string[] = [
 		`TY  - ${ty}`,
@@ -62,20 +57,20 @@ export function publicationToIeee(pub: Publication): string {
 	let authorsStr = '';
 	if (authorList.length === 1) authorsStr = authorList[0];
 	else if (authorList.length === 2) authorsStr = `${authorList[0]} and ${authorList[1]}`;
-	else authorsStr = `${authorList.slice(0, -1).join(', ')}, and ${authorList[authorList.length - 1]}`;
+	else authorsStr = `${authorList.slice(0, -1).join(', ')}, and ${authorsList_last(authorList)}`;
 
-	const isPreprint = pub.category === 'preprint' || /under peer review|under review/i.test(pub.status);
 	const cleanDoi = pub.doi ? pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim() : '';
-	const venueStr = isPreprint ? `Manuscript Under Peer Review (${pub.venueShort})` : pub.venue;
-	const doiPart = !isPreprint && cleanDoi ? ` doi: ${cleanDoi}.` : '';
-	return `${authorsStr}, "${pub.title}," ${venueStr}, ${pub.year}.${doiPart}`;
+	const doiPart = cleanDoi ? ` doi: ${cleanDoi}.` : '';
+	return `${authorsStr}, "${pub.title}," ${pub.venue}, ${pub.year}.${doiPart}`;
+}
+
+function authorsList_last(list: string[]): string {
+	return list[list.length - 1] || '';
 }
 
 export function publicationToPlainText(pub: Publication): string {
 	const authorsStr = pub.authors.map((a) => a.name).join(', ');
-	const isPreprint = pub.category === 'preprint' || /under peer review|under review/i.test(pub.status);
 	const cleanDoi = pub.doi ? pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim() : '';
-	const linkPart = !isPreprint && cleanDoi ? ` https://doi.org/${cleanDoi}` : ` https://saaillab.github.io/papers/${pub.slug}/`;
-	const venuePart = isPreprint ? 'Manuscript Under Peer Review.' : `${pub.venue}.`;
-	return `${authorsStr} (${pub.year}). ${pub.title}. ${venuePart}${linkPart}`;
+	const linkPart = cleanDoi ? ` https://doi.org/${cleanDoi}` : ` https://saaillab.github.io/papers/${pub.slug}/`;
+	return `${authorsStr} (${pub.year}). ${pub.title}. ${pub.venue}.${linkPart}`;
 }

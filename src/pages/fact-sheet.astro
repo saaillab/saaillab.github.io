@@ -8,8 +8,8 @@ import { PROJECTS } from '../data/projects';
 
 const saailPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false);
 const totalWorks = saailPubs.length;
-const publishedCount = saailPubs.filter((p) => p.category !== 'preprint').length;
-const underReviewCount = saailPubs.filter((p) => p.category === 'preprint').length;
+const countJournals = saailPubs.filter((p) => p.category === 'journal').length;
+const countConfWksp = saailPubs.filter((p) => p.category === 'conference' || p.category === 'workshop').length;
 const totalProjects = PROJECTS.length;
 ---
 
@@ -55,7 +55,7 @@ const totalProjects = PROJECTS.length;
 				<section class="fp-kpi-row" aria-label="Verified laboratory metrics">
 					<div class="fp-kpi">
 						<span class="kpi-num">{totalWorks}</span>
-						<span class="kpi-lbl" data-i18n="factsheet.kpi_papers">SAAIL Lab Works ({publishedCount} Published · {underReviewCount} Under Review)</span>
+						<span class="kpi-lbl" data-i18n="factsheet.kpi_papers">Peer-Reviewed SAAIL Lab Papers ({countJournals} Journals · {countConfWksp} Conf./Workshops)</span>
 					</div>
 					<div class="fp-kpi">
 						<span class="kpi-num">{metrics.citations.toLocaleString('en-US')}</span>
@@ -76,7 +76,7 @@ const totalProjects = PROJECTS.length;
 						<h3 data-i18n="factsheet.sec_pillars">Four Core Research Pillars</h3>
 						<ul class="fp-list">
 							<li>
-								<strong>1. Agricultural &amp; Coastal Computer Vision:</strong> Lot-aware clove grading (<code>ZSTC-Clove-V1</code> 5,298 images; <code>CLOVES-4603</code>) and cross-crop disease triage (<code>CropGuardNet</code> 481.6K params, 5.00 ms ONNX latency).
+								<strong>1. Agricultural &amp; Coastal Computer Vision:</strong> Lot-aware clove grading (<code>ZSTC-Clove-V1</code> 5,298 images; <code>CLOVES-4603</code> CVPR 2026 V4A; <code>ETRI Journal 2026</code> compositional XAI with 100% EER) and cassava foliar benchmarks (<code>COMPAG 2025</code>, <code>DSA 2026</code>).
 							</li>
 							<li>
 								<strong>2. Swahili NLP &amp; Coastal Provenance:</strong> Native Zanzibar Kiunguja corpus auditing translationese calques and spoken QA under the <em>Dira</em> provenance protocol.
@@ -94,7 +94,7 @@ const totalProjects = PROJECTS.length;
 						<h3 data-i18n="factsheet.sec_assets">Open Benchmarks, Edge Apps &amp; Recognition</h3>
 						<ul class="fp-list">
 							<li>
-								<strong>Offline Edge Inference:</strong> Dual browser WebAssembly ONNX demos at <code>/tools/#live-demo</code> (ZSTC clove grading and cassava disease triage), paired with the <code>CropGuardNet</code> peer-review checkpoint summary and Flutter INT8 mobile field builds (<code>Ubora-AI</code>, Maize TFLite).
+								<strong>Offline Edge Inference:</strong> Dual browser WebAssembly ONNX demos at <code>/tools/#live-demo</code> (ZSTC clove grading and cassava disease triage), plus Flutter INT8 mobile field builds (<code>Ubora-AI</code>, Maize TFLite).
 							</li>
 							<li>
 								<strong>Diagnostic Frameworks:</strong> Public <code>DGS-Bench</code> closed-form p* mirage calculator, <code>CARA-FM</code> equity scorer, and 5-dimension <code>AgriAI Bias Card</code> exporter.

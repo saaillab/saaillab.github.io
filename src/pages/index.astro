@@ -6,7 +6,6 @@ import metrics from '../data/scholar-metrics.json';
 import { PUBLICATIONS } from '../data/publications';
 
 const featuredSlugs = [
-	'cropguardnet',
 	'clove-xai-etri2026',
 	'dgs-bench',
 	'cloves-4603',
@@ -55,21 +54,21 @@ const featuredPubs = featuredSlugs
 
 					<!-- Prominent Full-Visibility Hero Visual (NOT squished by sub-cards) -->
 					<div class="hero-visual">
-						<a href="/papers/cropguardnet/" class="architecture-frame" aria-label="View CropGuardNet project page">
+						<a href="/papers/clove-xai-etri2026/" class="architecture-frame" aria-label="View Compositional Clove XAI paper page">
 							<div class="frame-header">
-								<span class="frame-tag">Flagship System · Manuscript Under Review</span>
-								<span class="frame-spec">481.6K Params · 63.8M FLOPs · 5.00 ms ONNX</span>
+								<span class="frame-tag">Flagship Published Work · ETRI Journal 2026</span>
+								<span class="frame-spec">99.45% Macro-F1 · 100% EER · Wiley/ETRI SCI</span>
 							</div>
 							<div class="frame-img-wrap">
 								<img
-									src="/images/papers/cropguardnet/architecture.png"
-									alt="CropGuardNet Unified Lightweight CNN-Transformer Architecture"
+									src="/images/papers/etri2026/fig1_pipeline.png"
+									alt="SAAIL Lab Segmentation-First Compositional Explainable Clove Grading Architecture"
 									class="architecture-img"
 									loading="eager"
 								/>
 							</div>
 							<div class="frame-footer">
-								<span>CropGuardNet: Leak-free cross-crop diagnostics across 35,420 unique leaf images</span>
+								<span>Compositional XAI: Segmentation-first clove grading with 100% EER on 4,603 ZSTC buds</span>
 								<span class="frame-link">Open Paper Page &rarr;</span>
 							</div>
 						</a>
@@ -90,9 +89,9 @@ const featuredPubs = featuredSlugs
 						<span class="impact-sub">h-index {metrics.hIndex} · i10 {metrics.i10Index}</span>
 					</a>
 					<a href="/publications/" class="impact-stat impact-stat-link">
-						<span class="impact-num">{metrics.saailPublishedCount} + {metrics.saailUnderReviewCount}</span>
+						<span class="impact-num">{saailPubCount}</span>
 						<span class="impact-lbl">SAAIL Lab Papers</span>
-						<span class="impact-sub">Published · Under Review</span>
+						<span class="impact-sub">Peer-Reviewed &amp; Accepted</span>
 					</a>
 					<a href="/projects/" class="impact-stat impact-stat-link">
 						<span class="impact-num">7 Programs</span>
@@ -160,7 +159,7 @@ const featuredPubs = featuredSlugs
 						</div>
 						<h3>AI for Precision Agriculture &amp; Blue Economy</h3>
 						<p>
-							Deep learning and computer vision systems for Tanzanian cashew orchard monitoring (CashewAI), Zanzibar clove grading (CLOVES-4603, ZSTC-Clove-V1), coastal seaweed Ice-Ice disease and marine heatwave modeling, and unified cross-crop leaf pathology (CropGuardNet).
+							Deep learning and computer vision systems for Tanzanian cashew orchard monitoring (CashewAI), Zanzibar clove grading (CLOVES-4603, ZSTC-Clove-V1, ETRI 2026 Compositional XAI), field cassava pathology (DGS-Bench, COMPAG 2025), and coastal seaweed aquaculture.
 						</p>
 						<div class="pillar-meta">
 							<span>Cashew</span><span>Cloves</span><span>Seaweed</span><span>Cassava &amp; Maize</span>
@@ -305,7 +304,7 @@ const featuredPubs = featuredSlugs
 					<article class="faq-item">
 						<h3>Where can researchers access SAAIL Lab datasets and publications?</h3>
 						<p>
-							All peer-reviewed manuscripts, curated vision benchmarks such as CLOVES-4603, ZSTC-Clove-V1, and CropGuardNet's 35,420-image pathology dataset, Swahili language corpora, and reproducible PyTorch/ONNX codebases are indexed at <a href="/publications/" class="inline-link">saaillab.github.io/publications</a> and <a href="https://github.com/saaillab" target="_blank" rel="noopener" class="inline-link">github.com/saaillab</a>.
+							All peer-reviewed manuscripts, curated vision benchmarks such as CLOVES-4603, ZSTC-Clove-V1, and DGS-Bench cassava field protocols, Swahili language corpora, and reproducible PyTorch/ONNX codebases are indexed at <a href="/publications/" class="inline-link">saaillab.github.io/publications</a> and <a href="https://github.com/saaillab" target="_blank" rel="noopener" class="inline-link">github.com/saaillab</a>.
 						</p>
 					</article>
 
@@ -353,7 +352,7 @@ const featuredPubs = featuredSlugs
 		      "name": "Where can researchers access SAAIL Lab datasets and publications?",
 		      "acceptedAnswer": {
 		        "@type": "Answer",
-		        "text": "All peer-reviewed manuscripts, curated vision benchmarks such as CLOVES-4603, ZSTC-Clove-V1, and CropGuardNet's 35,420-image pathology dataset, Swahili language corpora, and reproducible PyTorch and ONNX codebases are indexed at https://saaillab.github.io/publications/ and https://github.com/saaillab."
+		        "text": "All peer-reviewed manuscripts, curated vision benchmarks such as CLOVES-4603, ZSTC-Clove-V1, and DGS-Bench cassava field protocols, Swahili language corpora, and reproducible PyTorch and ONNX codebases are indexed at https://saaillab.github.io/publications/ and https://github.com/saaillab."
 		      }
 		    },
 		    {

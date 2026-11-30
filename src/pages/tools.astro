@@ -74,7 +74,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 						</ul>
 						<div class="tool-links">
 							<a href="/projects/cropguard-pathology/" class="btn btn-primary">Crop Pathology Project</a>
-							<a href="/papers/cropguardnet/" class="btn btn-secondary">CropGuardNet Paper</a>
+							<a href="/papers/dgs-bench/" class="btn btn-secondary">DGS-Bench Paper</a>
 						</div>
 					</article>
 				</div>
@@ -91,25 +91,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				</div>
 
 				<div class="apps-grid apps-grid-2">
-					<article class="tool-card">
-						<div class="tool-top">
-							<span class="tool-badge badge-code">PyTorch · ONNX</span>
-							<span class="tool-status">5.00 ms CPU Inference</span>
-						</div>
-						<h3>CropGuardNet Framework</h3>
-						<p class="tool-desc">
-							Training, UUID + 64-bit pHash deduplication auditor (80,238 duplicates purged), 20-regime corruption suite, 8-fold leave-one-crop-out evaluation, and four-method XAI faithfulness suite.
-						</p>
-						<div class="code-copy-bar">
-							<code>git clone https://github.com/saaillab/CropGuardNet.git && cd CropGuardNet</code>
-							<button type="button" class="copy-cmd-btn" data-copy="git clone https://github.com/saaillab/CropGuardNet.git && cd CropGuardNet">Copy</button>
-						</div>
-						<div class="tool-links">
-							<a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repo ↗</a>
-							<a href="/papers/cropguardnet/" class="btn btn-secondary">Paper Summary</a>
-						</div>
-					</article>
-
 					<article class="tool-card">
 						<div class="tool-top">
 							<span class="tool-badge badge-code">Python Package · Pytest</span>
@@ -212,16 +193,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 						data-classes={JSON.stringify(cassavaMeta.classes)}
 						data-i18n="demo.tab_cassava"
 					>Ugandan Cassava Pathology (5 Classes)</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected="false"
-						aria-controls="demoCropGuardPanel"
-						tabindex="-1"
-						class="demo-tab"
-						data-model-key="cropguard"
-						data-i18n="demo.tab_cropguard"
-					>CropGuardNet Multi-Crop (481.6K · 5.00 ms)</button>
 				</div>
 
 				<div class="demo-panel" id="demoPanelShell">
@@ -327,68 +298,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 
 						<div id="demoStatusBox" class="calc-alert alert-ok" role="status" aria-live="polite" data-i18n="demo.ready_hint">
 							Ready: ONNX WebAssembly weights load lazily on first click so initial page load stays fast.
-						</div>
-					</div>
-				</div>
-
-				<div class="demo-panel demo-cg-panel" id="demoCropGuardPanel" hidden>
-					<div class="demo-left">
-						<div class="demo-specs-row">
-							<span class="tool-badge badge-mobile">Peer-Review Checkpoint · ONNX Upon Acceptance</span>
-							<span class="tool-status">1.84 MB · 481,574 Params · 63.8M FLOPs · 5.00 ms CPU</span>
-						</div>
-						<p class="demo-instructions">
-							CropGuardNet unifies multi-scale dilated convolutions and a 2-head Vision Transformer across 35,420 UUID- and 64-bit pHash-deduplicated leaf images (8 crops, 38 classes), achieving 99.17% accuracy and 0.9874 F1-macro after purging 80,238 leaked duplicates.
-						</p>
-						<div class="cg-proto-pills" role="group" aria-label="Select CropGuardNet inspection protocol view">
-							<button type="button" class="cg-pill is-active" data-cg-view="dedup" aria-pressed="true">UUID + pHash Purge (80,238)</button>
-							<button type="button" class="cg-pill" data-cg-view="arch" aria-pressed="false">481.6K Architecture</button>
-							<button type="button" class="cg-pill" data-cg-view="xai" aria-pressed="false">4-Family XAI &amp; 20 Corruptions</button>
-						</div>
-						<div id="cgProtocolBox" class="cg-protocol-box">
-							<strong>Leakage-Controlled Multi-Crop Audit:</strong>
-							<p>Specimen UUID grouping and 64-bit DCT perceptual hashing purged 80,238 augmented PlantVillage duplicates prior to 8-fold leave-one-crop-out evaluation across 38 classes.</p>
-						</div>
-						<div class="demo-actions-row">
-							<a href="/papers/cropguardnet/" class="btn btn-primary">CropGuardNet Summary &rarr;</a>
-							<a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Manifests ↗</a>
-						</div>
-					</div>
-					<div class="demo-right">
-						<div class="cg-matrix-wrap">
-							<table class="cg-matrix" aria-label="Edge ONNX checkpoint benchmark matrix">
-								<thead>
-									<tr>
-										<th>Model Checkpoint</th>
-										<th>Params / Size</th>
-										<th>CPU Latency</th>
-										<th>Status / Score</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr class="cg-highlight-row">
-										<td><strong>CropGuardNet (8 Crops)</strong></td>
-										<td>481.6K · 1.84 MB</td>
-										<td>5.00 ms</td>
-										<td>99.17% Acc · Under Review</td>
-									</tr>
-									<tr>
-										<td><strong>ZSTC Cloves MobileNetV3-S</strong></td>
-										<td>929.3K · 3.57 MB</td>
-										<td>4.54 ms</td>
-										<td>94.20% Acc · Live WASM</td>
-									</tr>
-									<tr>
-										<td><strong>Cassava MobileNetV3-S</strong></td>
-										<td>929.9K · 3.57 MB</td>
-										<td>4.43 ms</td>
-										<td>82.48% Acc · Live WASM</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-						<div class="calc-alert alert-warn" role="note">
-							Single-file CropGuardNet WebAssembly ONNX inference activates automatically here once the manuscript completes peer review.
 						</div>
 					</div>
 				</div>
@@ -1147,50 +1056,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			}
 		}
 
-		const demoShell = document.getElementById('demoPanelShell');
-		const cgPanel = document.getElementById('demoCropGuardPanel');
-		const cgPills = Array.from(document.querySelectorAll('.cg-pill')) as HTMLButtonElement[];
-		const cgBox = document.getElementById('cgProtocolBox');
-		let activeCgView: 'dedup' | 'arch' | 'xai' = 'dedup';
-		const CG_VIEWS: Record<'dedup' | 'arch' | 'xai', { titleEn: string; bodyEn: string; titleSw: string; bodySw: string }> = {
-			dedup: {
-				titleEn: 'Leakage-Controlled Multi-Crop Audit:',
-				bodyEn: 'Specimen UUID grouping and 64-bit DCT perceptual hashing purged 80,238 augmented PlantVillage duplicates prior to 8-fold leave-one-crop-out evaluation across 38 classes.',
-				titleSw: 'Ukaguzi Bila Uvujaji katika Mazao Mengi:',
-				bodySw: 'Makundi ya UUID na 64-bit DCT pHash viliondoa nakala rudufu 80,238 za PlantVillage kabla ya tathmini ya kuacha zao moja nje mara 8 katika madaraja 38.'
-			},
-			arch: {
-				titleEn: 'Sub-Megabyte Conditioned Architecture:',
-				bodyEn: 'Combines multi-scale dilated depthwise convolutions with a 2-head Vision Transformer and Crop-Aware Conditioning in 481,574 parameters (63.8M FLOPs, 1.84 MB, 200 FPS CPU).',
-				titleSw: 'Muundo Mwepesi wa Chini ya Megabaiti 2:',
-				bodySw: 'Inaunganisha depthwise dilated convolutions za ngazi nyingi na Vision Transformer yenye vichwa 2 na Crop-Aware Conditioning katika vigezo 481,574 (63.8M FLOPs, 1.84 MB, 200 FPS).'
-			},
-			xai: {
-				titleEn: 'Four-Family XAI & Corruption Stress Suite:',
-				bodyEn: 'Audited across Grad-CAM++, LayerCAM, LIME, and GradientSHAP alongside 20 severity-controlled field corruption regimes simulating mobile blur, glare, and occlusion.',
-				titleSw: 'Familia Nne za XAI na Majaribio 20 ya Uchakavu:',
-				bodySw: 'Imekaguliwa kwa Grad-CAM++, LayerCAM, LIME, na GradientSHAP pamoja na majaribio 20 ya ukungu wa mwendo, mwanga mkali, na vizuizi shambani.'
-			}
-		};
-		function renderCgView() {
-			if (!cgBox) return;
-			const v = CG_VIEWS[activeCgView];
-			const isSw = document.documentElement.lang === 'sw';
-			cgBox.innerHTML = `<strong>${isSw ? v.titleSw : v.titleEn}</strong><p>${isSw ? v.bodySw : v.bodyEn}</p>`;
-		}
-		cgPills.forEach((p) => {
-			p.addEventListener('click', () => {
-				const vw = (p.getAttribute('data-cg-view') || 'dedup') as 'dedup' | 'arch' | 'xai';
-				activeCgView = vw;
-				cgPills.forEach((x) => {
-					const on = x === p;
-					x.classList.toggle('is-active', on);
-					x.setAttribute('aria-pressed', String(on));
-				});
-				renderCgView();
-			});
-		});
-
 		modelTabs.forEach((tab, idx) => {
 			tab.addEventListener('click', () => {
 				const rawKey = tab.getAttribute('data-model-key') || 'cloves';
@@ -1202,15 +1067,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				tab.classList.add('is-active');
 				tab.setAttribute('aria-selected', 'true');
 				tab.setAttribute('tabindex', '0');
-				if (rawKey === 'cropguard') {
-					if (demoShell) demoShell.hidden = true;
-					if (cgPanel) cgPanel.hidden = false;
-					renderCgView();
-				} else {
-					if (cgPanel) cgPanel.hidden = true;
-					if (demoShell) demoShell.hidden = false;
-					syncModelUI(rawKey === 'cassava' ? 'cassava' : 'cloves');
-				}
+				syncModelUI(rawKey === 'cassava' ? 'cassava' : 'cloves');
 			});
 			tab.addEventListener('keydown', (e: KeyboardEvent) => {
 				let next: number | null = null;
@@ -1328,7 +1185,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 					: 'Caching ONNX weights and demo images for offline field use...';
 			}
 			try {
-				const cache = await caches.open('saail-lab-v6');
+				const cache = await caches.open('saail-lab-v7');
 				const assets = [
 					'/vendor/ort/ort.wasm.min.js',
 					'/vendor/ort/ort-wasm-simd-threaded.mjs',
@@ -1377,7 +1234,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		});
 
 		window.addEventListener('saail:langchange', () => {
-			renderCgView();
 			const cfg = MODELS[activeModel];
 			const isSw = document.documentElement.lang === 'sw';
 			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);

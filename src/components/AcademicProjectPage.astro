@@ -12,7 +12,6 @@ const risCitation = publicationToRis(pub);
 
 const cleanDoi = pub.doi ? pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim() : '';
 const doiUrl = cleanDoi ? `https://doi.org/${cleanDoi}` : '';
-const isPreprint = pub.category === 'preprint';
 const isPdfUrl = Boolean(pub.paperUrl && (/\.pdf($|\?)/i.test(pub.paperUrl) || /openreview\.net\/pdf/i.test(pub.paperUrl)));
 const pdfTarget = pub.pdfUrl || (isPdfUrl ? pub.paperUrl : '');
 const absPdfUrl = pdfTarget
@@ -85,8 +84,6 @@ headMetaLines.push(`<meta name="DC.publisher" content="SAAIL Lab, IIT Madras Zan
 const headMetaHtml = headMetaLines.join('\n  ');
 
 const saailDropdownPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false).sort((a, b) => {
-  if (a.slug === 'cropguardnet') return -1;
-  if (b.slug === 'cropguardnet') return 1;
   if (b.year !== a.year) return b.year - a.year;
   return b.dateISO.localeCompare(a.dateISO);
 });
@@ -204,15 +201,12 @@ const scholarLd: Record<string, unknown> = {
     name: 'SAAIL Lab at IIT Madras Zanzibar',
     url: 'https://saaillab.github.io/'
   },
-  ...(doiUrl ? { sameAs: doiUrl, identifier: cleanDoi } : {})
-};
-
-if (!isPreprint) {
-  scholarLd.isPartOf = {
+  ...(doiUrl ? { sameAs: doiUrl, identifier: cleanDoi } : {}),
+  isPartOf: {
     '@type': pub.category === 'journal' ? 'Periodical' : 'PublicationVolume',
     name: pub.venue
-  };
-}
+  }
+};
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -352,11 +346,7 @@ const breadcrumbLd = {
         </div>
 
         <div class="venue-line">
-          {isPreprint ? (
-            <span>Manuscript Under Peer Review ({pub.year})</span>
-          ) : (
-            <span>{pub.venue}</span>
-          )}
+          <span>{pub.venue}</span>
         </div>
         {pub.award && <div class="award-line">{pub.award}</div>}
 
@@ -578,7 +568,6 @@ const breadcrumbLd = {
                           const isOurs =
                             cell0.includes('(Ours)') ||
                             cell0.startsWith('Total') ||
-                            cell0.includes('CropGuardNet') ||
                             cell0.startsWith('Compositional') ||
                             cell0.includes('(Decomposed)');
                           return (

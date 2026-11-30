@@ -7,14 +7,11 @@ import { PUBLICATIONS } from '../data/publications';
 import { publicationToRis, publicationToIeee, publicationToPlainText } from '../utils/citations';
 
 const saailPubs = PUBLICATIONS.filter((p) => p.isSaailLab !== false).sort((a, b) => {
-	if (a.slug === 'cropguardnet') return -1;
-	if (b.slug === 'cropguardnet') return 1;
 	if (b.year !== a.year) return b.year - a.year;
 	return b.dateISO.localeCompare(a.dateISO);
 });
 
-const publishedCount = saailPubs.filter((p) => p.category !== 'preprint').length;
-const underReviewCount = saailPubs.filter((p) => p.category === 'preprint').length;
+const publishedCount = saailPubs.length;
 const totalWorks = saailPubs.length || 1;
 const count2026 = saailPubs.filter((p) => p.year === 2026).length;
 const count2025 = saailPubs.filter((p) => p.year === 2025).length;
@@ -24,10 +21,8 @@ const countConfWksp = saailPubs.filter((p) => p.category === 'conference' || p.c
 // Year x Venue breakdown for the accessible SVG growth chart
 const count2025Journal = saailPubs.filter((p) => p.year === 2025 && p.category === 'journal').length;
 const count2025Conf = saailPubs.filter((p) => p.year === 2025 && (p.category === 'conference' || p.category === 'workshop')).length;
-const count2025Review = saailPubs.filter((p) => p.year === 2025 && p.category === 'preprint').length;
 const count2026Journal = saailPubs.filter((p) => p.year === 2026 && p.category === 'journal').length;
 const count2026Conf = saailPubs.filter((p) => p.year === 2026 && (p.category === 'conference' || p.category === 'workshop')).length;
-const count2026Review = saailPubs.filter((p) => p.year === 2026 && p.category === 'preprint').length;
 const svgMaxYear = Math.max(count2025, count2026, 1);
 const barScale = (n: number) => Math.round((n / svgMaxYear) * 280);
 const countClinical = saailPubs.filter((p) =>
@@ -61,8 +56,8 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				</p>
 
 				<div class="metrics-strip">
-					<div class="m-chip"><strong>{publishedCount}</strong><span>SAAIL Published / Conf.</span></div>
-					<div class="m-chip"><strong>{underReviewCount}</strong><span>Under Peer Review</span></div>
+					<div class="m-chip"><strong>{countJournals}</strong><span>Peer-Reviewed Journals</span></div>
+					<div class="m-chip"><strong>{countConfWksp}</strong><span>Conferences &amp; Workshops</span></div>
 					<div class="m-chip">
 						<strong>{metrics.citations.toLocaleString()}</strong>
 						<span>PI Career Citations (h-index {metrics.hIndex})</span>
@@ -97,10 +92,6 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 							<span>Conferences &amp; Workshops</span><strong>{countConfWksp}</strong>
 							<div class="ana-track"><div class="ana-fill" style={`width:${Math.round((countConfWksp / totalWorks) * 100)}%`}></div></div>
 						</div>
-						<div class="ana-row">
-							<span>Under Peer Review</span><strong>{underReviewCount}</strong>
-							<div class="ana-track"><div class="ana-fill" style={`width:${Math.round((underReviewCount / totalWorks) * 100)}%`}></div></div>
-						</div>
 					</div>
 					<div class="ana-card">
 						<h3>By Primary Research Track</h3>
@@ -125,22 +116,19 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 						<div class="ana-legend">
 							<span><i class="lg-swatch sw-jour"></i> Journals ({countJournals})</span>
 							<span><i class="lg-swatch sw-conf"></i> Conferences &amp; Workshops ({countConfWksp})</span>
-							<span><i class="lg-swatch sw-rev"></i> Under Peer Review ({underReviewCount})</span>
 						</div>
 					</div>
 					<svg class="pub-growth-svg" viewBox="0 0 560 96" role="img" aria-labelledby="pubGrowthTitle pubGrowthDesc">
 						<title id="pubGrowthTitle">SAAIL Lab Yearly Research Output by Venue Tier</title>
-						<desc id="pubGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences, {count2026Review} under peer review).</desc>
+						<desc id="pubGrowthDesc">In 2025: {count2025} works ({count2025Journal} journals, {count2025Conf} conferences). In 2026: {count2026} works ({count2026Journal} journals, {count2026Conf} conferences).</desc>
 						<text x="8" y="34" class="svg-yr-lbl">2025</text>
 						<rect x="64" y="16" width={barScale(count2025Journal)} height="22" rx="4" class="svg-bar-jour" />
 						<rect x={64 + barScale(count2025Journal)} y="16" width={barScale(count2025Conf)} height="22" rx="4" class="svg-bar-conf" />
-						{count2025Review > 0 && <rect x={64 + barScale(count2025Journal) + barScale(count2025Conf)} y="16" width={barScale(count2025Review)} height="22" rx="4" class="svg-bar-rev" />}
 						<text x={72 + barScale(count2025)} y="32" class="svg-cnt-lbl">{count2025} works</text>
 
 						<text x="8" y="74" class="svg-yr-lbl">2026</text>
 						<rect x="64" y="56" width={barScale(count2026Journal)} height="22" rx="4" class="svg-bar-jour" />
 						<rect x={64 + barScale(count2026Journal)} y="56" width={barScale(count2026Conf)} height="22" rx="4" class="svg-bar-conf" />
-						{count2026Review > 0 && <rect x={64 + barScale(count2026Journal) + barScale(count2026Conf)} y="56" width={barScale(count2026Review)} height="22" rx="4" class="svg-bar-rev" />}
 						<text x={72 + barScale(count2026)} y="72" class="svg-cnt-lbl">{count2026} works</text>
 					</svg>
 				</div>
@@ -148,9 +136,9 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				<div class="controls-bar">
 					<div class="filter-tabs" role="tablist" aria-label="Filter SAAIL Lab publications">
 						<button type="button" role="tab" aria-selected="true" aria-controls="saailList" tabindex="0" class="tab-btn is-active" data-filter="all">All SAAIL Lab ({saailPubs.length})</button>
-						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="published">Published ({publishedCount})</button>
-						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="preprint">Under Review ({underReviewCount})</button>
-						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="policy">Responsible AI, Policy &amp; GovTech</button>
+						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="journal">Journals ({countJournals})</button>
+						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="conference">Conferences &amp; Workshops ({countConfWksp})</button>
+						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="policy">Responsible AI &amp; Policy</button>
 						<button type="button" role="tab" aria-selected="false" aria-controls="saailList" tabindex="-1" class="tab-btn" data-filter="agri">Agriculture &amp; Vision</button>
 					</div>
 
@@ -168,8 +156,8 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 							<option value="journal">Sort: Peer-Reviewed Journals First</option>
 						</select>
 						<button type="button" id="copyPubFilterUrlBtn" class="act-btn bulk-btn">Copy Filter Link</button>
-						<button type="button" id="downloadAllBibBtn" class="act-btn bulk-btn">Download All 20 (.bib)</button>
-						<button type="button" id="downloadAllRisBtn" class="act-btn bulk-btn">Download All 20 (.ris)</button>
+						<button type="button" id="downloadAllBibBtn" class="act-btn bulk-btn">Download All {saailPubs.length} (.bib)</button>
+						<button type="button" id="downloadAllRisBtn" class="act-btn bulk-btn">Download All {saailPubs.length} (.ris)</button>
 					</div>
 				</div>
 				<pre id="allBibBundle" hidden>{allBibBundle}</pre>
@@ -179,7 +167,6 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 
 				<div class="pubs-list" id="saailList">
 					{saailPubs.map((pub, pubIdx) => {
-						const isUnderReview = pub.category === 'preprint';
 						const cleanDoi = pub.doi ? pub.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim() : '';
 						const doiHref = cleanDoi ? `https://doi.org/${cleanDoi}` : '';
 						const isPolicy = pub.topics.some((t) =>
@@ -193,7 +180,7 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 							pub.venueShort,
 							pub.award || '',
 							pub.title,
-							isUnderReview ? 'under review manuscript' : pub.venue,
+							pub.venue,
 							pub.authors.map((a) => a.name).join(' '),
 							pub.keywords.join(' '),
 							pub.topics.join(' '),
@@ -204,7 +191,7 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 						return (
 							<article
 								class="pub-item"
-								data-status={isUnderReview ? 'preprint' : 'published'}
+								data-status="published"
 								data-category={pub.category}
 								data-year={pub.year}
 								data-date={pub.dateISO}
@@ -216,9 +203,7 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 								<div class="saail-row-grid">
 									<div class="saail-meta-col">
 										<span class="badge-year">{pub.year}</span>
-										<span class={isUnderReview ? 'badge-review' : 'badge-venue'}>
-											{isUnderReview ? 'Under Peer Review' : pub.venueShort}
-										</span>
+										<span class="badge-venue">{pub.venueShort}</span>
 										{pub.award && <span class="badge-award">{pub.award}</span>}
 									</div>
 
@@ -240,8 +225,8 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 											))}
 										</p>
 										<p class="pub-venue-line">
-											{isUnderReview ? `Manuscript Under Peer Review (${pub.year})` : `${pub.venue} (${pub.month} ${pub.year})`}
-											{!isUnderReview && pub.impactFactor ? ` · ${pub.impactFactor}` : ''}
+											{`${pub.venue} (${pub.month} ${pub.year})`}
+											{pub.impactFactor ? ` · ${pub.impactFactor}` : ''}
 											{typeof pub.citations === 'number' && pub.citations > 0 ? ` · ${pub.citations} ${pub.citations === 1 ? 'Citation' : 'Citations'}` : ''}
 										</p>
 										<p class="pub-tldr">{pub.tldr}</p>
@@ -249,12 +234,12 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 
 									<div class="pub-actions">
 										<a href={`/papers/${pub.slug}/`} class="act-btn act-primary">Summary &amp; Results &rarr;</a>
-										{!isUnderReview && doiHref && (
+										{doiHref && (
 											<a href={doiHref} target="_blank" rel="noopener" class="act-btn">
 												DOI ↗
 											</a>
 										)}
-										{!isUnderReview && pub.paperUrl && pub.paperUrl !== doiHref && (
+										{pub.paperUrl && pub.paperUrl !== doiHref && (
 											<a href={pub.paperUrl} target="_blank" rel="noopener" class="act-btn">Paper ↗</a>
 										)}
 										{pub.codeUrl && (
@@ -331,7 +316,7 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 		const urlParams = new URLSearchParams(window.location.search);
 
 		let activeFilter = urlParams.get('filter') || 'all';
-		const validFilters = new Set(['all', 'published', 'preprint', 'policy', 'agri']);
+		const validFilters = new Set(['all', 'journal', 'conference', 'policy', 'agri']);
 		if (!validFilters.has(activeFilter)) activeFilter = 'all';
 
 		if (searchInput && urlParams.get('q')) {
@@ -390,14 +375,14 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 
 			Array.from(listEl?.querySelectorAll('.pub-item') || items).forEach((item) => {
 				item.classList.remove('is-last-visible');
-				const st = item.getAttribute('data-status') || '';
+				const cat = item.getAttribute('data-category') || '';
 				const pol = item.getAttribute('data-policy') === 'yes';
 				const agr = item.getAttribute('data-agri') === 'yes';
 				const hay = item.getAttribute('data-search') || '';
 
 				let fOk = true;
-				if (activeFilter === 'published') fOk = st === 'published';
-				else if (activeFilter === 'preprint') fOk = st === 'preprint';
+				if (activeFilter === 'journal') fOk = cat === 'journal';
+				else if (activeFilter === 'conference') fOk = cat === 'conference' || cat === 'workshop';
 				else if (activeFilter === 'policy') fOk = pol;
 				else if (activeFilter === 'agri') fOk = agr;
 
@@ -451,8 +436,8 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 			if (copyFilterUrlBtn) copyFilterUrlBtn.textContent = tFn('Copy Filter Link');
 			const allBibBtn = document.getElementById('downloadAllBibBtn');
 			const allRisBtn = document.getElementById('downloadAllRisBtn');
-			if (allBibBtn) allBibBtn.textContent = tFn('Download All 20 (.bib)');
-			if (allRisBtn) allRisBtn.textContent = tFn('Download All 20 (.ris)');
+			if (allBibBtn) allBibBtn.textContent = tFn('Download All 15 (.bib)');
+			if (allRisBtn) allRisBtn.textContent = tFn('Download All 15 (.ris)');
 			document.querySelector('.filter-tabs')?.setAttribute(
 				'aria-label',
 				isSw ? 'Chuja machapisho ya SAAIL Lab' : 'Filter SAAIL Lab publications'
@@ -756,8 +741,8 @@ const allRisBundle = saailPubs.map((p) => publicationToRis(p)).join('\r\n\r\n');
 				liveEl.textContent = '';
 				requestAnimationFrame(() => {
 					liveEl.textContent = isSw
-						? `Imepakua ${filename} ikiwa na machapisho yote 20.`
-						: `Downloaded ${filename} containing all 20 publications.`;
+						? `Imepakua ${filename} ikiwa na machapisho yote 15.`
+						: `Downloaded ${filename} containing all 15 publications.`;
 				});
 			}
 		}

@@ -187,8 +187,8 @@ def main() -> int:
             }
             locs = [el.text or "" for el in sm_root.findall("sm:url/sm:loc", ns)]
             img_locs = [el.text or "" for el in sm_root.findall("sm:url/im:image/im:loc", ns)]
-            if len(locs) < 40:
-                errors.append(f"sitemap.xml has only {len(locs)} URLs (expected >= 40)")
+            if len(locs) < 37:
+                errors.append(f"sitemap.xml has only {len(locs)} URLs (expected >= 37)")
             if "https://saaillab.github.io/news/" not in locs:
                 errors.append("sitemap.xml missing https://saaillab.github.io/news/")
             if "https://saaillab.github.io/fact-sheet/" not in locs:
@@ -223,8 +223,8 @@ def main() -> int:
         try:
             feed_root = ET.parse(feed_path).getroot()
             items = feed_root.findall("./channel/item")
-            if len(items) != 20:
-                errors.append(f"feed.xml expected 20 SAAIL Lab items, found {len(items)}")
+            if len(items) != 15:
+                errors.append(f"feed.xml expected 15 SAAIL Lab items, found {len(items)}")
         except Exception as exc:
             errors.append(f"Invalid feed.xml: {exc}")
 
@@ -295,6 +295,26 @@ def main() -> int:
         (r"iitmz\.ac\.in/labs", "invalid iitmz.ac.in/labs URL"),
         (r"akili\s+bandia", "deprecated 'akili bandia' term (use 'Akili Mnemba')"),
     ]
+    no_under_review_patterns = [
+        (r"Manuscript\s+Under\s+(?:Peer\s+)?Review", "under-review manuscript phrase"),
+        (r"Under\s+Peer\s+Review", "under-review status"),
+        (r"Under\s+Review\s*·", "under-review venue tag"),
+        (r"\bcropguardnet\b", "under-review CropGuardNet slug/name"),
+        (r"capture-session-confounding-cloves", "under-review capture-session slug"),
+        (r"digital-authoritarianism-east-africa", "under-review digital-authoritarianism slug"),
+        (r"digital-ag-platform-failure-east-africa", "under-review digital-ag-platform slug"),
+        (r"institutional-drivers-digital-ag-ssa", "under-review institutional-drivers slug"),
+        (r"images/papers/cropguardnet", "deleted CropGuardNet image path"),
+        (r"images/papers/govtech", "deleted GovTech image path"),
+        (r"fig6_confound|fig1_workflow", "deleted under-review clove image"),
+    ]
+
+    for extra_out in [DIST / "sitemap.xml", DIST / "feed.xml", DIST / "search-index.json", DIST / "llms.txt"]:
+        if extra_out.exists():
+            eraw = extra_out.read_text(encoding="utf-8", errors="ignore")
+            for pat, desc in no_under_review_patterns:
+                if re.search(pat, eraw, re.I):
+                    errors.append(f"Under-review leak ({desc}) in dist/{extra_out.name}")
 
     for html_file in sorted(DIST.rglob("*.html")):
         rel = html_file.relative_to(DIST).as_posix()
@@ -305,6 +325,10 @@ def main() -> int:
         for pat, desc in restricted_patterns:
             if re.search(pat, raw):
                 errors.append(f"Restricted pattern ({desc}) in dist/{rel}")
+
+        for pat, desc in no_under_review_patterns:
+            if re.search(pat, raw, re.I):
+                errors.append(f"Under-review leak ({desc}) in dist/{rel}")
 
         if not is_culture_redirect and re.search(r"CultureSEEDS|US\$100K|100,000", raw, re.I):
             errors.append(f"Restricted unannounced grant term in dist/{rel}")

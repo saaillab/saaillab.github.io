@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://saaillab.github.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -15,13 +15,13 @@
       <image:caption>Innocent Nyalala, Principal Investigator of SAAIL Lab at IIT Madras Zanzibar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/cropguardnet/architecture.png</image:loc>
-      <image:caption>CropGuardNet Lightweight CNN-Transformer Architecture at SAAIL Lab Zanzibar</image:caption>
+      <image:loc>https://saaillab.github.io/images/papers/etri2026/fig1_pipeline.png</image:loc>
+      <image:caption>Compositional Segmentation-First Explainable Clove Grading Pipeline (ETRI Journal 2026)</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://saaillab.github.io/collaborations/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/contact/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/datasets/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/gallery/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/github/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -71,7 +71,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/hiring/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -81,7 +81,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/news/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/annual-report/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/people/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/publications/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -121,7 +121,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/research/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -131,7 +131,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/resources/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -141,7 +141,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/tools/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -161,7 +161,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/cashew-ai/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -171,17 +171,17 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/cropguard-pathology/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/cropguardnet/fig_xai_master_8crops.png</image:loc>
-      <image:caption>CropGuardNet &amp; DGS-Bench | SAAIL Lab Projects</image:caption>
+      <image:loc>https://saaillab.github.io/images/papers/dgs2026/fig1_dgs_bar.png</image:loc>
+      <image:caption>Field Crop Pathology &amp; DGS-Bench | SAAIL Lab Projects</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/placentavision/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/responsible-ai-global-south/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -201,7 +201,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/seaweed-blue-economy/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -211,7 +211,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/swahili-dira/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -221,7 +221,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/projects/ubora-ai/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -231,7 +231,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/ai-policy-harmonization-tais2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -241,7 +241,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/ai-sovereignty-global-south-aaai2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -251,7 +251,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/auditing-crop-datasets-dsa2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/bafnet-polyp-2025/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -270,18 +270,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://saaillab.github.io/papers/capture-session-confounding-cloves/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/cloves/fig1_workflow.png</image:loc>
-      <image:caption>Capture-Session Confounding in Clove AI | SAAIL Lab · IIT Madras Zanzibar</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://saaillab.github.io/papers/cara-fm/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -291,7 +281,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/cassava-weakened-signals-2025/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -301,7 +291,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/clove-codesign-africhi2025/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -311,7 +301,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/clove-xai-etri2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -321,7 +311,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/cloves-4603/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -330,18 +320,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://saaillab.github.io/papers/cropguardnet/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/cropguardnet/architecture.png</image:loc>
-      <image:caption>CropGuardNet (Cross-Crop Leaf Disease AI) | SAAIL Lab · IIT Madras Zanzibar</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://saaillab.github.io/papers/dcgan-cassava-dsa2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -351,7 +331,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/dgs-bench/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -360,28 +340,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://saaillab.github.io/papers/digital-ag-platform-failure-east-africa/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/govtech/figure_01_taxonomy.png</image:loc>
-      <image:caption>Why Digital Ag Platforms Fail or Survive in EA | SAAIL Lab · IIT Madras Zanzibar</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://saaillab.github.io/papers/digital-authoritarianism-east-africa/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://saaillab.github.io/images/papers/govtech/itd_digital_citizenship.jpeg</image:loc>
-      <image:caption>AI Surveillance &amp; Digital Citizenship in EA | SAAIL Lab · IIT Madras Zanzibar</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://saaillab.github.io/papers/digital-sovereignty-serfdom-2025/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -391,7 +351,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/few-shot-cassava-dsa2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -400,18 +360,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://saaillab.github.io/papers/institutional-drivers-digital-ag-ssa/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://saaillab.github.io/images/og/saail-lab-zanzibar-og.jpg</image:loc>
-      <image:caption>Institutional Barriers in SSA Digital Ag | SAAIL Lab · IIT Madras Zanzibar</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://saaillab.github.io/papers/trustworthy-ai-iclr2026/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -421,7 +371,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/papers/zstc-clove-v1/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -431,7 +381,7 @@
   </url>
   <url>
     <loc>https://saaillab.github.io/fact-sheet/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
