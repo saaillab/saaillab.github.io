@@ -1,4 +1,6 @@
 ---
+import metrics from '../data/scholar-metrics.json';
+
 export interface Props {
 	title?: string;
 	description?: string;
@@ -42,7 +44,7 @@ const {
 		<meta name="description" content={description} />
 
 		<!-- Academic & Research SEO -->
-		<meta name="keywords" content="SAAIL Lab, AI labs in Zanzibar, AI lab Zanzibar, AI research Zanzibar, deep learning Zanzibar, machine learning Zanzibar, computer vision Zanzibar, Swahili NLP Zanzibar, AI for agriculture Zanzibar, AI for healthcare Zanzibar, East Africa AI research lab, Tanzania AI research, IIT Madras Zanzibar, IIT Madras Zanzibar AI Lab, Innocent Nyalala, Sustainable AI for Agriculture and Intelligent Livelihoods, DGS-Bench, CLOVES-4603, ZSTC-Clove-V1, CARA-FM, ETRI Journal, Zanzibar Swahili Corpus, Dira Benchmark, CashewAI, SeaweedAI, PlacentaVision, Responsible AI, Explainable AI, 1281 citations, h-index 15" />
+		<meta name="keywords" content={`SAAIL Lab, AI labs in Zanzibar, AI lab Zanzibar, AI research Zanzibar, deep learning Zanzibar, machine learning Zanzibar, computer vision Zanzibar, Swahili NLP Zanzibar, AI for agriculture Zanzibar, AI for healthcare Zanzibar, East Africa AI research lab, Tanzania AI research, IIT Madras Zanzibar, IIT Madras Zanzibar AI Lab, Innocent Nyalala, Sustainable AI for Agriculture and Intelligent Livelihoods, DGS-Bench, CLOVES-4603, ZSTC-Clove-V1, CARA-FM, ETRI Journal, Zanzibar Swahili Corpus, Dira Benchmark, CashewAI, SeaweedAI, PlacentaVision, Responsible AI, Explainable AI, ${metrics.citations} citations, h-index ${metrics.hIndex}`} />
 		<meta name="author" content="SAAIL Lab" />
 		<meta name="dc.creator" content="SAAIL Lab" />
 		<meta name="dc.title" content={title} />

@@ -76,7 +76,7 @@ def fetch_via_scholar_html() -> dict | None:
         if "gsc_rsb_std" not in html:
             print("[info] Google Scholar returned consent/captcha wall; preserving verified baseline.")
             return None
-        cells = [int(x) for x in re.findall(r'<td class="gsc_rsb_std">(\d+)</td>', html)]
+        cells = [int(x.replace(",", "")) for x in re.findall(r'<td class="gsc_rsb_std">([\d,]+)</td>', html)]
         if len(cells) < 5:
             return None
         return {
@@ -91,12 +91,66 @@ def fetch_via_scholar_html() -> dict | None:
         return None
 
 
+def fetch_via_personal_repo() -> dict | None:
+    url = "https://raw.githubusercontent.com/inyalala/inyalala.github.io/main/src/data/scholar-metrics.json"
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.loads(r.read().decode("utf-8", errors="ignore"))
+        if isinstance(data.get("citations"), int) and data["citations"] > 0:
+            return {
+                "citations": int(data["citations"]),
+                "citationsSince2021": data.get("citationsSince2021"),
+                "hIndex": data.get("hIndex"),
+                "i10Index": data.get("i10Index"),
+                "source": "Personal Portfolio Peer Sync",
+            }
+    except Exception as exc:
+        print(f"[info] Personal repo peer sync skipped ({exc}).")
+    return None
+
+
+def sync_derived_files(current: dict) -> None:
+    cites_fmt = f"{int(current['citations']):,}"
+    since_fmt = f"{int(current['citationsSince2021']):,}"
+    h_idx = int(current["hIndex"])
+    i10_idx = int(current["i10Index"])
+    updated_at = str(current["updatedAt"])
+
+    llms_path = ROOT / "public" / "llms.txt"
+    if llms_path.exists():
+        llms_txt = llms_path.read_text(encoding="utf-8")
+        new_llms = re.sub(
+            r"- \*\*Scholar Metrics \(updated [^)]+\)\*\*: [\d,]+ citations \([\d,]+ since 2021\), h-index \d+, i10-index \d+,",
+            f"- **Scholar Metrics (updated {updated_at})**: {cites_fmt} citations ({since_fmt} since 2021), h-index {h_idx}, i10-index {i10_idx},",
+            llms_txt,
+        )
+        if new_llms != llms_txt:
+            llms_path.write_text(new_llms, encoding="utf-8")
+
+    sw_path = ROOT / "public" / "i18n" / "sw-full.json"
+    if sw_path.exists():
+        sw_raw = sw_path.read_text(encoding="utf-8")
+        new_sw = re.sub(r'"updated": "\d{4}-\d{2}-\d{2}"', f'"updated": "{updated_at}"', sw_raw, count=1)
+        new_sw = re.sub(r"Verified Lab Output \(\d{4}-\d{2}-\d{2}\)", f"Verified Lab Output ({updated_at})", new_sw)
+        new_sw = re.sub(r"Matokeo Yaliyothibitishwa ya Maabara \(\d{4}-\d{2}-\d{2}\)", f"Matokeo Yaliyothibitishwa ya Maabara ({updated_at})", new_sw)
+        new_sw = re.sub(r"Metrics Snapshot \d{4}-\d{2}-\d{2}", f"Metrics Snapshot {updated_at}", new_sw)
+        new_sw = re.sub(r"Takwimu Zilizothibitishwa \d{4}-\d{2}-\d{2}", f"Takwimu Zilizothibitishwa {updated_at}", new_sw)
+        new_sw = re.sub(r"[\d,]+ Google Scholar citations", f"{cites_fmt} Google Scholar citations", new_sw)
+        new_sw = re.sub(r"nukuu [\d,]+ za Google Scholar", f"nukuu {cites_fmt} za Google Scholar", new_sw)
+        if new_sw != sw_raw:
+            json.loads(new_sw)
+            sw_path.write_text(new_sw, encoding="utf-8")
+
+
 def main() -> int:
     current = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     serp_key = os.environ.get("SERPAPI_KEY", "").strip()
     fresh = fetch_via_serpapi(serp_key) if serp_key else None
     if fresh is None:
         fresh = fetch_via_scholar_html()
+    if fresh is None:
+        fresh = fetch_via_personal_repo()
     if not fresh:
         print("No live update available; src/data/scholar-metrics.json kept unchanged.")
         return 0
@@ -113,8 +167,10 @@ def main() -> int:
         current["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         current["source"] = fresh.get("source", current.get("source", "Google Scholar Live Profile"))
         METRICS_PATH.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+        sync_derived_files(current)
         print(f"Updated src/data/scholar-metrics.json -> citations={current['citations']}, h={current['hIndex']}, i10={current['i10Index']}")
     else:
+        sync_derived_files(current)
         print(f"Scholar metrics already up to date (citations={current['citations']}).")
     return 0
 

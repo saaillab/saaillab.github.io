@@ -44,7 +44,7 @@ import metrics from '../data/scholar-metrics.json';
 							<div><strong>{metrics.citations.toLocaleString()}</strong><span>Citations</span></div>
 							<div><strong>{metrics.hIndex}</strong><span>h-index</span></div>
 							<div><strong>{metrics.i10Index}</strong><span>i10-index</span></div>
-							<div><strong>{metrics.saailPublishedCount} + {metrics.saailUnderReviewCount}</strong><span>SAAIL Lab Papers</span></div>
+							<div><strong>{metrics.saailUnderReviewCount > 0 ? `${metrics.saailPublishedCount} + ${metrics.saailUnderReviewCount}` : metrics.saailPublishedCount}</strong><span>SAAIL Lab Papers</span></div>
 						</div>
 						<div class="pi-links">
 							<a href="https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala" target="_blank" rel="noopener" class="btn btn-primary">IITMZ Faculty Profile ↗</a>

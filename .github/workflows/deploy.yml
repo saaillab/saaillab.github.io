@@ -61,7 +61,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       
       - name: Install dependencies
         run: npm install
@@ -71,6 +76,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
+      
+      - name: Verify built dist output
+        run: python scripts/verify_site.py
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

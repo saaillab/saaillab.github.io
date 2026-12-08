@@ -264,7 +264,23 @@ def main() -> int:
     sw_json_path = DIST / "i18n" / "sw-full.json"
     if sw_json_path.exists():
         try:
-            sw_data = json.loads(sw_json_path.read_text(encoding="utf-8"))
+            sw_json_txt = sw_json_path.read_text(encoding="utf-8")
+            metrics_path = ROOT / "src" / "data" / "scholar-metrics.json"
+            if metrics_path.exists():
+                m_data = json.loads(metrics_path.read_text(encoding="utf-8"))
+                cites_int = int(m_data.get("citations", 0))
+                cites_comma = f"{cites_int:,}"
+                if f"{cites_comma} Google Scholar citations" not in sw_json_txt or f"nukuu {cites_comma} za Google Scholar" not in sw_json_txt:
+                    errors.append(f"Citation parity mismatch in dist/i18n/sw-full.json (expected {cites_comma})")
+                llms_dist = DIST / "llms.txt"
+                if llms_dist.exists() and f"{cites_comma} citations" not in llms_dist.read_text(encoding="utf-8", errors="ignore"):
+                    errors.append(f"Citation parity mismatch in dist/llms.txt (expected {cites_comma} citations)")
+                idx_dist = DIST / "index.html"
+                if idx_dist.exists():
+                    idx_raw = idx_dist.read_text(encoding="utf-8", errors="ignore")
+                    if cites_comma not in idx_raw or f"{cites_int} citations" not in idx_raw:
+                        errors.append(f"Citation parity mismatch in dist/index.html (expected {cites_comma} / {cites_int} citations)")
+            sw_data = json.loads(sw_json_txt)
             sw_blocks = sw_data.get("blocks", {})
             sw_titles = sw_data.get("titles", {})
             sw_placeholders = sw_data.get("placeholders", {})
@@ -330,7 +346,7 @@ def main() -> int:
             if re.search(pat, raw, re.I):
                 errors.append(f"Under-review leak ({desc}) in dist/{rel}")
 
-        if not is_culture_redirect and re.search(r"CultureSEEDS|US\$100K|100,000", raw, re.I):
+        if not is_culture_redirect and re.search(r"CultureSEEDS|US\$100K|100,000|FedSeaweed|unrestricted|Google\.org", raw, re.I):
             errors.append(f"Restricted unannounced grant term in dist/{rel}")
 
         if rel.startswith("papers/") and rel != "papers/index.html":
