@@ -667,13 +667,15 @@ const ALBUMS: EventAlbum[] = [
 		display: flex;
 		flex-direction: column;
 		box-shadow: 0 6px 18px var(--shadow-light);
-		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+		transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
 	}
 
-	.album-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 14px 30px var(--shadow-medium);
-		border-color: var(--accent-primary);
+	@media (hover: hover) and (pointer: fine) {
+		.album-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 14px 30px var(--shadow-medium);
+			border-color: var(--accent-primary);
+		}
 	}
 
 	.album-cover-btn {
@@ -758,7 +760,9 @@ const ALBUMS: EventAlbum[] = [
 		margin-top: 0.35rem;
 		cursor: pointer;
 		text-align: left;
+		transition: transform 160ms var(--ease-out);
 	}
+	.open-album-cta:active { transform: scale(0.97); }
 	.open-album-cta:hover { text-decoration: underline; }
 
 	/* Event Slideshow Modal (Above sticky navbar z-index: 1000) */
@@ -771,6 +775,7 @@ const ALBUMS: EventAlbum[] = [
 		align-items: center;
 		justify-content: center;
 		padding: 1.25rem;
+		overscroll-behavior: contain;
 	}
 
 	.modal-backdrop {
@@ -789,6 +794,7 @@ const ALBUMS: EventAlbum[] = [
 		border-radius: 1.15rem;
 		border: 1px solid var(--border-color);
 		overflow-y: auto;
+		overscroll-behavior: contain;
 		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 	}
 
@@ -825,7 +831,9 @@ const ALBUMS: EventAlbum[] = [
 		line-height: 1;
 		color: var(--text-primary);
 		cursor: pointer;
+		transition: transform 160ms var(--ease-out);
 	}
+	.modal-close:active { transform: scale(0.97); }
 
 	.modal-layout {
 		display: grid;
@@ -870,12 +878,16 @@ const ALBUMS: EventAlbum[] = [
 		font-size: 1.2rem;
 		cursor: pointer;
 		z-index: 3;
+		transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
 	}
+	.nav-arrow:active { transform: scale(0.97); }
 
 	.nav-prev { left: 0.75rem; }
 	.nav-next { right: 0.75rem; }
-	.nav-arrow:hover { background: var(--accent-primary); }
-	:global([data-theme="dark"]) .nav-arrow:hover { color: #062111; }
+	@media (hover: hover) and (pointer: fine) {
+		.nav-arrow:hover { background: var(--accent-primary); }
+		:global([data-theme="dark"]) .nav-arrow:hover { color: #062111; }
+	}
 	.nav-arrow:focus-visible {
 		outline: 2px solid #ffffff;
 		outline-offset: 2px;
@@ -904,7 +916,7 @@ const ALBUMS: EventAlbum[] = [
 	}
 	.stage-paper-link:hover { text-decoration: underline; }
 	.stage-paper-link[hidden] { display: none; }
-	.stage-counter { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
+	.stage-counter { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700; color: var(--accent-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 	.stage-thumbs {
 		display: flex;
@@ -933,6 +945,7 @@ const ALBUMS: EventAlbum[] = [
 		border: 1px solid var(--border-color);
 		border-radius: 0.85rem;
 		padding: 1.25rem;
+		overscroll-behavior: contain;
 		display: flex;
 		flex-direction: column;
 		gap: 0.85rem;

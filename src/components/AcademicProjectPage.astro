@@ -238,7 +238,7 @@ const breadcrumbLd = {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>{pub.shortTitle || pub.title} | SAAIL Lab · IIT Madras Zanzibar</title>
   <Fragment set:html={headMetaHtml} />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -938,10 +938,26 @@ const breadcrumbLd = {
       --border-color: #e2e8f0;
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+
+    a, button, summary, input, select, textarea, [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button, [role="button"] {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      input, select, textarea { font-size: 16px; }
+    }
 
     body {
       margin: 0;
@@ -979,10 +995,6 @@ const breadcrumbLd = {
       padding: 0 1.5rem;
     }
 
-    main {
-      transition: padding-right 0.18s ease;
-    }
-
     @media (min-width: 960px) {
       :global(body.more-works-open) main {
         padding-right: 360px;
@@ -1011,13 +1023,19 @@ const breadcrumbLd = {
       font-weight: 600;
       cursor: pointer;
       box-shadow: var(--shadow-md);
-      transition: all 0.2s ease;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
-    .more-works-btn:hover {
-      border-color: var(--primary-color);
-      background: var(--background-secondary);
-      transform: translateY(-1px);
+    .more-works-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .more-works-btn:hover {
+        border-color: var(--primary-color);
+        background: var(--background-secondary);
+        transform: translateY(-1px);
+      }
     }
 
     .more-works-dropdown {
@@ -1026,6 +1044,7 @@ const breadcrumbLd = {
       right: 0;
       left: auto;
       width: min(360px, 90vw);
+      transform-origin: top right;
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: 14px;
@@ -1037,6 +1056,7 @@ const breadcrumbLd = {
     .more-works-dropdown .dropdown-links {
       max-height: min(68vh, 520px);
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 0.45rem;
     }
 
@@ -1191,10 +1211,12 @@ const breadcrumbLd = {
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .action-pill:hover {
-      background: var(--primary-color);
-      transform: translateY(-2px);
-    }
+    @media (hover: hover) and (pointer: fine) {
+	.action-pill:hover {
+	      background: var(--primary-color);
+	      transform: translateY(-2px);
+	    }
+}
 
     /* Teaser & Left-Aligned Research Summary */
     .teaser-section {
@@ -1631,10 +1653,12 @@ const breadcrumbLd = {
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .copy-bibtex-btn:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
+    @media (hover: hover) and (pointer: fine) {
+	.copy-bibtex-btn:hover {
+	      background: var(--primary-hover);
+	      transform: translateY(-1px);
+	    }
+}
 
     .copy-bibtex-btn.copied {
       background: #047857;
@@ -1664,11 +1688,13 @@ const breadcrumbLd = {
       transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .citation-secondary-btn:hover {
-      border-color: var(--primary-color);
-      color: var(--primary-color);
-      transform: translateY(-1px);
-    }
+    @media (hover: hover) and (pointer: fine) {
+	.citation-secondary-btn:hover {
+	      border-color: var(--primary-color);
+	      color: var(--primary-color);
+	      transform: translateY(-1px);
+	    }
+}
 
     .citation-secondary-btn.copied {
       background: #047857;
@@ -1758,6 +1784,7 @@ const breadcrumbLd = {
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
+      overscroll-behavior: contain;
     }
 
     .img-lightbox[hidden] { display: none; }
@@ -1784,6 +1811,8 @@ const breadcrumbLd = {
       font-size: 1.8rem;
       cursor: pointer;
     }
+
+    .lightbox-close:active { transform: scale(0.97); }
 
     :focus-visible {
       outline: 2px solid var(--primary-color);

@@ -81,10 +81,12 @@ import { PROJECTS } from '../data/projects';
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.project-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 12px 28px var(--shadow-medium);
-	}
+			transform: translateY(-3px);
+			box-shadow: 0 12px 28px var(--shadow-medium);
+		}
+}
 
 	.card-thumb-link {
 		display: block;

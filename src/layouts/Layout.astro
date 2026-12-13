@@ -22,13 +22,14 @@ const {
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content" />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#14532d" />
+		<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#08120c" media="(prefers-color-scheme: dark)" />
 		<meta name="thumbnail" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
@@ -552,6 +553,8 @@ const {
 		--shadow-medium: rgba(12, 26, 18, 0.12);
 		--accent-blue-rgb: 20, 83, 45;
 		--header-height: 74px;
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	}
 
 	[data-theme="dark"] {
@@ -582,6 +585,7 @@ const {
 
 	html {
 		scroll-behavior: smooth;
+		scrollbar-gutter: stable;
 		scroll-padding-top: calc(var(--header-height) + 18px);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
@@ -598,6 +602,25 @@ const {
 		transition: background-color 0.25s ease, color 0.25s ease;
 		overflow-x: hidden;
 		min-height: 100vh;
+		min-height: 100dvh;
+	}
+
+	/* Platform layer: no gray tap flash, no 300ms tap delay, no accidental text selection on controls */
+	a, button, summary, input, select, textarea, [role="button"] {
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
+
+	button, .btn, [role="button"] {
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	/* iOS Safari zooms the page when an input under 16px gains focus */
+	@media (max-width: 768px) {
+		input, select, textarea {
+			font-size: 16px;
+		}
 	}
 
 	.skip-link {
@@ -678,9 +701,13 @@ const {
 		text-decoration: none;
 		font-weight: 600;
 		font-size: 0.94rem;
-		transition: all 0.2s ease;
+		transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 		border: 1px solid transparent;
 		cursor: pointer;
+	}
+
+	.btn:active:not(:disabled) {
+		transform: scale(0.97);
 	}
 
 	.btn-primary {
@@ -689,10 +716,12 @@ const {
 		box-shadow: 0 4px 12px var(--shadow-light);
 	}
 
-	.btn-primary:hover {
-		background: var(--accent-secondary);
-		transform: translateY(-2px);
-		box-shadow: 0 8px 20px var(--shadow-medium);
+	@media (hover: hover) and (pointer: fine) {
+		.btn-primary:hover {
+			background: var(--accent-secondary);
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px var(--shadow-medium);
+		}
 	}
 
 	[data-theme="dark"] .btn-primary {
@@ -705,10 +734,12 @@ const {
 		border: 1.5px solid var(--border-color);
 	}
 
-	.btn-secondary:hover {
-		border-color: var(--accent-primary);
-		background: var(--bg-secondary);
-		transform: translateY(-2px);
+	@media (hover: hover) and (pointer: fine) {
+		.btn-secondary:hover {
+			border-color: var(--accent-primary);
+			background: var(--bg-secondary);
+			transform: translateY(-2px);
+		}
 	}
 
 	.card {
@@ -716,14 +747,16 @@ const {
 		border-radius: 1rem;
 		padding: 1.75rem;
 		box-shadow: 0 2px 10px var(--shadow-light);
-		transition: all 0.25s ease;
+		transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
 		border: 1px solid var(--border-color);
 	}
 
-	.card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 12px 26px var(--shadow-medium);
-		border-color: rgba(20, 83, 45, 0.28);
+	@media (hover: hover) and (pointer: fine) {
+		.card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 12px 26px var(--shadow-medium);
+			border-color: rgba(20, 83, 45, 0.28);
+		}
 	}
 
 	/* Clean architectural eyebrow & page hero helpers */
@@ -772,8 +805,8 @@ const {
 	/* Back to Top Button */
 	.back-to-top {
 		position: fixed;
-		bottom: 1.75rem;
-		right: 1.75rem;
+		bottom: calc(1.75rem + env(safe-area-inset-bottom));
+		right: calc(1.75rem + env(safe-area-inset-right));
 		width: 46px;
 		height: 46px;
 		background: var(--accent-primary);
@@ -785,7 +818,7 @@ const {
 		align-items: center;
 		justify-content: center;
 		box-shadow: 0 4px 14px var(--shadow-medium);
-		transition: all 0.25s ease;
+		transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out), visibility 220ms var(--ease-out), background-color 160ms var(--ease-out);
 		opacity: 0;
 		visibility: hidden;
 		transform: translateY(16px);
@@ -802,9 +835,15 @@ const {
 		transform: translateY(0);
 	}
 
-	.back-to-top:hover {
-		transform: translateY(-2px);
-		background: var(--accent-secondary);
+	.back-to-top.visible:active {
+		transform: scale(0.97);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.back-to-top:hover {
+			transform: translateY(-2px);
+			background: var(--accent-secondary);
+		}
 	}
 	.sr-only {
 		position: absolute;

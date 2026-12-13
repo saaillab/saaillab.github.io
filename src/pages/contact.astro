@@ -470,7 +470,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 		background: var(--bg-secondary);
 		color: var(--text-primary);
 		font-family: inherit;
-		font-size: 0.94rem;
+		font-size: 1rem;
 	}
 
 	.form-group input:focus-visible, .form-group select:focus-visible, .form-group textarea:focus-visible {
@@ -524,8 +524,10 @@ import ModernFooter from '../components/ModernFooter.astro';
 		font-size: 0.82rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: all 0.16s ease;
+		transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 	}
+
+	.direct-btn:active { transform: scale(0.97); }
 
 	.direct-btn:hover {
 		border-color: var(--accent-primary);
@@ -581,12 +583,14 @@ import ModernFooter from '../components/ModernFooter.astro';
 		transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.social-chip:hover {
-		background: var(--accent-primary);
-		border-color: var(--accent-primary);
-		color: #ffffff;
-		transform: translateY(-2px);
-	}
+			background: var(--accent-primary);
+			border-color: var(--accent-primary);
+			color: #ffffff;
+			transform: translateY(-2px);
+		}
+}
 	:global([data-theme="dark"]) .social-chip:hover { color: #062111; }
 
 	@media (max-width: 960px) {

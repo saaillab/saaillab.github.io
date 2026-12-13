@@ -290,7 +290,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 										<strong class="prob-pct" id={`demoProbPct${idx}`}>0.0%</strong>
 									</div>
 									<div class="prob-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby={`demoProbName${idx}`}>
-										<div class="prob-fill" id={`demoProbBar${idx}`} style="width: 0%"></div>
+										<div class="prob-fill" id={`demoProbBar${idx}`} style="transform: scaleX(0)"></div>
 									</div>
 								</div>
 							))}
@@ -939,7 +939,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				if (nm) nm.textContent = cfg.classes[i] ? trClass(cfg.classes[i]) : '';
 				if (pctEl) pctEl.textContent = '0.0%';
 				if (barEl) {
-					barEl.style.width = '0%';
+					barEl.style.transform = 'scaleX(0)';
 					barEl.parentElement?.setAttribute('aria-valuenow', '0');
 				}
 			}
@@ -1021,7 +1021,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 					if (nmEl && cfg.classes[idx]) nmEl.textContent = trClass(cfg.classes[idx]);
 					if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
 					if (barEl) {
-						barEl.style.width = `${pct.toFixed(1)}%`;
+						barEl.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
 						barEl.parentElement?.setAttribute('aria-valuenow', pct.toFixed(0));
 					}
 				});
@@ -1788,10 +1788,15 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		cursor: pointer;
 		transition: border-color 0.16s ease, transform 0.16s ease;
 	}
-	.demo-sample-btn:hover,
 	.demo-sample-btn.is-selected {
 		border-color: var(--accent-primary);
 		transform: translateY(-2px);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.demo-sample-btn:hover {
+			border-color: var(--accent-primary);
+			transform: translateY(-2px);
+		}
 	}
 	.demo-sample-btn img {
 		width: 100%;
@@ -1844,6 +1849,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 	.demo-meta-readout strong {
 		font-size: 0.92rem;
 		color: var(--text-primary);
+		font-variant-numeric: tabular-nums;
 	}
 	.demo-bars {
 		display: flex;
@@ -1875,9 +1881,11 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		overflow: hidden;
 	}
 	.prob-fill {
+		width: 100%;
 		height: 100%;
 		background: var(--accent-primary);
-		transition: width 0.22s ease;
+		transform-origin: left center;
+		transition: transform 220ms var(--ease-out);
 	}
 
 	@media (max-width: 1024px) {
@@ -1929,7 +1937,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		background: var(--bg-secondary);
 		color: var(--text-primary);
 		font-family: inherit;
-		font-size: 0.88rem;
+		font-size: 1rem;
 	}
 	.bias-summary-row {
 		display: flex;

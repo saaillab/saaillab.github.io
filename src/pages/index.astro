@@ -61,7 +61,7 @@ const featuredPubs = featuredSlugs
 							</div>
 							<div class="frame-img-wrap">
 								<img
-									src="/images/papers/etri2026/fig1_pipeline.png"
+									src="/images/papers/etri2026/fig1_pipeline.png" width="2084" height="1317"
 									alt="SAAIL Lab Segmentation-First Compositional Explainable Clove Grading Architecture"
 									class="architecture-img"
 									loading="eager"
@@ -487,10 +487,12 @@ const featuredPubs = featuredSlugs
 		transition: transform 0.22s ease, box-shadow 0.22s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.architecture-frame:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 20px 44px var(--shadow-medium);
-	}
+			transform: translateY(-3px);
+			box-shadow: 0 20px 44px var(--shadow-medium);
+		}
+}
 
 	.frame-header {
 		display: flex;
@@ -564,10 +566,12 @@ const featuredPubs = featuredSlugs
 		transition: border-color 0.16s ease, transform 0.16s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.impact-stat-link:hover {
-		border-color: var(--accent-primary);
-		transform: translateY(-2px);
-	}
+			border-color: var(--accent-primary);
+			transform: translateY(-2px);
+		}
+}
 
 	.impact-num {
 		font-family: 'Plus Jakarta Sans', sans-serif;
@@ -613,11 +617,13 @@ const featuredPubs = featuredSlugs
 		transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.milestone-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 10px 24px var(--shadow-medium);
-		border-color: var(--accent-primary);
-	}
+			transform: translateY(-3px);
+			box-shadow: 0 10px 24px var(--shadow-medium);
+			border-color: var(--accent-primary);
+		}
+}
 
 	.milestone-card-gold { border-top-color: var(--accent-gold); }
 
@@ -701,10 +707,12 @@ const featuredPubs = featuredSlugs
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
 	}
 
+	@media (hover: hover) and (pointer: fine) {
 	.pillar-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 12px 26px var(--shadow-light);
-	}
+			transform: translateY(-3px);
+			box-shadow: 0 12px 26px var(--shadow-light);
+		}
+}
 
 	.pillar-top {
 		display: flex;

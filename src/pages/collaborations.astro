@@ -557,10 +557,12 @@ import ModernFooter from '../components/ModernFooter.astro';
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
-  .collab-card:hover {
-    border-color: var(--accent-primary);
-    transform: translateY(-2px);
-  }
+  @media (hover: hover) and (pointer: fine) {
+	.collab-card:hover {
+	    border-color: var(--accent-primary);
+	    transform: translateY(-2px);
+	  }
+}
 
   .card-meta {
     display: flex;

@@ -445,10 +445,12 @@ const { project } = Astro.props;
     transition: border-color 0.16s ease, transform 0.16s ease;
   }
 
-  .paper-mini-link:hover {
-    border-color: var(--accent-primary);
-    transform: translateY(-1px);
-  }
+  @media (hover: hover) and (pointer: fine) {
+	.paper-mini-link:hover {
+	    border-color: var(--accent-primary);
+	    transform: translateY(-1px);
+	  }
+}
 
   .rp-venue {
     font-size: 0.74rem;

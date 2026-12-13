@@ -18,14 +18,14 @@ const weekKey = `${isoYear}-W${pad2(isoWeek)}`;
 			<!-- Identity & Institutions -->
 			<div class="footer-brand-col">
 				<a href="/" class="footer-logo-link" aria-label="SAAIL Lab Home">
-					<img src="/images/logo/saail-logo.png" alt="SAAIL Lab Logo" class="footer-full-logo" />
+					<img src="/images/logo/saail-logo.png" alt="SAAIL Lab Logo" class="footer-full-logo" width="932" height="523" />
 				</a>
 				<p class="footer-desc" data-i18n="footer.desc">
 					Sustainable AI for Agriculture &amp; Intelligent Livelihoods Lab at the School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, Tanzania.
 				</p>
 				<div class="institution-row">
 					<a href="https://www.iitmz.ac.in/" target="_blank" rel="noopener" title="IIT Madras Zanzibar">
-						<img src="/images/logo/iitmz-logo.png" alt="IIT Madras Zanzibar" class="inst-badge" />
+						<img src="/images/logo/iitmz-logo.png" alt="IIT Madras Zanzibar" class="inst-badge" width="857" height="291" />
 					</a>
 				</div>
 				<div class="social-row">
@@ -268,7 +268,7 @@ const weekKey = `${isoYear}-W${pad2(isoWeek)}`;
 		color: var(--text-secondary);
 		text-decoration: none;
 		font-size: 0.92rem;
-		transition: color 0.16s ease;
+		transition: color 160ms var(--ease-out);
 	}
 
 	.footer-list a:hover {
@@ -325,7 +325,7 @@ const weekKey = `${isoYear}-W${pad2(isoWeek)}`;
 
 	.footer-bottom {
 		border-top: 1px solid var(--border-color);
-		padding: 1.35rem 0;
+		padding: 1.35rem 0 calc(1.35rem + env(safe-area-inset-bottom));
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
