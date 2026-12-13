@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or reference the SAAIL Lab website, please cite it using the metadata below."
+title: "SAAIL Lab Web Platform and Open Research Catalog"
+authors:
+  - family-names: "Nyalala"
+    given-names: "Innocent"
+    orcid: "https://orcid.org/0000-0002-7969-437X"
+    affiliation: "Indian Institute of Technology Madras Zanzibar"
+type: software
+license: MIT
+repository-code: "https://github.com/saaillab/saaillab.github.io"
+url: "https://saaillab.github.io/"
+keywords:
+  - "agricultural-ai"
+  - "computer-vision"
+  - "swahili-nlp"
+  - "explainable-ai"
+  - "zanzibar"
+  - "east-africa"
+date-released: "2026-12-13"
