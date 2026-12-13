@@ -12,7 +12,7 @@
 - **IITMZ Teaching & Course Hub**: https://inyalala.github.io/courses/ and https://inyalala.github.io/iitmz-teaching-site/
 - **GitHub Organization**: https://github.com/saaillab
 - **Contact**: saail_lab@iitmz.ac.in
-- **Scholar Metrics (updated 2026-12-12)**: 1,295 citations (1,226 since 2021), h-index 15, i10-index 17, 15 peer-reviewed/accepted SAAIL Lab publications (3 journals, 12 conference/workshop papers). Earlier pre-IITMZ works (2015-2024) are archived at https://inyalala.github.io/publications/.
+- **Scholar Metrics (updated 2026-12-13)**: 1,300 citations (1,231 since 2021), h-index 15, i10-index 17, 15 peer-reviewed/accepted SAAIL Lab publications (3 journals, 12 conference/workshop papers). Earlier pre-IITMZ works (2015-2024) are archived at https://inyalala.github.io/publications/.
 
 ## Core Research Pillars
 1. **Precision Agriculture & Coastal Blue Economy AI** (https://saaillab.github.io/research/#agriculture): Field crop pathology and deployment gap auditing (DGS-Bench, COMPAG 2025, DSA 2026), Zanzibar clove quality grading (CLOVES-4603, ZSTC-Clove-V1, ETRI 2026 Compositional XAI, Ubora-AI), CashewAI phenology-aware orchard monitoring, and Zanzibar coastal seaweed Ice-Ice disease and marine heatwave sensing.
