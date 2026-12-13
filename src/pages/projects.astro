@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ModernHeader from '../components/ModernHeader.astro';
 import ModernFooter from '../components/ModernFooter.astro';
 import { PROJECTS } from '../data/projects';
+import { imageDims } from '../utils/imageDims';
 ---
 
 <Layout
@@ -29,7 +30,7 @@ import { PROJECTS } from '../data/projects';
 					{PROJECTS.map((proj) => (
 						<article class="project-card">
 							<a href={`/projects/${proj.slug}/`} class="card-thumb-link" tabindex="-1" aria-hidden="true">
-								<img src={proj.heroImage} alt={proj.heroAlt} class="card-thumb" loading="lazy" />
+								<img src={proj.heroImage} {...imageDims(proj.heroImage)} alt={proj.heroAlt} class="card-thumb" loading="lazy" />
 							</a>
 							<div class="card-body">
 								<div class="card-top">

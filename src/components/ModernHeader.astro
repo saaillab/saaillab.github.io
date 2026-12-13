@@ -131,6 +131,7 @@ const { currentPage = '' } = Astro.props;
 		right: 0;
 		width: 100%;
 		height: var(--header-height, 74px);
+		padding-top: env(safe-area-inset-top, 0px);
 		z-index: 1000;
 		background: rgba(255, 255, 255, 0.92);
 		backdrop-filter: blur(18px);

@@ -2,6 +2,7 @@
 import type { Publication } from '../data/publications';
 import { PUBLICATIONS } from '../data/publications';
 import { publicationToRis } from '../utils/citations';
+import { imageDims } from '../utils/imageDims';
 
 export interface Props {
   pub: Publication;
@@ -441,6 +442,7 @@ const breadcrumbLd = {
             >
               <img
                 src={pub.teaserImage}
+                {...imageDims(pub.teaserImage)}
                 alt={pub.title}
                 class:list={['teaser-img', 'zoomable-img', { 'teaser-svg': isSvgTeaser }]}
                 loading="eager"
@@ -485,6 +487,7 @@ const breadcrumbLd = {
               >
                 <img
                   src={fig.src}
+                  {...imageDims(fig.src)}
                   alt={fig.alt || fig.caption}
                   class="analysis-img zoomable-img"
                   loading="lazy"
@@ -520,6 +523,7 @@ const breadcrumbLd = {
               >
                 <img
                   src={resultsFig.src}
+                  {...imageDims(resultsFig.src)}
                   alt={resultsFig.alt || resultsFig.caption}
                   class="analysis-img zoomable-img"
                   loading="lazy"
@@ -624,6 +628,7 @@ const breadcrumbLd = {
                 >
                   <img
                     src={sec.figure.src}
+                    {...imageDims(sec.figure.src)}
                     alt={sec.figure.alt || sec.figure.caption}
                     class="analysis-img zoomable-img"
                     loading="lazy"
@@ -645,6 +650,7 @@ const breadcrumbLd = {
                     >
                       <img
                         src={fig.src}
+                        {...imageDims(fig.src)}
                         alt={fig.alt || fig.caption}
                         class="detail-fig-img zoomable-img"
                         loading="lazy"

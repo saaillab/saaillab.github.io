@@ -4,6 +4,7 @@ import ModernHeader from '../components/ModernHeader.astro';
 import ModernFooter from '../components/ModernFooter.astro';
 import clovesMeta from '../../public/models/cloves_mobilenetv3s_meta.json';
 import cassavaMeta from '../../public/models/cassava_mobilenetv3s_meta.json';
+import { imageDims } from '../utils/imageDims';
 
 const zstcGrades = [
 	{ label: 'Grade I (Premium)', count: 1455, pct: 27.5 },
@@ -79,7 +80,7 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 								<div class="thumb-grid-4">
 									{clovesMeta.demoSamples.map((s) => (
 										<figure class="exp-thumb-card">
-											<img src={s.file} alt={`Verified held-out ZSTC ${s.gradeLabel} clove specimen`} loading="lazy" />
+											<img src={s.file} {...imageDims(s.file)} alt={`Verified held-out ZSTC ${s.gradeLabel} clove specimen`} loading="lazy" />
 											<figcaption><strong>{s.shortLabel}</strong><span>ONNX {s.verifiedConfPct}%</span></figcaption>
 										</figure>
 									))}
@@ -140,7 +141,7 @@ const cassavaSplit = cassavaMeta.classes.map((name, idx) => ({
 								<div class="thumb-grid-5">
 									{cassavaSplit.map((c) => (
 										<figure class="exp-thumb-card">
-											<img src={c.sample.file} alt={`Held-out Ugandan cassava leaf specimen for ${c.name}`} loading="lazy" />
+											<img src={c.sample.file} {...imageDims(c.sample.file)} alt={`Held-out Ugandan cassava leaf specimen for ${c.name}`} loading="lazy" />
 											<figcaption><strong>{c.sample.shortLabel}</strong><span>F1 {c.f1}%</span></figcaption>
 										</figure>
 									))}

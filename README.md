@@ -9,7 +9,7 @@ Official web platform of **SAAIL Lab** at the **School of Engineering and Scienc
 ## Research Highlights (2025-2026)
 
 - **15 Peer-Reviewed and Accepted Publications:** Three SCI journals (`COMPAG`, `ESWA`, `ETRI Journal`) and 12 conference and workshop papers alongside archived earlier PI publications (`2015-2024`).
-- **Google Scholar Profile (`2026-12-12`):** `1,295` citations (`1,226` since 2021), `h-index 15`, `i10-index 17`.
+- **Google Scholar Profile (`2026-12-13`):** `1,300` citations (`1,231` since 2021), `h-index 15`, `i10-index 17`.
 - **Two Deep Learning Indaba Best Poster Awards:**
   - **DLI 2026 (Lagos, Nigeria):** *DGS-Bench: Measuring the Deployment Gap in African Agricultural AI Requires Balanced Metrics* ([Summary](https://saaillab.github.io/papers/dgs-bench/) | [Repository](https://github.com/saaillab/dgs-bench))
   - **DLI 2025 (Kigali, Rwanda):** *Culturally Attuned and Resource-Aware Foundation Models for East African Agriculture: A Theoretical Framework and Research Agenda (CARA-FM)*, PMLR Vol. 302 ([Summary](https://saaillab.github.io/papers/cara-fm/) | [Repository](https://github.com/saaillab/cara-fm))
