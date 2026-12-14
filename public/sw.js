@@ -1,4 +1,32 @@
-const CACHE_NAME = 'saail-lab-v7';
+const CACHE_NAME = 'saail-lab-v8';
+
+// Never cache or serve empty bodies: a 0-byte 200 from a bad CDN sync would otherwise stick in the cache.
+function isUsable(res) {
+  if (!res || !res.ok) return false;
+  const len = res.headers.get('content-length');
+  return len === null || Number(len) > 0;
+}
+
+async function cachePut(req, res) {
+  if (!isUsable(res)) return;
+  const copy = res.clone();
+  const body = await copy.clone().arrayBuffer();
+  if (body.byteLength === 0) return;
+  const cache = await caches.open(CACHE_NAME);
+  await cache.put(req, copy);
+}
+
+async function matchUsable(req) {
+  const cached = await caches.match(req);
+  if (!cached) return undefined;
+  const body = await cached.clone().arrayBuffer();
+  if (body.byteLength === 0) {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.delete(req);
+    return undefined;
+  }
+  return cached;
+}
 const CORE_SHELL = [
   '/',
   '/tools/',
@@ -51,22 +79,15 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/_astro/')
   ) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      matchUsable(req).then((cached) => {
         if (cached) {
           event.waitUntil(
-            fetch(req).then((res) => {
-              if (res && res.ok) {
-                return caches.open(CACHE_NAME).then((c) => c.put(req, res.clone()));
-              }
-            }).catch(() => {})
+            fetch(req).then((res) => cachePut(req, res)).catch(() => {})
           );
           return cached;
         }
         return fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
+          event.waitUntil(cachePut(req, res.clone()).catch(() => {}));
           return res;
         });
       })
@@ -79,13 +100,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
+          event.waitUntil(cachePut(req, res.clone()).catch(() => {}));
           return res;
         })
-        .catch(() => caches.match(req).then((c) => c || caches.match('/')))
+        .catch(() => matchUsable(req).then((c) => c || matchUsable('/')))
     );
   }
 });

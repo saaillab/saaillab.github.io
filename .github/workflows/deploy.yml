@@ -95,3 +95,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout live check script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/verify_live.py
+          sparse-checkout-cone-mode: false
+
+      - name: Verify live Pages HTML and CSS are non-empty
+        run: python3 scripts/verify_live.py --base https://saaillab.github.io --tag "${{ github.run_id }}" --retries 8 --delay 15
