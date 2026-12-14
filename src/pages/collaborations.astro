@@ -2,6 +2,58 @@
 import Layout from '../layouts/Layout.astro';
 import ModernHeader from '../components/ModernHeader.astro';
 import ModernFooter from '../components/ModernFooter.astro';
+
+import worldMap from '../data/world-map-natural-earth.json';
+
+const HOME_ISO = 'TZA';
+const PARTNER_ISO = new Set(['IND', 'USA', 'GBR', 'AUS', 'CHN']);
+const POINTS = worldMap.points as Record<string, [number, number]>;
+const ORIGIN = POINTS.origin;
+
+// Display-only nudges (at most 8 map units) so institutions in the same city stay separately tappable.
+const NUDGE: Record<string, [number, number]> = {
+  zstc: [-7, 6],
+  cphk: [7, -8],
+  'iitm-wsai': [-4, -3],
+  rutag: [4, 3],
+  oxford: [-6, 3],
+  cambridge: [5, -3]
+};
+const hubPos = (id: string): [number, number] => {
+  const base = POINTS[id];
+  const n = NUDGE[id] || [0, 0];
+  return [Number((base[0] + n[0]).toFixed(1)), Number((base[1] + n[1]).toFixed(1))];
+};
+const arcPath = (id: string): string => {
+  const [x1, y1] = hubPos(id);
+  const [x0, y0] = ORIGIN;
+  const dist = Math.hypot(x1 - x0, y1 - y0);
+  const lift = Math.min(dist * 0.3, 95);
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2 - lift;
+  return `M${x0},${y0} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x1},${y1}`;
+};
+
+const MAP_HUBS = [
+  { id: 'zstc', region: 'east-africa', aria: 'Select ZSTC Saateni Zanzibar', title: 'ZSTC (Saateni, Zanzibar)' },
+  { id: 'cphk', region: 'east-africa', aria: 'Select CPHK Pemba and SVSU', title: 'CPHK Pemba & SVSU (Pemba, Tanzania & India)' },
+  { id: 'iitm-wsai', region: 'asia-oceania', aria: 'Select Wadhwani School of Data Science and AI, IIT Madras', title: 'WSAI, IIT Madras (Chennai, India)' },
+  { id: 'rutag', region: 'asia-oceania', aria: 'Select RuTAG IIT Madras', title: 'RuTAG, IIT Madras (Chennai, India)' },
+  { id: 'penn-state', region: 'europe-na', aria: 'Select Pennsylvania State University', title: 'Pennsylvania State University (USA)' },
+  { id: 'columbia', region: 'europe-na', aria: 'Select Columbia University', title: 'Columbia University (New York, USA)' },
+  { id: 'oxford', region: 'europe-na', aria: 'Select Oxford Technical AI Safety', title: 'Oxford Technical AI Safety (Oxford, UK)' },
+  { id: 'cambridge', region: 'europe-na', aria: 'Select University of Cambridge and University of Salford', title: 'University of Cambridge & Salford (UK)' },
+  { id: 'deakin', region: 'asia-oceania', aria: 'Select Deakin University and Agriculture Victoria', title: 'Deakin University & AgVic (Australia)' },
+  { id: 'nau', region: 'asia-oceania', aria: 'Select Nanjing Agricultural University and XZUT', title: 'Nanjing Agricultural University & XZUT (China)' }
+];
+
+const MAP_CAPTIONS = [
+  { text: 'United Kingdom', x: POINTS.oxford[0] - 12, y: POINTS.oxford[1] - 6, anchor: 'end' },
+  { text: 'United States', x: (POINTS['penn-state'][0] + POINTS.columbia[0]) / 2, y: POINTS.columbia[1] + 22, anchor: 'middle' },
+  { text: 'Chennai', x: POINTS['iitm-wsai'][0] + 16, y: POINTS['iitm-wsai'][1] - 2, anchor: 'start' },
+  { text: 'Nanjing', x: POINTS.nau[0] + 9, y: POINTS.nau[1] + 3, anchor: 'start' },
+  { text: 'Melbourne', x: POINTS.deakin[0] - 8, y: POINTS.deakin[1] - 11, anchor: 'end' }
+];
 ---
 
 <Layout
@@ -60,103 +112,72 @@ import ModernFooter from '../components/ModernFooter.astro';
 
         <div class="map-layout">
           <div class="map-canvas-wrap">
-            <svg viewBox="0 0 1000 460" class="collab-map-svg" role="img" aria-label="World network map showing collaborations radiating from SAAIL Lab in Zanzibar">
-              <rect x="0" y="0" width="1000" height="460" class="map-ocean" rx="14" />
-              <g class="map-grid-lines" aria-hidden="true">
-                <line x1="0" y1="115" x2="1000" y2="115" />
-                <line x1="0" y1="230" x2="1000" y2="230" />
-                <line x1="0" y1="345" x2="1000" y2="345" />
-                <line x1="250" y1="0" x2="250" y2="460" />
-                <line x1="500" y1="0" x2="500" y2="460" />
-                <line x1="750" y1="0" x2="750" y2="460" />
+            <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} class="collab-map-svg" role="img" aria-label="World map showing research collaborations radiating from SAAIL Lab in Zanzibar, Tanzania, to partner institutions in India, the United Kingdom, the United States, China, and Australia">
+              <defs>
+                <clipPath id="collabMapClip"><path d={worldMap.outline} /></clipPath>
+              </defs>
+              <path d={worldMap.outline} class="map-ocean" />
+              <g clip-path="url(#collabMapClip)" aria-hidden="true">
+                <g class="map-grid-lines">
+                  {worldMap.graticule.map((d) => <path d={d} />)}
+                </g>
+                <g class="map-countries">
+                  {worldMap.countries.map((c) => (
+                    <path
+                      d={c.d}
+                      class:list={[{ 'is-home-country': c.iso === HOME_ISO, 'is-partner-country': PARTNER_ISO.has(c.iso) }]}
+                    />
+                  ))}
+                </g>
               </g>
-              <g class="map-continents" aria-hidden="true">
-                <!-- North America -->
-                <path d="M125 68 L285 64 L322 108 L295 148 L254 178 L234 218 L206 202 L180 156 L142 132 Z" />
-                <!-- South America -->
-                <path d="M262 230 L328 244 L362 292 L340 368 L300 416 L278 380 L270 302 Z" />
-                <!-- Europe -->
-                <path d="M466 64 L548 60 L568 106 L536 132 L472 130 L460 102 Z" />
-                <!-- Africa -->
-                <path d="M458 148 L556 146 L596 184 L624 224 L608 286 L562 356 L532 354 L512 280 L458 228 Z" />
-                <!-- Madagascar -->
-                <path d="M622 290 L638 286 L632 328 L616 322 Z" />
-                <!-- Asia -->
-                <path d="M558 62 L855 56 L892 108 L852 178 L788 194 L735 228 L698 205 L650 186 L588 158 L558 118 Z" />
-                <!-- Maritime SE Asia -->
-                <path d="M775 232 L845 234 L848 256 L776 254 Z" />
-                <!-- Australia -->
-                <path d="M810 294 L908 292 L928 344 L886 382 L818 368 L802 326 Z" />
-              </g>
+              <path d={worldMap.outline} class="map-frame" aria-hidden="true" />
 
-              <!-- Curved arcs radiating from Zanzibar (609, 250) -->
+              <!-- Arcs radiate from SAAIL Lab, Zanzibar (exact Natural Earth projection of -6.17, 39.20) -->
               <g class="map-arcs">
-                <path data-hub="penn-state" d="M609,250 Q445,95 284,131" />
-                <path data-hub="columbia" d="M609,250 Q455,98 295,131" />
-                <path data-hub="oxford" d="M609,250 Q525,138 495,104" />
-                <path data-hub="cambridge" d="M609,250 Q536,132 503,99" />
-                <path data-hub="iitm-wsai" d="M609,250 Q672,188 723,205" />
-                <path data-hub="rutag" d="M609,250 Q676,196 728,214" />
-                <path data-hub="nau" d="M609,250 Q736,142 830,155" />
-                <path data-hub="deakin" d="M609,250 Q775,268 901,342" />
-                <path data-hub="zstc" d="M609,250 Q602,240 603,244" />
-                <path data-hub="cphk" d="M609,250 Q615,236 616,240" />
+                {MAP_HUBS.map((h) => <path data-hub={h.id} d={arcPath(h.id)} />)}
               </g>
 
-              <!-- Home Hub: SAAIL Lab, IIT Madras Zanzibar -->
+              <g class="map-captions" aria-hidden="true">
+                {MAP_CAPTIONS.map((c) => <text x={c.x} y={c.y} text-anchor={c.anchor} class="map-caption">{c.text}</text>)}
+              </g>
+
+              <!-- Home hub: SAAIL Lab, IIT Madras Zanzibar -->
               <g class="map-origin">
-                <circle cx="609" cy="250" r="13" class="origin-halo" />
-                <circle cx="609" cy="250" r="6" class="origin-dot" />
-                <text x="609" y="274" text-anchor="middle" class="origin-label">SAAIL Lab · Zanzibar</text>
+                <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="11" class="origin-halo" />
+                <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="5" class="origin-dot" />
+                <text x={ORIGIN[0] + 16} y={ORIGIN[1] + 20} text-anchor="start" class="origin-label">SAAIL Lab · Zanzibar</text>
               </g>
 
-              <!-- Partner Nodes -->
+              <!-- Partner nodes -->
               <g id="mapNodesLayer" class="map-nodes">
-                <g class="hub-node" data-hub="zstc" data-region="east-africa" tabindex="0" role="button" aria-pressed="false" aria-label="Select ZSTC Saateni Zanzibar">
-                  <circle cx="603" cy="242" r="5.5" />
-                  <title>ZSTC (Saateni, Zanzibar)</title>
-                </g>
-                <g class="hub-node" data-hub="cphk" data-region="east-africa" tabindex="0" role="button" aria-pressed="false" aria-label="Select CPHK Pemba and SVSU">
-                  <circle cx="617" cy="238" r="5.5" />
-                  <title>CPHK Pemba &amp; SVSU (Pemba, Tanzania &amp; India)</title>
-                </g>
-                <g class="hub-node is-selected" data-hub="iitm-wsai" data-region="asia-oceania" tabindex="0" role="button" aria-pressed="true" aria-label="Select Wadhwani School of Data Science and AI, IIT Madras">
-                  <circle cx="723" cy="205" r="6" />
-                  <title>WSAI, IIT Madras (Chennai, India)</title>
-                </g>
-                <g class="hub-node" data-hub="rutag" data-region="asia-oceania" tabindex="0" role="button" aria-pressed="false" aria-label="Select RuTAG IIT Madras">
-                  <circle cx="729" cy="215" r="5.5" />
-                  <title>RuTAG, IIT Madras (Chennai, India)</title>
-                </g>
-                <g class="hub-node" data-hub="penn-state" data-region="europe-na" tabindex="0" role="button" aria-pressed="false" aria-label="Select Pennsylvania State University">
-                  <circle cx="284" cy="131" r="6" />
-                  <title>Pennsylvania State University (USA)</title>
-                </g>
-                <g class="hub-node" data-hub="columbia" data-region="europe-na" tabindex="0" role="button" aria-pressed="false" aria-label="Select Columbia University">
-                  <circle cx="296" cy="131" r="5.5" />
-                  <title>Columbia University (New York, USA)</title>
-                </g>
-                <g class="hub-node" data-hub="oxford" data-region="europe-na" tabindex="0" role="button" aria-pressed="false" aria-label="Select Oxford Technical AI Safety">
-                  <circle cx="495" cy="105" r="5.5" />
-                  <title>Oxford Technical AI Safety (Oxford, UK)</title>
-                </g>
-                <g class="hub-node" data-hub="cambridge" data-region="europe-na" tabindex="0" role="button" aria-pressed="false" aria-label="Select University of Cambridge and University of Salford">
-                  <circle cx="504" cy="98" r="6" />
-                  <title>University of Cambridge &amp; Salford (UK)</title>
-                </g>
-                <g class="hub-node" data-hub="deakin" data-region="asia-oceania" tabindex="0" role="button" aria-pressed="false" aria-label="Select Deakin University and Agriculture Victoria">
-                  <circle cx="901" cy="342" r="6" />
-                  <title>Deakin University &amp; AgVic (Australia)</title>
-                </g>
-                <g class="hub-node" data-hub="nau" data-region="asia-oceania" tabindex="0" role="button" aria-pressed="false" aria-label="Select Nanjing Agricultural University and XZUT">
-                  <circle cx="830" cy="155" r="6" />
-                  <title>Nanjing Agricultural University &amp; XZUT (China)</title>
-                </g>
+                {MAP_HUBS.map((h) => (
+                  <g
+                    class:list={['hub-node', { 'is-selected': h.id === 'iitm-wsai' }]}
+                    data-hub={h.id}
+                    data-region={h.region}
+                    tabindex="0"
+                    role="button"
+                    aria-pressed={h.id === 'iitm-wsai' ? 'true' : 'false'}
+                    aria-label={h.aria}
+                  >
+                    <circle cx={hubPos(h.id)[0]} cy={hubPos(h.id)[1]} r="11" class="hub-hit" />
+                    <circle cx={hubPos(h.id)[0]} cy={hubPos(h.id)[1]} r="4.6" class="hub-dot" />
+                    <title>{h.title}</title>
+                  </g>
+                ))}
               </g>
             </svg>
+            <div class="map-footer">
+              <ul class="map-legend" aria-label="Map legend">
+                <li><span class="legend-dot legend-home"></span>SAAIL Lab · Zanzibar (home)</li>
+                <li><span class="legend-dot legend-partner"></span>Partner institutions (10)</li>
+              </ul>
+              <p class="map-credit">Map geometry: Natural Earth 110m (public domain), Natural Earth projection.</p>
+            </div>
           </div>
 
           <aside id="collabMapInspector" class="map-inspector" aria-live="polite">
+            <div class="map-inspector-main">
             <span id="hubRegionBadge" class="region-badge">Chennai, India</span>
             <h3 id="hubTitle">Wadhwani School of Data Science and AI, IIT Madras</h3>
             <p id="hubPartners" class="lead-line"><strong>Collaborators:</strong> Prof. Nirav Bhatt</p>
@@ -167,6 +188,9 @@ import ModernFooter from '../components/ModernFooter.astro';
               <a href="/papers/cara-fm/">CARA-FM (PMLR 302)</a>
               <a href="/papers/ai-sovereignty-global-south-aaai2026/">AAAI 2026 Sovereignty</a>
             </div>
+            </div>
+            <div class="map-inspector-hubs">
+            <span class="hub-selector-label">Select partner hub</span>
             <div class="hub-chip-list" aria-label="All collaboration hubs">
               <button type="button" class="hub-chip" data-hub="zstc" data-region="east-africa" aria-pressed="false">ZSTC Zanzibar</button>
               <button type="button" class="hub-chip" data-hub="cphk" data-region="east-africa" aria-pressed="false">CPHK Pemba</button>
@@ -178,6 +202,7 @@ import ModernFooter from '../components/ModernFooter.astro';
               <button type="button" class="hub-chip" data-hub="cambridge" data-region="europe-na" aria-pressed="false">Cambridge &amp; Salford</button>
               <button type="button" class="hub-chip" data-hub="deakin" data-region="asia-oceania" aria-pressed="false">Deakin &amp; AgVic</button>
               <button type="button" class="hub-chip" data-hub="nau" data-region="asia-oceania" aria-pressed="false">NAU &amp; XZUT</button>
+            </div>
             </div>
           </aside>
         </div>
@@ -754,9 +779,9 @@ import ModernFooter from '../components/ModernFooter.astro';
 
   .map-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
   }
   .map-canvas-wrap {
     background: var(--bg-card);
@@ -764,39 +789,78 @@ import ModernFooter from '../components/ModernFooter.astro';
     border-radius: 14px;
     padding: 0.75rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55rem;
   }
   .collab-map-svg {
     width: 100%;
     height: auto;
     display: block;
+    border-radius: 10px;
   }
   .map-ocean {
     fill: var(--bg-secondary);
   }
-  .map-grid-lines line {
+  .map-frame {
+    fill: none;
     stroke: var(--border-color);
-    stroke-width: 1;
-    stroke-dasharray: 4 4;
-    opacity: 0.75;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
   }
-  .map-continents path {
-    fill: var(--bg-tertiary);
+  .map-grid-lines path {
+    fill: none;
     stroke: var(--border-color);
-    stroke-width: 1.2;
+    stroke-width: 0.6px;
+    stroke-dasharray: 2 4;
+    opacity: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-countries path {
+    fill: var(--bg-tertiary);
+    stroke: var(--bg-card);
+    stroke-width: 0.55px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-countries path.is-partner-country {
+    fill: rgba(20, 83, 45, 0.28);
+  }
+  .map-countries path.is-home-country {
+    fill: rgba(180, 83, 9, 0.38);
+  }
+  :global([data-theme="dark"]) .map-countries path.is-partner-country {
+    fill: rgba(34, 197, 94, 0.30);
+  }
+  :global([data-theme="dark"]) .map-countries path.is-home-country {
+    fill: rgba(245, 158, 11, 0.42);
   }
   .map-arcs path {
     fill: none;
     stroke: var(--accent-primary);
-    stroke-width: 1.6;
-    stroke-opacity: 0.32;
-    transition: stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+    stroke-width: 1.3px;
+    stroke-linecap: round;
+    stroke-opacity: 0.38;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-opacity 180ms var(--ease-out), stroke-width 180ms var(--ease-out);
   }
   .map-arcs path.is-active-arc {
     stroke-opacity: 0.95;
-    stroke-width: 2.6;
+    stroke-width: 2.4px;
   }
   .map-arcs path.is-dimmed { stroke-opacity: 0.08; }
+  .map-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    fill: var(--text-muted);
+    paint-order: stroke;
+    stroke: var(--bg-tertiary);
+    stroke-width: 2.4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
   .origin-halo {
     fill: var(--accent-gold);
     opacity: 0.24;
@@ -804,27 +868,82 @@ import ModernFooter from '../components/ModernFooter.astro';
   .origin-dot {
     fill: var(--accent-gold);
     stroke: var(--bg-card);
-    stroke-width: 2;
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
   }
   .origin-label {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: 11px;
     font-weight: 800;
     fill: var(--text-primary);
+    paint-order: stroke;
+    stroke: var(--bg-secondary);
+    stroke-width: 3px;
+    stroke-linejoin: round;
   }
-  .hub-node { cursor: pointer; }
-  .hub-node circle {
+  .hub-node { cursor: pointer; outline: none; }
+  .hub-hit { fill: transparent; }
+  .hub-dot {
     fill: var(--accent-primary);
     stroke: var(--bg-card);
-    stroke-width: 2;
-    transition: r 0.16s ease, opacity 0.16s ease;
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+    transition: r 160ms var(--ease-out), fill 160ms var(--ease-out);
   }
-  .hub-node:hover circle,
-  .hub-node.is-selected circle {
+  .hub-node.is-selected .hub-dot {
     fill: var(--accent-gold);
-    r: 8.5;
+    r: 6.4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hub-node:hover .hub-dot {
+      fill: var(--accent-gold);
+      r: 6.4;
+    }
+  }
+  .hub-node:focus-visible .hub-dot {
+    stroke: var(--text-primary);
+    stroke-width: 2.4px;
+    r: 6.4;
   }
   .hub-node.is-dimmed { opacity: 0.25; }
+  .map-credit {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    text-align: right;
+  }
+  .map-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0 0.25rem 0.1rem;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .map-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .legend-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border-color);
+  }
+  .legend-home { background: var(--accent-gold); }
+  .legend-partner { background: var(--accent-primary); }
+  :global([data-theme="dark"]) .legend-partner { background: #22c55e; }
 
   .map-inspector {
     background: var(--bg-card);
@@ -864,13 +983,31 @@ import ModernFooter from '../components/ModernFooter.astro';
     background: var(--bg-secondary);
   }
   .hub-links a:hover { border-color: var(--accent-primary); }
+  .map-inspector-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .map-inspector-hubs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.85rem;
+    min-width: 0;
+  }
+  .hub-selector-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
   .hub-chip-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-top: auto;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-color);
   }
   .hub-chip {
     font-family: inherit;
@@ -892,8 +1029,19 @@ import ModernFooter from '../components/ModernFooter.astro';
   :global([data-theme="dark"]) .hub-chip.is-selected { color: #062111; }
   .hub-chip.is-dimmed { opacity: 0.38; }
 
-  @media (max-width: 960px) {
-    .map-layout { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) {
+    .map-inspector {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .map-inspector-hubs {
+      border-top: none;
+      padding-top: 0;
+      border-left: 1px solid var(--border-color);
+      padding-left: 1.25rem;
+    }
   }
   @media (max-width: 640px) {
     .collab-grid.grid-2col {

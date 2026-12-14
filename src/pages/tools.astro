@@ -162,142 +162,180 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 					</p>
 				</div>
 
-				<div class="demo-model-tabs" role="tablist" aria-label="Select ONNX WebAssembly inference model">
-					<button
-						type="button"
-						role="tab"
-						aria-selected="true"
-						aria-controls="demoPanelShell"
-						tabindex="0"
-						class="demo-tab is-active"
-						data-model-key="cloves"
-						data-url={clovesMeta.onnxFile}
-						data-format={clovesMeta.format}
-						data-size={clovesMeta.modelSizeMB}
-						data-spec={`${clovesMeta.modelSizeMB} MB · Acc ${clovesMeta.testAccuracyPct}% · F1 ${clovesMeta.testMacroF1Pct}% (n = ${clovesMeta.testSamples})`}
-						data-classes={JSON.stringify(clovesMeta.classes)}
-						data-i18n="demo.tab_cloves"
-					>Zanzibar Cloves (ZSTC Grades I&ndash;IV)</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected="false"
-						aria-controls="demoPanelShell"
-						tabindex="-1"
-						class="demo-tab"
-						data-model-key="cassava"
-						data-url={cassavaMeta.onnxFile}
-						data-format={cassavaMeta.format}
-						data-size={cassavaMeta.modelSizeMB}
-						data-spec={`${cassavaMeta.modelSizeMB} MB · Acc ${cassavaMeta.testAccuracyPct}% · F1 ${cassavaMeta.testMacroF1Pct}% (n = ${cassavaMeta.testSamples})`}
-						data-classes={JSON.stringify(cassavaMeta.classes)}
-						data-i18n="demo.tab_cassava"
-					>Ugandan Cassava Pathology (5 Classes)</button>
-				</div>
-
-				<div class="demo-panel" id="demoPanelShell">
-					<div class="demo-left">
-						<div class="demo-specs-row">
-							<span class="tool-badge badge-mobile" id="demoFormatBadge">{clovesMeta.format}</span>
-							<span class="tool-status" id="demoMetricBadge">{clovesMeta.modelSizeMB} MB · Acc {clovesMeta.testAccuracyPct}% · F1 {clovesMeta.testMacroF1Pct}% (n = {clovesMeta.testSamples})</span>
+				<div class="demo-workbench" id="demoPanelShell">
+					<div class="demo-topbar">
+						<div class="demo-model-tabs" role="tablist" aria-label="Select ONNX WebAssembly inference model">
+							<button
+								type="button"
+								role="tab"
+								aria-selected="true"
+								aria-controls="demoPanelShell"
+								tabindex="0"
+								class="demo-tab is-active"
+								data-model-key="cloves"
+								data-url={clovesMeta.onnxFile}
+								data-format={clovesMeta.format}
+								data-size={clovesMeta.modelSizeMB}
+								data-spec={`${clovesMeta.modelSizeMB} MB · Acc ${clovesMeta.testAccuracyPct}% · F1 ${clovesMeta.testMacroF1Pct}% (n = ${clovesMeta.testSamples})`}
+								data-classes={JSON.stringify(clovesMeta.classes)}
+								data-i18n="demo.tab_cloves"
+							>Zanzibar Cloves (ZSTC Grades I&ndash;IV)</button>
+							<button
+								type="button"
+								role="tab"
+								aria-selected="false"
+								aria-controls="demoPanelShell"
+								tabindex="-1"
+								class="demo-tab"
+								data-model-key="cassava"
+								data-url={cassavaMeta.onnxFile}
+								data-format={cassavaMeta.format}
+								data-size={cassavaMeta.modelSizeMB}
+								data-spec={`${cassavaMeta.modelSizeMB} MB · Acc ${cassavaMeta.testAccuracyPct}% · F1 ${cassavaMeta.testMacroF1Pct}% (n = ${cassavaMeta.testSamples})`}
+								data-classes={JSON.stringify(cassavaMeta.classes)}
+								data-i18n="demo.tab_cassava"
+							>Ugandan Cassava Pathology (5 Classes)</button>
 						</div>
-
-						<p class="demo-instructions" id="demoInstructions">
-							Select a held-out test photograph or upload your own image to run client-side classification and pixel-level CAM saliency:
-						</p>
-
-						<div id="demoGridCloves" class="demo-samples-grid" role="group" aria-label="Held-out Zanzibar clove test samples">
-							{clovesMeta.demoSamples.map((s) => (
-								<button
-									type="button"
-									class="demo-sample-btn"
-									data-sample-src={s.file}
-									data-sample-label={s.gradeLabel}
-								>
-									<img src={s.file} alt={`Held-out Zanzibar clove test image: ${s.gradeLabel}`} width="84" height="84" loading="lazy" />
-									<span>{s.shortLabel}</span>
-								</button>
-							))}
+						<div class="demo-spec-row">
+							<span class="demo-spec-chip" id="demoFormatBadge" data-no-i18n>{clovesMeta.format}</span>
+							<span class="demo-spec-chip is-muted" id="demoMetricBadge" data-no-i18n>{clovesMeta.modelSizeMB} MB · Acc {clovesMeta.testAccuracyPct}% · F1 {clovesMeta.testMacroF1Pct}% (n = {clovesMeta.testSamples})</span>
 						</div>
-
-						<div id="demoGridCassava" class="demo-samples-grid demo-grid-5" role="group" aria-label="Held-out Ugandan cassava field test samples" hidden>
-							{cassavaMeta.demoSamples.map((s) => (
-								<button
-									type="button"
-									class="demo-sample-btn"
-									data-sample-src={s.file}
-									data-sample-label={s.gradeLabel}
-								>
-									<img src={s.file} alt={`Held-out Ugandan cassava test image: ${s.gradeLabel}`} width="84" height="84" loading="lazy" />
-									<span>{s.shortLabel}</span>
-								</button>
-							))}
-						</div>
-
-						<div class="demo-upload-row">
-							<input id="demoFileInput" type="file" accept="image/*" class="sr-only" />
-							<input id="demoCameraInput" type="file" accept="image/*" capture="environment" class="sr-only" />
-							<button type="button" id="demoCameraBtn" class="btn btn-primary" data-i18n="demo.camera_btn">Take Field Photo</button>
-							<button type="button" id="demoUploadBtn" class="btn btn-secondary" data-i18n="demo.upload_btn">Upload Custom Image</button>
-							<button type="button" id="demoOfflineBtn" class="btn btn-secondary demo-offline-btn" data-i18n="demo.save_offline">Save Models Offline</button>
-							<span id="demoInputLabel" class="demo-input-note">No image executed yet</span>
-						</div>
-						<p id="demoOfflineNote" class="demo-offline-note">PWA Offline Cache: ready for field precaching (7.14 MB total ONNX weights).</p>
 					</div>
 
-					<div class="demo-right">
-						<div class="demo-preview-wrap">
-							<div class="demo-canvas-col">
-								<canvas id="demoPreviewCanvas" width="224" height="224" aria-label="Center-cropped 224x224 ONNX input preview with optional CAM saliency heatmap"></canvas>
-								<div class="cam-controls">
-									<label class="cam-toggle-lbl">
-										<input id="demoCamToggle" type="checkbox" checked />
-										<span data-i18n="demo.cam_toggle">Visual Saliency (CAM)</span>
-									</label>
-									<label class="cam-opacity-lbl">
-										<span><span data-i18n="demo.cam_opacity">CAM Opacity</span>: <strong id="demoCamOpacityVal">55%</strong></span>
-										<input id="demoCamOpacity" type="range" min="0" max="85" step="5" value="55" aria-valuetext="55%" />
-									</label>
-									<div class="cam-legend" aria-hidden="true">
-										<span>Low</span>
-										<span class="cam-ramp"></span>
-										<span>High</span>
+					<div class="demo-body">
+						<div class="demo-input-pane">
+							<p class="demo-section-label" data-i18n="demo.specimens_label">Held-out test specimens</p>
+							<p class="demo-instructions" id="demoInstructions" data-i18n="demo.instructions">Select a held-out test photograph or add your own image. Inputs outside the training domain are rejected instead of guessed.</p>
+
+							<div id="demoGridCloves" class="demo-samples-grid" role="group" aria-label="Held-out Zanzibar clove test samples">
+								{clovesMeta.demoSamples.map((s) => (
+									<button
+										type="button"
+										class="demo-sample-btn"
+										data-sample-src={s.file}
+										data-sample-label={s.gradeLabel}
+									>
+										<img src={s.file} alt={`Held-out Zanzibar clove test image: ${s.gradeLabel}`} width="84" height="84" loading="lazy" />
+										<span>{s.shortLabel}</span>
+									</button>
+								))}
+							</div>
+
+							<div id="demoGridCassava" class="demo-samples-grid demo-grid-5" role="group" aria-label="Held-out Ugandan cassava field test samples" hidden>
+								{cassavaMeta.demoSamples.map((s) => (
+									<button
+										type="button"
+										class="demo-sample-btn"
+										data-sample-src={s.file}
+										data-sample-label={s.gradeLabel}
+									>
+										<img src={s.file} alt={`Held-out Ugandan cassava test image: ${s.gradeLabel}`} width="84" height="84" loading="lazy" />
+										<span>{s.shortLabel}</span>
+									</button>
+								))}
+							</div>
+
+							<div class="demo-dropzone" id="demoDropzone" role="button" tabindex="0" aria-label="Drop an image file here or press Enter to choose a file">
+								<svg class="dz-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M20 16v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3" /></svg>
+								<span class="dz-text">
+									<strong data-i18n="demo.dropzone_title">Drop an image here</strong>
+									<span data-i18n="demo.dropzone_hint">or choose a file or camera below</span>
+								</span>
+							</div>
+
+							<div class="demo-upload-row">
+								<input id="demoFileInput" type="file" accept="image/*" class="sr-only" />
+								<input id="demoCameraInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+								<button type="button" id="demoCameraBtn" class="btn btn-primary" data-i18n="demo.camera_btn">Take Field Photo</button>
+								<button type="button" id="demoUploadBtn" class="btn btn-secondary" data-i18n="demo.upload_btn">Upload Custom Image</button>
+								<button type="button" id="demoOfflineBtn" class="btn demo-offline-btn" data-i18n="demo.save_offline">Save Models Offline</button>
+							</div>
+							<p id="demoInputLabel" class="demo-input-note" data-no-i18n>No image executed yet</p>
+							<p id="demoOfflineNote" class="demo-offline-note" data-no-i18n>PWA Offline Cache: ready for field precaching (7.14 MB total ONNX weights).</p>
+						</div>
+
+						<div class="demo-output-pane">
+							<div class="demo-stage-row">
+								<div class="demo-stage">
+									<div class="demo-canvas-frame" id="demoCanvasFrame" data-state="ready">
+										<canvas id="demoPreviewCanvas" width="224" height="224" aria-label="Center-cropped 224x224 ONNX input preview with optional CAM saliency heatmap"></canvas>
+										<span class="demo-canvas-tag" id="demoCanvasTag" data-no-i18n>Preview</span>
 									</div>
+									<div class="cam-controls">
+										<label class="cam-toggle-lbl">
+											<input id="demoCamToggle" type="checkbox" class="sr-only cam-switch-input" checked />
+											<span class="cam-switch" aria-hidden="true"></span>
+											<span data-i18n="demo.cam_toggle">Visual Saliency (CAM)</span>
+										</label>
+										<label class="cam-opacity-lbl">
+											<span><span data-i18n="demo.cam_opacity">CAM Opacity</span>: <strong id="demoCamOpacityVal">55%</strong></span>
+											<input id="demoCamOpacity" type="range" min="0" max="85" step="5" value="55" aria-valuetext="55%" />
+										</label>
+										<div class="cam-legend" aria-hidden="true">
+											<span>Low</span>
+											<span class="cam-ramp"></span>
+											<span>High</span>
+										</div>
+									</div>
+								</div>
+
+								<div class="demo-verdict" id="demoVerdict" data-state="ready">
+									<div class="demo-verdict-top">
+										<span class="demo-state-pill" id="demoStatePill" data-no-i18n>Ready</span>
+										<span class="demo-conf" id="demoConf" data-no-i18n>--</span>
+									</div>
+									<strong class="demo-pred" id="demoPredClass" data-no-i18n>Select a sample image</strong>
+									<p class="demo-verdict-sub" id="demoVerdictSub" data-no-i18n></p>
 								</div>
 							</div>
 
-							<div class="demo-meta-readout">
-								<div>
-									<small data-i18n="demo.pred_label">Model Prediction</small>
-									<strong id="demoPredClass" data-i18n="demo.idle_pred">Select a sample image</strong>
-								</div>
-								<div>
+							<div class="demo-telemetry-grid" aria-label="Inference telemetry">
+								<div class="demo-metric">
 									<small data-i18n="demo.lat_label">Browser Inference</small>
-									<strong id="demoLatency">0.0 ms</strong>
+									<strong id="demoLatency" data-no-i18n>--</strong>
 								</div>
-								<div>
+								<div class="demo-metric">
 									<small data-i18n="demo.backend_label">Runtime Backend</small>
-									<strong id="demoBackend">WASM CPU (Lazy)</strong>
+									<strong id="demoBackend" data-no-i18n>WASM CPU (Lazy)</strong>
+								</div>
+								<div class="demo-metric">
+									<small data-i18n="demo.maxlogit_label">Peak Logit</small>
+									<strong id="demoMaxLogit" data-no-i18n>--</strong>
+								</div>
+								<div class="demo-metric">
+									<small data-i18n="demo.energy_label">Free Energy E(x)</small>
+									<strong id="demoEnergy" data-no-i18n>--</strong>
+								</div>
+								<div class="demo-metric">
+									<small data-i18n="demo.entropy_label">Entropy H(p)</small>
+									<strong id="demoEntropy" data-no-i18n>--</strong>
+								</div>
+								<div class="demo-metric">
+									<small data-i18n="demo.margin_label">Logit Margin</small>
+									<strong id="demoMargin" data-no-i18n>--</strong>
 								</div>
 							</div>
-						</div>
 
-						<div class="demo-bars" aria-label="Predicted class probabilities">
-							{[0, 1, 2, 3, 4].map((idx) => (
-								<div class="prob-row" id={`demoProbRow${idx}`} hidden={idx >= clovesMeta.classes.length}>
-									<div class="prob-head">
-										<span id={`demoProbName${idx}`}>{clovesMeta.classes[idx] || ''}</span>
-										<strong class="prob-pct" id={`demoProbPct${idx}`}>0.0%</strong>
-									</div>
-									<div class="prob-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby={`demoProbName${idx}`}>
-										<div class="prob-fill" id={`demoProbBar${idx}`} style="transform: scaleX(0)"></div>
-									</div>
+							<div class="demo-probs" id="demoProbs" data-state="ready">
+								<p class="demo-section-label" id="demoProbsTitle" data-no-i18n>Class posterior</p>
+								<div class="demo-bars" aria-label="Predicted class probabilities">
+									{[0, 1, 2, 3, 4].map((idx) => (
+										<div class="prob-row" id={`demoProbRow${idx}`} hidden={idx >= clovesMeta.classes.length}>
+											<div class="prob-head">
+												<span id={`demoProbName${idx}`} data-no-i18n>{clovesMeta.classes[idx] || ''}</span>
+												<strong class="prob-pct" id={`demoProbPct${idx}`} data-no-i18n>0.0%</strong>
+											</div>
+											<div class="prob-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby={`demoProbName${idx}`}>
+												<div class="prob-fill" id={`demoProbBar${idx}`} style="transform: scaleX(0)"></div>
+											</div>
+										</div>
+									))}
 								</div>
-							))}
-						</div>
+							</div>
 
-						<div id="demoStatusBox" class="calc-alert alert-ok" role="status" aria-live="polite" data-i18n="demo.ready_hint">
-							Ready: ONNX WebAssembly weights load lazily on first click so initial page load stays fast.
+							<p id="demoStatusBox" class="demo-status is-ok" role="status" aria-live="polite" data-no-i18n>
+								Ready: ONNX WebAssembly weights load lazily on first click so initial page load stays fast.
+							</p>
 						</div>
 					</div>
 				</div>
@@ -696,14 +734,27 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		const offlineNote = document.getElementById('demoOfflineNote');
 		const fileInput = document.getElementById('demoFileInput') as HTMLInputElement | null;
 		const cameraInput = document.getElementById('demoCameraInput') as HTMLInputElement | null;
+		const dropzone = document.getElementById('demoDropzone');
 		const canvas = document.getElementById('demoPreviewCanvas') as HTMLCanvasElement | null;
+		const stageFrame = document.getElementById('demoCanvasFrame');
+		const canvasTag = document.getElementById('demoCanvasTag');
 		const camToggle = document.getElementById('demoCamToggle') as HTMLInputElement | null;
 		const camOpacityIn = document.getElementById('demoCamOpacity') as HTMLInputElement | null;
 		const camOpacityVal = document.getElementById('demoCamOpacityVal');
 		const inputNoteEl = document.getElementById('demoInputLabel');
+		const verdictEl = document.getElementById('demoVerdict');
+		const statePill = document.getElementById('demoStatePill');
+		const confEl = document.getElementById('demoConf');
 		const predEl = document.getElementById('demoPredClass');
+		const subEl = document.getElementById('demoVerdictSub');
 		const latEl = document.getElementById('demoLatency');
 		const backendEl = document.getElementById('demoBackend');
+		const maxLogitEl = document.getElementById('demoMaxLogit');
+		const energyEl = document.getElementById('demoEnergy');
+		const entropyEl = document.getElementById('demoEntropy');
+		const marginEl = document.getElementById('demoMargin');
+		const probsSection = document.getElementById('demoProbs');
+		const probsTitle = document.getElementById('demoProbsTitle');
 		const statusBox = document.getElementById('demoStatusBox');
 		if (!canvas || !predEl || !latEl || !statusBox) return;
 
@@ -745,51 +796,262 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			} catch (_e) {}
 		});
 
+		// Out-of-distribution abstention gate. Thresholds are calibrated and regression-tested by
+		// scripts/test_ood_gate.py against held-out specimens, cross-crop swaps, portraits, slides and synthetic inputs.
+		const GATES: Record<'cloves' | 'cassava', Record<string, number>> = {
+			cloves: { energy: -3.05, maxLogit: 3.0, margin: 4.2, entropy: 0.18, blueUi: 0.08, green: 0.18, white: 0.82, flat: 0.84 },
+			cassava: { energy: -2.75, maxLogit: 2.6, margin: 3.3, entropy: 0.28, white: 0.28, blueUi: 0.08, organicMin: 0.35, flat: 0.72 }
+		};
+
+		interface DomainStats { white: number; blueUi: number; green: number; warm: number; flat: number }
+		interface GateResult { passed: boolean; fails: string[]; energy: number; maxLogit: number; margin: number; entropy: number }
+
+		function computeDomainStats(img: ImageData): DomainStats {
+			const d = img.data;
+			const n = 224 * 224;
+			let white = 0;
+			let blueUi = 0;
+			let green = 0;
+			let warm = 0;
+			for (let i = 0; i < n; i++) {
+				const o = i * 4;
+				const r = d[o] / 255;
+				const g = d[o + 1] / 255;
+				const b = d[o + 2] / 255;
+				const mx = Math.max(r, g, b);
+				const mn = Math.min(r, g, b);
+				const sat = mx > 1e-6 ? (mx - mn) / (mx + 1e-6) : 0;
+				if (r > 0.88 && g > 0.88 && b > 0.88) white++;
+				if (b > r + 0.12 && b > g + 0.06) blueUi++;
+				if (g > r * 0.95 && g > b * 1.08 && mx > 0.15 && sat > 0.12) green++;
+				if (r >= b + 0.04 && mx > 0.08 && mx < 0.85) warm++;
+			}
+			let flat = 0;
+			let flatTotal = 0;
+			for (let y = 0; y < 224; y++) {
+				for (let x = 0; x < 223; x++) {
+					const o = (y * 224 + x) * 4;
+					const diff = (Math.abs(d[o] - d[o + 4]) + Math.abs(d[o + 1] - d[o + 5]) + Math.abs(d[o + 2] - d[o + 6])) / 3 / 255;
+					if (diff < 0.004) flat++;
+					flatTotal++;
+				}
+			}
+			return { white: white / n, blueUi: blueUi / n, green: green / n, warm: warm / n, flat: flat / flatTotal };
+		}
+
+		function evaluateOodGate(modelKey: 'cloves' | 'cassava', logits: Float32Array, probs: number[], stats: DomainStats): GateResult {
+			let maxZ = -Infinity;
+			for (let i = 0; i < logits.length; i++) if (logits[i] > maxZ) maxZ = logits[i];
+			let sumExp = 0;
+			for (let i = 0; i < logits.length; i++) sumExp += Math.exp(logits[i] - maxZ);
+			const energy = -(maxZ + Math.log(sumExp));
+			const sorted = Array.from(logits).sort((a, b) => b - a);
+			const margin = sorted[0] - sorted[1];
+			let ent = 0;
+			for (const p of probs) ent -= p * Math.log(p + 1e-12);
+			const entropy = ent / Math.log(probs.length);
+			const g = GATES[modelKey];
+			const fails: string[] = [];
+			if (energy > g.energy) fails.push('energy');
+			if (maxZ < g.maxLogit) fails.push('maxLogit');
+			if (margin < g.margin) fails.push('margin');
+			if (entropy > g.entropy) fails.push('entropy');
+			if (modelKey === 'cloves') {
+				if (stats.blueUi > g.blueUi || stats.green > g.green) fails.push('chromatic');
+				if (stats.white > g.white || stats.flat > g.flat) fails.push('synthetic');
+			} else {
+				if (stats.white > g.white || stats.blueUi > g.blueUi || stats.green + stats.warm < g.organicMin) fails.push('chromatic');
+				if (stats.flat > g.flat) fails.push('synthetic');
+			}
+			return { passed: fails.length === 0, fails, energy, maxLogit: maxZ, margin, entropy };
+		}
+
+		type ViewState = 'ready' | 'loading' | 'verified' | 'abstained' | 'error';
+		const view: {
+			state: ViewState;
+			bestIdx: number;
+			gate: GateResult | null;
+			probs: number[] | null;
+			ms: number;
+			err: string;
+		} = { state: 'ready', bestIdx: -1, gate: null, probs: null, ms: 0, err: '' };
+
 		let activeModel: 'cloves' | 'cassava' = 'cloves';
 		let lastBaseImageData: ImageData | null = null;
 		let lastCamSlice: Float32Array | null = null;
-		let lastBestClassEn: string | null = null;
-		let lastBestProbPct = 0;
-		let lastLatencyMs = 0;
 		let lastInputSource: { kind: 'sample' | 'file' | 'camera'; key: string } | null = null;
-		let lastDemoError = false;
 		let runtimeLoaded = false;
+		let previewToken = 0;
+		let offlineState: 'idle' | 'cached' | 'unsupported' | 'error' = 'idle';
+
+		const isSw = () => document.documentElement.lang === 'sw';
+		const L = (en: string, sw: string) => (isSw() ? sw : en);
 
 		function trClass(clsEn: string): string {
-			const lang = document.documentElement.lang === 'sw' ? 'sw' : 'en';
-			if (lang === 'sw' && DEMO_CLASS_SW[clsEn]) return DEMO_CLASS_SW[clsEn];
+			if (isSw() && DEMO_CLASS_SW[clsEn]) return DEMO_CLASS_SW[clsEn];
 			return clsEn;
 		}
 
 		function formatInputNote(): string {
-			const isSw = document.documentElement.lang === 'sw';
-			if (!lastInputSource) return isSw ? 'Hakuna picha iliyojaribiwa bado' : 'No image executed yet';
+			if (!lastInputSource) return L('No image executed yet', 'Hakuna picha iliyojaribiwa bado');
 			if (lastInputSource.kind === 'sample') {
-				return (isSw ? 'Sampuli ya jaribio: ' : 'Held-out test sample: ') + trClass(lastInputSource.key);
+				return L('Held-out test sample: ', 'Sampuli ya jaribio: ') + trClass(lastInputSource.key);
 			}
 			if (lastInputSource.kind === 'file') {
-				return (isSw ? 'Faili la kifaa: ' : 'Local file: ') + lastInputSource.key;
+				return L('Local file: ', 'Faili la kifaa: ') + lastInputSource.key;
 			}
-			return (isSw ? 'Kamera ya shambani: ' : 'Field camera: ') + lastInputSource.key;
+			return L('Field camera: ', 'Kamera ya shambani: ') + lastInputSource.key;
 		}
 
-		function drawPlaceholder() {
+		function setStatus(kind: 'ok' | 'warn', text: string) {
+			statusBox!.className = `demo-status is-${kind}`;
+			statusBox!.textContent = text;
+		}
+
+		const REASON_NAMES: Record<string, [string, string]> = {
+			energy: ['free energy', 'nishati huru'],
+			maxLogit: ['peak logit', 'logiti ya juu'],
+			margin: ['logit margin', 'pengo la logiti'],
+			entropy: ['entropy', 'entropia'],
+			chromatic: ['colour profile', 'wasifu wa rangi'],
+			synthetic: ['synthetic image statistics', 'takwimu za picha zisizo za asili']
+		};
+
+		function renderProbs() {
+			const cfg = MODELS[activeModel];
+			for (let i = 0; i < 5; i++) {
+				const row = document.getElementById(`demoProbRow${i}`);
+				const nm = document.getElementById(`demoProbName${i}`);
+				const pctEl = document.getElementById(`demoProbPct${i}`);
+				const barEl = document.getElementById(`demoProbBar${i}`);
+				if (row) {
+					row.hidden = i >= cfg.classes.length;
+					row.classList.toggle('is-top', view.state === 'verified' && i === view.bestIdx);
+				}
+				if (nm) nm.textContent = cfg.classes[i] ? trClass(cfg.classes[i]) : '';
+				const p = view.probs ? view.probs[i] ?? 0 : 0;
+				if (pctEl) pctEl.textContent = `${(p * 100).toFixed(1)}%`;
+				if (barEl) {
+					barEl.style.transform = `scaleX(${p.toFixed(4)})`;
+					barEl.parentElement?.setAttribute('aria-valuenow', (p * 100).toFixed(0));
+				}
+			}
+		}
+
+		function renderView() {
+			const cfg = MODELS[activeModel];
+			const s = view.state;
+			verdictEl?.setAttribute('data-state', s);
+			stageFrame?.setAttribute('data-state', s);
+			probsSection?.setAttribute('data-state', s);
+
+			let pill = '';
+			let conf = '--';
+			let pred = '';
+			let sub = '';
+			let tag = '';
+			const bestEn = view.bestIdx >= 0 ? cfg.classes[view.bestIdx] : '';
+			if (s === 'ready') {
+				pill = L('Ready', 'Tayari');
+				pred = L('Select a sample image', 'Chagua picha ya mfano');
+				sub = L(
+					'Choose a held-out specimen or add a photograph. The model abstains on inputs outside its training domain.',
+					'Chagua picha ya jaribio au pakia picha. Mfumo hujizuia kwa picha zilizo nje ya kikoa chake cha mafunzo.'
+				);
+				tag = L('Preview', 'Hakiki');
+			} else if (s === 'loading') {
+				pill = L('Analyzing', 'Inachambua');
+				conf = '...';
+				pred = L('Initializing WebAssembly', 'Inaandaa WebAssembly');
+				sub = L(
+					`Downloading the ${cfg.sizeMb} MB model on first use. This happens once per session.`,
+					`Inapakua mfumo wa MB ${cfg.sizeMb} mara ya kwanza. Hutokea mara moja kwa kipindi.`
+				);
+				tag = L('Analyzing', 'Inachambua');
+			} else if (s === 'verified') {
+				pill = L('In-domain verified', 'Ndani ya kikoa, imethibitishwa');
+				conf = `${((view.probs?.[view.bestIdx] ?? 0) * 100).toFixed(1)}%`;
+				pred = trClass(bestEn);
+				sub = L(
+					'The top class passed every out-of-distribution check: free energy, entropy, logit margin, and image statistics.',
+					'Daraja la juu limepita ukaguzi wote wa nje ya kikoa: nishati huru, entropia, pengo la logiti, na takwimu za picha.'
+				);
+				tag = camToggle?.checked && (Number(camOpacityIn?.value ?? 0) > 0) && lastCamSlice ? `CAM ${camOpacityIn?.value}%` : L('Input', 'Picha');
+			} else if (s === 'abstained') {
+				const names = (view.gate?.fails || []).map((f) => (isSw() ? REASON_NAMES[f][1] : REASON_NAMES[f][0])).join(', ');
+				pill = L('Out of distribution · Abstained', 'Nje ya kikoa · Imejizuia');
+				conf = L('Abstained', 'Imejizuia');
+				pred = activeModel === 'cloves'
+					? L('Non-clove input rejected', 'Picha si ya karafuu imekataliwa')
+					: L('Non-cassava input rejected', 'Picha si ya muhogo imekataliwa');
+				sub = L(
+					`Rejected by ${names}. The classifier abstains instead of guessing.`,
+					`Imekataliwa na ${names}. Kiainishi hujizuia badala ya kubahatisha.`
+				);
+				tag = L('Out of distribution', 'Nje ya kikoa');
+			} else {
+				pill = L('Error', 'Hitilafu');
+				pred = L('Inference unavailable', 'Ukokotoaji haupatikani');
+				sub = view.err;
+				tag = L('Error', 'Hitilafu');
+			}
+			if (statePill) statePill.textContent = pill;
+			if (confEl) confEl.textContent = conf;
+			predEl!.textContent = pred;
+			if (subEl) subEl.textContent = sub;
+			if (canvasTag) canvasTag.textContent = tag;
+
+			const g = view.gate;
+			latEl!.textContent = view.ms > 0 ? `${view.ms.toFixed(1)} ms` : '--';
+			if (maxLogitEl) maxLogitEl.textContent = g ? g.maxLogit.toFixed(2) : '--';
+			if (energyEl) energyEl.textContent = g ? g.energy.toFixed(2) : '--';
+			if (entropyEl) entropyEl.textContent = g ? g.entropy.toFixed(3) : '--';
+			if (marginEl) marginEl.textContent = g ? g.margin.toFixed(2) : '--';
+			if (backendEl) backendEl.textContent = runtimeLoaded ? 'WebAssembly CPU' : L('WASM CPU (Lazy)', 'WASM CPU (Kuchelewa)');
+			if (probsTitle) {
+				probsTitle.textContent = s === 'abstained'
+					? L('Raw closed-set softmax (suppressed, out of distribution)', 'Softmax ghafi ya seti funge (imezuiwa, nje ya kikoa)')
+					: L('Class posterior', 'Mgawanyo wa uwezekano');
+			}
+			renderProbs();
+		}
+
+		function drawCenterCrop(img: HTMLImageElement) {
+			const w = img.naturalWidth || img.width;
+			const h = img.naturalHeight || img.height;
+			const side = Math.min(w, h);
+			const sx = Math.max(0, Math.floor((w - side) / 2));
+			const sy = Math.max(0, Math.floor((h - side) / 2));
+			ctx!.clearRect(0, 0, 224, 224);
+			ctx!.drawImage(img, sx, sy, side, side, 0, 0, 224, 224);
+		}
+
+		function drawSpecimenPreview(modelKey: 'cloves' | 'cassava') {
+			const token = ++previewToken;
+			const grid = modelKey === 'cloves' ? gridCloves : gridCassava;
+			const src = grid?.querySelector('.demo-sample-btn')?.getAttribute('data-sample-src') || '';
+			ctx!.fillStyle = '#e7ebe3';
+			ctx!.fillRect(0, 0, 224, 224);
+			if (!src) return;
+			const img = new Image();
+			img.onload = () => {
+				if (token !== previewToken || lastBaseImageData) return;
+				drawCenterCrop(img);
+			};
+			img.src = src;
+		}
+
+		function resetResult() {
 			lastBaseImageData = null;
 			lastCamSlice = null;
-			lastBestClassEn = null;
 			lastInputSource = null;
-			lastDemoError = false;
-			predEl?.removeAttribute('data-i18n-lock');
-			statusBox?.removeAttribute('data-i18n-lock');
-			const isSw = document.documentElement.lang === 'sw';
-			ctx!.fillStyle = '#0f172a';
-			ctx!.fillRect(0, 0, 224, 224);
-			ctx!.fillStyle = '#cbd5e1';
-			ctx!.font = '600 13px Inter, sans-serif';
-			ctx!.textAlign = 'center';
-			ctx!.fillText(isSw ? 'Picha 224x224 + CAM' : '224x224 Input + CAM', 112, 114);
+			view.state = 'ready';
+			view.bestIdx = -1;
+			view.gate = null;
+			view.probs = null;
+			view.ms = 0;
+			view.err = '';
 		}
-		drawPlaceholder();
 
 		const ORT_VERSION = '1.20.1';
 		let ortScriptPromise: Promise<any> | null = null;
@@ -806,14 +1068,17 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				script.onload = () => {
 					const ort = (window as any).ort;
 					if (!ort) {
-						reject(new Error('onnxruntime-web script loaded but window.ort is missing'));
+						reject(new Error(`onnxruntime-web ${ORT_VERSION} script loaded but window.ort is missing`));
 						return;
 					}
 					ort.env.wasm.wasmPaths = '/vendor/ort/';
 					ort.env.wasm.numThreads = 1;
 					resolve(ort);
 				};
-				script.onerror = () => reject(new Error('Failed to load self-hosted WebAssembly runtime (/vendor/ort/).'));
+				script.onerror = () => {
+					ortScriptPromise = null;
+					reject(new Error('Failed to load self-hosted WebAssembly runtime (/vendor/ort/).'));
+				};
 				document.head.appendChild(script);
 			});
 			return ortScriptPromise;
@@ -824,18 +1089,15 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			const existing = sessionPromises[modelKey];
 			if (existing) return existing;
 			sessionPromises[modelKey] = (async () => {
-				const isSwNow = document.documentElement.lang === 'sw';
-				statusBox!.className = 'calc-alert alert-ok';
-				statusBox!.setAttribute('data-i18n-lock', 'true');
-				statusBox!.textContent = isSwNow
-					? `Inapakia injini ya WebAssembly na mfumo wa ${cfg.sizeMb} MB MobileNetV3-Small ONNX...`
-					: `Loading WebAssembly runtime and ${cfg.sizeMb} MB MobileNetV3-Small ONNX weights...`;
+				setStatus('ok', L(
+					`Loading WebAssembly runtime and ${cfg.sizeMb} MB MobileNetV3-Small ONNX weights...`,
+					`Inapakia injini ya WebAssembly na mfumo wa ${cfg.sizeMb} MB MobileNetV3-Small ONNX...`
+				));
 				const ort = await loadOrtScript();
 				const session = await ort.InferenceSession.create(cfg.url, {
 					executionProviders: ['wasm']
 				});
 				runtimeLoaded = true;
-				if (backendEl) backendEl.textContent = 'WebAssembly CPU';
 				return { ort, session };
 			})();
 			return sessionPromises[modelKey]!;
@@ -868,13 +1130,13 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 		}
 
 		function compositeCanvas() {
-			if (!lastBaseImageData) return;
-			const out = new ImageData(new Uint8ClampedArray(lastBaseImageData.data), 224, 224);
-			const showCam = Boolean(camToggle?.checked);
 			const alphaMax = Number(camOpacityIn?.value ?? '55') / 100;
 			const pctText = `${Math.round(alphaMax * 100)}%`;
 			if (camOpacityVal) camOpacityVal.textContent = pctText;
 			camOpacityIn?.setAttribute('aria-valuetext', pctText);
+			if (!lastBaseImageData) return;
+			const out = new ImageData(new Uint8ClampedArray(lastBaseImageData.data), 224, 224);
+			const showCam = Boolean(camToggle?.checked);
 
 			if (showCam && lastCamSlice && alphaMax > 0) {
 				let minV = Infinity;
@@ -915,38 +1177,7 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				}
 			}
 			ctx!.putImageData(out, 0, 0);
-		}
-
-		function syncModelUI(modelKey: 'cloves' | 'cassava') {
-			activeModel = modelKey;
-			activeReqId++;
-			sampleBtns.forEach((b) => b.classList.remove('is-selected'));
-			if (gridCloves) gridCloves.hidden = modelKey !== 'cloves';
-			if (gridCassava) gridCassava.hidden = modelKey !== 'cassava';
-			const cfg = MODELS[modelKey];
-			if (formatBadge) formatBadge.textContent = cfg.format;
-			if (metricBadge) metricBadge.textContent = cfg.specText;
-			drawPlaceholder();
-			predEl!.textContent = document.documentElement.lang === 'sw' ? 'Chagua picha ya mfano' : 'Select a sample image';
-			latEl!.textContent = '0.0 ms';
-			if (inputNoteEl) inputNoteEl.textContent = document.documentElement.lang === 'sw' ? 'Hakuna picha iliyojaribiwa bado' : 'No image executed yet';
-			for (let i = 0; i < 5; i++) {
-				const row = document.getElementById(`demoProbRow${i}`);
-				const nm = document.getElementById(`demoProbName${i}`);
-				const pctEl = document.getElementById(`demoProbPct${i}`);
-				const barEl = document.getElementById(`demoProbBar${i}`);
-				if (row) row.hidden = i >= cfg.classes.length;
-				if (nm) nm.textContent = cfg.classes[i] ? trClass(cfg.classes[i]) : '';
-				if (pctEl) pctEl.textContent = '0.0%';
-				if (barEl) {
-					barEl.style.transform = 'scaleX(0)';
-					barEl.parentElement?.setAttribute('aria-valuenow', '0');
-				}
-			}
-			statusBox!.className = 'calc-alert alert-ok';
-			statusBox!.textContent = document.documentElement.lang === 'sw'
-				? 'Tayari: uzito wa ONNX hupakiwa tu unapobofya picha.'
-				: `Ready: ${cfg.sizeMb} MB ONNX model + 7x7 CAM saliency loads on first click.`;
+			if (view.state === 'verified') renderView();
 		}
 
 		function preprocessCanvasToTensor(ort: any) {
@@ -967,17 +1198,42 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			return new ort.Tensor('float32', floatData, [1, 3, 224, 224]);
 		}
 
+		function announce(text: string) {
+			const liveEl = document.getElementById('saailLiveStatus');
+			if (!liveEl) return;
+			liveEl.textContent = '';
+			requestAnimationFrame(() => {
+				liveEl.textContent = text;
+			});
+		}
+
+		function showError(message: string) {
+			view.state = 'error';
+			view.err = message;
+			view.gate = null;
+			view.probs = null;
+			view.ms = 0;
+			lastCamSlice = null;
+			renderView();
+			setStatus('warn', message);
+			announce(message);
+		}
+
 		async function runInferenceOnImage(img: HTMLImageElement, labelText: string, reqId: number, modelKey: 'cloves' | 'cassava') {
 			try {
 				if (reqId !== activeReqId) return;
 				if (inputNoteEl) inputNoteEl.textContent = labelText;
-				const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
-				const sx = Math.max(0, Math.floor(((img.naturalWidth || img.width) - side) / 2));
-				const sy = Math.max(0, Math.floor(((img.naturalHeight || img.height) - side) / 2));
-				ctx!.clearRect(0, 0, 224, 224);
-				ctx!.drawImage(img, sx, sy, side, side, 0, 0, 224, 224);
+				drawCenterCrop(img);
 				lastBaseImageData = ctx!.getImageData(0, 0, 224, 224);
+				lastCamSlice = null;
 
+				if (!sessionPromises[modelKey]) {
+					view.state = 'loading';
+					view.gate = null;
+					view.probs = null;
+					view.ms = 0;
+					renderView();
+				}
 				const { ort, session } = await getSession(modelKey);
 				if (reqId !== activeReqId) return;
 				const inputTensor = preprocessCanvasToTensor(ort);
@@ -995,65 +1251,67 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 					if (probs[i] > probs[bestIdx]) bestIdx = i;
 				}
 
-				if (camTensor && camTensor.data) {
+				const stats = computeDomainStats(lastBaseImageData!);
+				const gate = evaluateOodGate(modelKey, rawOut, probs, stats);
+				if (gate.passed && camTensor && camTensor.data) {
 					const offset = bestIdx * 49;
 					lastCamSlice = (camTensor.data as Float32Array).slice(offset, offset + 49);
 				} else {
 					lastCamSlice = null;
 				}
+
+				view.state = gate.passed ? 'verified' : 'abstained';
+				view.bestIdx = bestIdx;
+				view.gate = gate;
+				view.probs = probs;
+				view.ms = dtMs;
+				view.err = '';
 				compositeCanvas();
+				renderView();
 
 				const cfg = MODELS[modelKey];
-				lastBestClassEn = cfg.classes[bestIdx];
-				lastBestProbPct = probs[bestIdx] * 100;
-				lastLatencyMs = dtMs;
-				lastDemoError = false;
-
-				predEl!.setAttribute('data-i18n-lock', 'true');
-				statusBox!.setAttribute('data-i18n-lock', 'true');
-				predEl!.textContent = trClass(lastBestClassEn);
-				latEl!.textContent = `${dtMs.toFixed(1)} ms`;
-				probs.forEach((p, idx) => {
-					const pct = p * 100;
-					const nmEl = document.getElementById(`demoProbName${idx}`);
-					const pctEl = document.getElementById(`demoProbPct${idx}`);
-					const barEl = document.getElementById(`demoProbBar${idx}`);
-					if (nmEl && cfg.classes[idx]) nmEl.textContent = trClass(cfg.classes[idx]);
-					if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
-					if (barEl) {
-						barEl.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
-						barEl.parentElement?.setAttribute('aria-valuenow', pct.toFixed(0));
-					}
-				});
-
-				const dispName = trClass(lastBestClassEn);
-				const isSwNow = document.documentElement.lang === 'sw';
-				statusBox!.className = 'calc-alert alert-ok';
-				statusBox!.textContent = isSwNow
-					? `Utabiri: ${dispName} (uhakika wa ${lastBestProbPct.toFixed(1)}%) ndani ya ${dtMs.toFixed(1)} ms kwenye kifaa chako.`
-					: `Predicted ${dispName} (${lastBestProbPct.toFixed(1)}% confidence) in ${dtMs.toFixed(1)} ms locally on your device.`;
-
-				const liveEl = document.getElementById('saailLiveStatus');
-				if (liveEl) {
-					liveEl.textContent = '';
-					requestAnimationFrame(() => {
-						liveEl.textContent = isSwNow
-							? `Utabiri: ${dispName} ndani ya milisekunde ${dtMs.toFixed(1)}.`
-							: `Prediction: ${dispName} in ${dtMs.toFixed(1)} milliseconds.`;
-					});
+				const pct = probs[bestIdx] * 100;
+				if (gate.passed) {
+					const name = trClass(cfg.classes[bestIdx]);
+					const msg = L(
+						`Predicted ${name} (${pct.toFixed(1)}% confidence) in ${dtMs.toFixed(1)} ms locally on your device.`,
+						`Utabiri: ${name} (uhakika wa ${pct.toFixed(1)}%) ndani ya ${dtMs.toFixed(1)} ms kwenye kifaa chako.`
+					);
+					setStatus('ok', msg);
+					announce(L(`Prediction: ${name} in ${dtMs.toFixed(1)} milliseconds.`, `Utabiri: ${name} ndani ya milisekunde ${dtMs.toFixed(1)}.`));
+				} else {
+					const msg = L(
+						`Abstained after ${dtMs.toFixed(1)} ms on your device. The raw probabilities below are shown for transparency and are not a prediction.`,
+						`Imejizuia baada ya ${dtMs.toFixed(1)} ms kwenye kifaa chako. Uwezekano ghafi ulio hapa chini unaonyeshwa kwa uwazi na si utabiri.`
+					);
+					setStatus('warn', msg);
+					announce(L('Input rejected as out of distribution. No prediction made.', 'Picha imekataliwa kama nje ya kikoa. Hakuna utabiri uliofanywa.'));
 				}
 			} catch (err) {
 				if (reqId !== activeReqId) return;
 				sessionPromises[modelKey] = null;
-				lastDemoError = true;
-				statusBox!.setAttribute('data-i18n-lock', 'true');
-				statusBox!.className = 'calc-alert alert-warn';
-				const isSwNow = document.documentElement.lang === 'sw';
 				const msg = err instanceof Error ? err.message : 'WebAssembly initialization failed.';
-				statusBox!.textContent = isSwNow
-					? `Hitilafu ya ukokotoaji kwenye kivinjari: ${msg}`
-					: `Browser inference error: ${msg}`;
+				showError(L(`Browser inference error: ${msg}`, `Hitilafu ya ukokotoaji kwenye kivinjari: ${msg}`));
 			}
+		}
+
+		function syncModelUI(modelKey: 'cloves' | 'cassava') {
+			activeModel = modelKey;
+			activeReqId++;
+			sampleBtns.forEach((b) => b.classList.remove('is-selected'));
+			if (gridCloves) gridCloves.hidden = modelKey !== 'cloves';
+			if (gridCassava) gridCassava.hidden = modelKey !== 'cassava';
+			const cfg = MODELS[modelKey];
+			if (formatBadge) formatBadge.textContent = cfg.format;
+			if (metricBadge) metricBadge.textContent = cfg.specText;
+			resetResult();
+			drawSpecimenPreview(modelKey);
+			if (inputNoteEl) inputNoteEl.textContent = formatInputNote();
+			renderView();
+			setStatus('ok', L(
+				`Ready: ${cfg.sizeMb} MB ONNX model and 7x7 CAM load on first click. Images never leave your device.`,
+				'Tayari: mfumo wa ONNX hupakiwa unapobofya picha. Picha zako hazitoki kwenye kifaa chako.'
+			));
 		}
 
 		modelTabs.forEach((tab, idx) => {
@@ -1099,17 +1357,20 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				img.onload = () => runInferenceOnImage(img, formatInputNote(), reqId, mKey);
 				img.onerror = () => {
 					if (reqId !== activeReqId) return;
-					lastDemoError = true;
-					statusBox!.setAttribute('data-i18n-lock', 'true');
-					statusBox!.className = 'calc-alert alert-warn';
-					const isSwNow = document.documentElement.lang === 'sw';
-					statusBox!.textContent = isSwNow ? `Imeshindwa kupakia picha ya mfano ${src}.` : `Failed to load sample image ${src}.`;
+					showError(L(`Failed to load sample image ${src}.`, `Imeshindwa kupakia picha ya mfano ${src}.`));
 				};
 				img.src = src;
 			});
 		});
 
 		function handleLocalImageFile(file: File, kind: 'file' | 'camera') {
+			if (file.type && !file.type.startsWith('image/')) {
+				showError(L(
+					`Unsupported file type (${file.name}). Please add a JPEG, PNG, or WebP photograph.`,
+					`Aina ya faili haikubaliki (${file.name}). Tafadhali pakia JPEG, PNG, au WebP.`
+				));
+				return;
+			}
 			const reqId = ++activeReqId;
 			const mKey = activeModel;
 			const fname = file.name || 'camera_snap.jpg';
@@ -1121,32 +1382,16 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				img.onload = () => runInferenceOnImage(img, formatInputNote(), reqId, mKey);
 				img.onerror = () => {
 					if (reqId !== activeReqId) return;
-					lastDemoError = true;
-					statusBox!.setAttribute('data-i18n-lock', 'true');
-					const isSwNow = document.documentElement.lang === 'sw';
-					statusBox!.className = 'calc-alert alert-warn';
-					statusBox!.textContent = isSwNow
-						? `Picha isiyosomeka (${fname}). Tafadhali pakia JPEG, PNG, au WebP.`
-						: `Unsupported or unreadable image format (${fname}). Please upload a JPEG, PNG, or WebP photograph.`;
-					const liveEl = document.getElementById('saailLiveStatus');
-					if (liveEl) {
-						liveEl.textContent = '';
-						requestAnimationFrame(() => {
-							liveEl.textContent = isSwNow
-								? `Picha isiyosomeka (${fname}).`
-								: `Unsupported or unreadable image format (${fname}).`;
-						});
-					}
+					showError(L(
+						`Unsupported or unreadable image format (${fname}). Please add a JPEG, PNG, or WebP photograph.`,
+						`Picha isiyosomeka (${fname}). Tafadhali pakia JPEG, PNG, au WebP.`
+					));
 				};
 				img.src = String(reader.result || '');
 			};
 			reader.onerror = () => {
 				if (reqId !== activeReqId) return;
-				lastDemoError = true;
-				statusBox!.setAttribute('data-i18n-lock', 'true');
-				statusBox!.className = 'calc-alert alert-warn';
-				const isSwNow = document.documentElement.lang === 'sw';
-				statusBox!.textContent = isSwNow ? `Imeshindwa kusoma faili ${fname}.` : `Could not read local file ${fname}.`;
+				showError(L(`Could not read local file ${fname}.`, `Imeshindwa kusoma faili ${fname}.`));
 			};
 			reader.readAsDataURL(file);
 		}
@@ -1166,23 +1411,66 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 			handleLocalImageFile(file, 'camera');
 		});
 
-		let offlineState: 'idle' | 'cached' | 'unsupported' | 'error' = 'idle';
+		dropzone?.addEventListener('click', () => fileInput?.click());
+		dropzone?.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				fileInput?.click();
+			}
+		});
+		['dragenter', 'dragover'].forEach((evt) => {
+			dropzone?.addEventListener(evt, (e) => {
+				e.preventDefault();
+				dropzone.classList.add('is-dragover');
+			});
+		});
+		['dragleave', 'dragend'].forEach((evt) => {
+			dropzone?.addEventListener(evt, () => dropzone.classList.remove('is-dragover'));
+		});
+		dropzone?.addEventListener('drop', (e: Event) => {
+			e.preventDefault();
+			dropzone.classList.remove('is-dragover');
+			const file = (e as DragEvent).dataTransfer?.files?.[0];
+			if (file) handleLocalImageFile(file, 'file');
+		});
+
+		function renderOfflineNote() {
+			if (!offlineNote) return;
+			if (offlineState === 'idle') {
+				offlineNote.textContent = L(
+					'PWA Offline Cache: ready for field precaching (7.14 MB total ONNX weights).',
+					'Hifadhi ya Nje ya Mtandao: tayari kuhifadhi mifumo ya ONNX (7.14 MB).'
+				);
+			} else if (offlineState === 'cached') {
+				offlineNote.textContent = L(
+					'Offline ready: WASM runtime, both ONNX models (7.14 MB), and all 9 demo images are cached on this device.',
+					'Mifumo yote miwili, injini ya WASM, na picha za mfano zimehifadhiwa kwa matumizi bila mtandao.'
+				);
+			} else if (offlineState === 'unsupported') {
+				offlineNote.textContent = L(
+					'Offline Cache API is unavailable in this browser context.',
+					'Hifadhi ya kivinjari (Cache API) haipatikani katika mazingira haya.'
+				);
+			} else {
+				offlineNote.textContent = L(
+					'Offline caching could not complete; check storage permissions.',
+					'Uhifadhi wa nje ya mtandao haukukamilika; kagua ruhusa za hifadhi.'
+				);
+			}
+		}
 
 		offlineBtn?.addEventListener('click', async () => {
 			if (!('caches' in window)) {
 				offlineState = 'unsupported';
-				if (offlineNote) {
-					offlineNote.textContent = document.documentElement.lang === 'sw'
-						? 'Hifadhi ya kivinjari (Cache API) haipatikani katika mazingira haya.'
-						: 'Offline Cache API is unavailable in this browser context.';
-				}
+				renderOfflineNote();
 				return;
 			}
 			offlineBtn.disabled = true;
 			if (offlineNote) {
-				offlineNote.textContent = document.documentElement.lang === 'sw'
-					? 'Inahifadhi mifumo ya ONNX na picha za mfano kwa matumizi bila mtandao...'
-					: 'Caching ONNX weights and demo images for offline field use...';
+				offlineNote.textContent = L(
+					'Caching ONNX weights and demo images for offline field use...',
+					'Inahifadhi mifumo ya ONNX na picha za mfano kwa matumizi bila mtandao...'
+				);
 			}
 			try {
 				const cache = await caches.open('saail-lab-v8');
@@ -1206,87 +1494,45 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 				];
 				await cache.addAll(assets);
 				offlineState = 'cached';
-				const isSwNow = document.documentElement.lang === 'sw';
-				if (offlineNote) {
-					offlineNote.textContent = isSwNow
-						? 'Mifumo yote miwili, injini ya WASM, na picha za mfano zimehifadhiwa kwa matumizi bila mtandao.'
-						: 'Offline ready: WASM runtime, both ONNX models (7.14 MB), and all 9 demo images are cached on this device.';
-				}
-				const liveEl = document.getElementById('saailLiveStatus');
-				if (liveEl) {
-					liveEl.textContent = '';
-					requestAnimationFrame(() => {
-						liveEl.textContent = isSwNow
-							? 'Injini ya WebAssembly na mifumo yote miwili imehifadhiwa kwa matumizi bila mtandao.'
-							: 'WebAssembly runtime and both ONNX models cached for offline use.';
-					});
-				}
+				renderOfflineNote();
+				announce(L('WebAssembly runtime and both ONNX models cached for offline use.', 'Injini ya WebAssembly na mifumo yote miwili imehifadhiwa kwa matumizi bila mtandao.'));
 			} catch (_err) {
 				offlineState = 'error';
-				if (offlineNote) {
-					offlineNote.textContent = document.documentElement.lang === 'sw'
-						? 'Uhifadhi wa nje ya mtandao haukukamilika; kagua ruhusa za hifadhi.'
-						: 'Offline caching could not complete; check storage permissions.';
-				}
+				renderOfflineNote();
 			} finally {
 				offlineBtn.disabled = false;
 			}
 		});
 
 		window.addEventListener('saail:langchange', () => {
-			const cfg = MODELS[activeModel];
-			const isSw = document.documentElement.lang === 'sw';
 			const tFn = (s: string): string => ((window as any).__saailT ? (window as any).__saailT(s) : s);
 			document.querySelectorAll('.copy-cmd-btn').forEach((b) => { b.textContent = tFn('Copy'); });
-			if (backendEl) {
-				backendEl.textContent = runtimeLoaded
-					? 'WebAssembly CPU'
-					: tFn('WASM CPU (Lazy)');
-			}
-			for (let i = 0; i < cfg.classes.length; i++) {
-				const nm = document.getElementById(`demoProbName${i}`);
-				if (nm) nm.textContent = trClass(cfg.classes[i]);
-			}
 			if (inputNoteEl) inputNoteEl.textContent = formatInputNote();
-			if (lastBestClassEn) {
-				const disp = trClass(lastBestClassEn);
-				predEl!.textContent = disp;
-				if (!lastDemoError) {
-					statusBox!.className = 'calc-alert alert-ok';
-					statusBox!.textContent = isSw
-						? `Utabiri: ${disp} (uhakika wa ${lastBestProbPct.toFixed(1)}%) ndani ya ${lastLatencyMs.toFixed(1)} ms kwenye kifaa chako.`
-						: `Predicted ${disp} (${lastBestProbPct.toFixed(1)}% confidence) in ${lastLatencyMs.toFixed(1)} ms locally on your device.`;
-				}
-			} else {
-				predEl!.textContent = isSw ? 'Chagua picha ya mfano' : 'Select a sample image';
-				if (!lastBaseImageData) drawPlaceholder();
-				if (!lastDemoError) {
-					statusBox!.className = 'calc-alert alert-ok';
-					statusBox!.textContent = isSw
-						? 'Tayari: uzito wa ONNX hupakiwa tu unapobofya picha.'
-						: `Ready: ${cfg.sizeMb} MB ONNX model + 7x7 CAM saliency loads on first click.`;
-				}
-			}
-			if (offlineNote) {
-				if (offlineState === 'idle') {
-					offlineNote.textContent = isSw
-						? 'Hifadhi ya Nje ya Mtandao: tayari kuhifadhi mifumo ya ONNX (7.14 MB).'
-						: 'PWA Offline Cache: ready for field precaching (7.14 MB total ONNX weights).';
-				} else if (offlineState === 'cached') {
-					offlineNote.textContent = isSw
-						? 'Mifumo yote miwili, injini ya WASM, na picha za mfano zimehifadhiwa kwa matumizi bila mtandao.'
-						: 'Offline ready: WASM runtime, both ONNX models (7.14 MB), and all 9 demo images are cached on this device.';
-				} else if (offlineState === 'unsupported') {
-					offlineNote.textContent = isSw
-						? 'Hifadhi ya kivinjari (Cache API) haipatikani katika mazingira haya.'
-						: 'Offline Cache API is unavailable in this browser context.';
-				} else if (offlineState === 'error') {
-					offlineNote.textContent = isSw
-						? 'Uhifadhi wa nje ya mtandao haukukamilika; kagua ruhusa za hifadhi.'
-						: 'Offline caching could not complete; check storage permissions.';
-				}
+			renderView();
+			renderOfflineNote();
+			const cfg = MODELS[activeModel];
+			if (view.state === 'ready') {
+				setStatus('ok', L(
+					`Ready: ${cfg.sizeMb} MB ONNX model and 7x7 CAM load on first click. Images never leave your device.`,
+					'Tayari: mfumo wa ONNX hupakiwa unapobofya picha. Picha zako hazitoki kwenye kifaa chako.'
+				));
+			} else if (view.state === 'verified' && view.probs) {
+				const name = trClass(cfg.classes[view.bestIdx]);
+				const pct = (view.probs[view.bestIdx] * 100).toFixed(1);
+				setStatus('ok', L(
+					`Predicted ${name} (${pct}% confidence) in ${view.ms.toFixed(1)} ms locally on your device.`,
+					`Utabiri: ${name} (uhakika wa ${pct}%) ndani ya ${view.ms.toFixed(1)} ms kwenye kifaa chako.`
+				));
+			} else if (view.state === 'abstained') {
+				setStatus('warn', L(
+					`Abstained after ${view.ms.toFixed(1)} ms on your device. The raw probabilities below are shown for transparency and are not a prediction.`,
+					`Imejizuia baada ya ${view.ms.toFixed(1)} ms kwenye kifaa chako. Uwezekano ghafi ulio hapa chini unaonyeshwa kwa uwazi na si utabiri.`
+				));
 			}
 		});
+
+		compositeCanvas();
+		syncModelUI('cloves');
 	})();
 
 	(function initAgriAiBiasCard() {
@@ -1606,17 +1852,6 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 	:global([data-theme="dark"]) .alert-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
 	:global([data-theme="dark"]) .alert-ok { background: rgba(52, 211, 153, 0.16); color: #34d399; }
 
-	.demo-panel {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-		gap: 1.75rem;
-		background: var(--bg-card);
-		border: 1px solid var(--border-color);
-		border-radius: 1.1rem;
-		padding: 1.65rem;
-		box-shadow: 0 4px 14px var(--shadow-light);
-	}
-	.demo-panel[hidden] { display: none !important; }
 	.cg-proto-pills {
 		display: flex;
 		flex-wrap: wrap;
@@ -1669,237 +1904,465 @@ import { DEMO_CLASS_SW } from '../utils/i18n';
 	.cg-matrix tbody tr:last-child td { border-bottom: none; }
 	.cg-highlight-row { background: rgba(20, 83, 45, 0.06); }
 	:global([data-theme="dark"]) .cg-highlight-row { background: rgba(34, 197, 94, 0.12); }
-	.demo-left, .demo-right {
-		display: flex;
-		flex-direction: column;
-		gap: 0.9rem;
+	.demo-workbench {
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 1.1rem;
+		box-shadow: 0 4px 14px var(--shadow-light);
+		overflow: hidden;
 	}
-	.demo-specs-row {
+	.demo-topbar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.5rem;
-		flex-wrap: wrap;
-	}
-	.demo-instructions {
-		font-size: 0.9rem;
-		color: var(--text-secondary);
-		line-height: 1.55;
-		margin: 0;
-	}
-	.demo-samples-grid {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 0.65rem;
-	}
-	.demo-samples-grid[hidden] { display: none !important; }
-	.demo-grid-5 {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.75rem 1.25rem;
+		padding: 0.8rem 1.25rem;
+		background: var(--bg-secondary);
+		border-bottom: 1px solid var(--border-color);
 	}
 	.demo-model-tabs {
-		display: flex;
+		display: inline-flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 999px;
 	}
 	.demo-tab {
-		padding: 0.48rem 1rem;
+		padding: 0.45rem 1rem;
 		border-radius: 999px;
-		border: 1px solid var(--border-color);
-		background: var(--bg-card);
-		color: var(--text-primary);
+		border: 0;
+		background: transparent;
+		color: var(--text-secondary);
 		font-family: inherit;
 		font-size: 0.84rem;
 		font-weight: 600;
 		cursor: pointer;
+		transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 	}
-	.demo-tab:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+	.demo-tab:active { transform: scale(0.97); }
 	.demo-tab.is-active {
 		background: var(--accent-primary);
-		border-color: var(--accent-primary);
 		color: #ffffff;
 	}
 	:global([data-theme="dark"]) .demo-tab.is-active { color: #062111; }
-	.demo-canvas-col {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.5rem;
-		flex-shrink: 0;
-		width: 176px;
+	@media (hover: hover) and (pointer: fine) {
+		.demo-tab:not(.is-active):hover { color: var(--accent-primary); }
 	}
-	.prob-row[hidden] { display: none !important; }
-	.cam-controls {
+	.demo-spec-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+	.demo-spec-chip {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.28rem 0.6rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		color: var(--text-primary);
+		white-space: nowrap;
+	}
+	.demo-spec-chip.is-muted { color: var(--text-muted); font-weight: 500; }
+
+	.demo-body {
+		display: grid;
+		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+	}
+	.demo-input-pane {
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
-		background: var(--bg-secondary);
-		border: 1px solid var(--border-color);
-		border-radius: 0.65rem;
-		padding: 0.45rem 0.6rem;
-		font-size: 0.72rem;
+		gap: 0.9rem;
+		padding: 1.35rem;
+		border-right: 1px solid var(--border-color);
+		min-width: 0;
+	}
+	.demo-output-pane {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		padding: 1.35rem;
+		min-width: 0;
+	}
+	.demo-section-label {
+		margin: 0;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	.demo-instructions {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.55;
 		color: var(--text-secondary);
 	}
-	.cam-toggle-lbl {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-weight: 700;
-		color: var(--text-primary);
-		cursor: pointer;
+	.demo-samples-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.6rem;
 	}
-	.cam-opacity-lbl {
-		display: flex;
-		flex-direction: column;
-		gap: 0.12rem;
-	}
-	.cam-opacity-lbl input[type="range"] { width: 100%; accent-color: var(--accent-primary); }
-	.cam-legend {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: 0.66rem;
-		color: var(--text-muted);
-	}
-	.cam-ramp {
-		flex: 1;
-		height: 6px;
-		border-radius: 999px;
-		background: linear-gradient(90deg, #003ca0 0%, #00ff87 38%, #ffff00 72%, #ff0000 100%);
-	}
-	.demo-offline-note {
-		font-size: 0.76rem;
-		color: var(--text-muted);
-		margin: 0;
-	}
+	.demo-samples-grid[hidden] { display: none !important; }
+	.demo-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 	.demo-sample-btn {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.35rem;
-		padding: 0.45rem;
+		padding: 0.4rem;
 		border-radius: 0.75rem;
-		border: 2px solid var(--border-color);
+		border: 1px solid var(--border-color);
 		background: var(--bg-secondary);
 		color: var(--text-primary);
 		font-family: inherit;
-		font-size: 0.76rem;
+		font-size: 0.74rem;
 		font-weight: 700;
 		cursor: pointer;
-		transition: border-color 0.16s ease, transform 0.16s ease;
+		transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
 	}
+	.demo-sample-btn:active { transform: scale(0.97); }
 	.demo-sample-btn.is-selected {
 		border-color: var(--accent-primary);
-		transform: translateY(-2px);
+		box-shadow: 0 0 0 2px var(--accent-primary);
 	}
 	@media (hover: hover) and (pointer: fine) {
-		.demo-sample-btn:hover {
-			border-color: var(--accent-primary);
-			transform: translateY(-2px);
-		}
+		.demo-sample-btn:hover { border-color: var(--accent-primary); }
 	}
 	.demo-sample-btn img {
 		width: 100%;
+		height: auto;
 		aspect-ratio: 1;
 		object-fit: cover;
 		border-radius: 0.5rem;
 	}
+	.demo-dropzone {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.95rem 1.05rem;
+		border: 1.5px dashed var(--border-color);
+		border-radius: 0.85rem;
+		background: var(--bg-secondary);
+		color: var(--text-secondary);
+		cursor: pointer;
+		transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+	}
+	.demo-dropzone.is-dragover {
+		border-color: var(--accent-primary);
+		background: rgba(20, 83, 45, 0.08);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.demo-dropzone:hover { border-color: var(--accent-primary); }
+	}
+	.dz-icon { flex-shrink: 0; color: var(--accent-primary); }
+	.dz-text { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.8rem; }
+	.dz-text strong { font-size: 0.9rem; color: var(--text-primary); }
 	.demo-upload-row {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.75rem;
-		margin-top: auto;
+		gap: 0.55rem;
+	}
+	.demo-upload-row .btn { padding: 0.55rem 1.05rem; font-size: 0.85rem; }
+	.demo-offline-btn {
+		background: transparent;
+		border-color: var(--border-color);
+		color: var(--text-secondary);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.demo-offline-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 	}
 	.demo-input-note {
+		margin: 0;
 		font-size: 0.8rem;
 		color: var(--text-muted);
+		overflow-wrap: anywhere;
 	}
-	.demo-preview-wrap {
-		display: flex;
-		gap: 1.1rem;
-		align-items: stretch;
-	}
-	#demoPreviewCanvas {
-		width: 148px;
-		height: 148px;
-		border-radius: 0.75rem;
-		border: 1px solid var(--border-color);
-		flex-shrink: 0;
-		background: #0f172a;
-	}
-	.demo-meta-readout {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 0.45rem;
-		background: var(--bg-secondary);
-		border: 1px solid var(--border-color);
-		border-radius: 0.75rem;
-		padding: 0.75rem 0.9rem;
-	}
-	.demo-meta-readout small {
-		display: block;
-		font-size: 0.7rem;
-		font-weight: 700;
-		text-transform: uppercase;
+	.demo-offline-note {
+		margin: 0;
+		font-size: 0.74rem;
+		line-height: 1.45;
 		color: var(--text-muted);
 	}
-	.demo-meta-readout strong {
-		font-size: 0.92rem;
-		color: var(--text-primary);
-		font-variant-numeric: tabular-nums;
+
+	.demo-stage-row {
+		display: grid;
+		grid-template-columns: 188px minmax(0, 1fr);
+		gap: 1.1rem;
+		align-items: start;
 	}
-	.demo-bars {
+	.demo-stage {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.demo-canvas-frame {
+		position: relative;
+		width: 188px;
+		height: 188px;
+		border-radius: 0.85rem;
+		overflow: hidden;
+		border: 1px solid var(--border-color);
+		background: var(--bg-tertiary);
+	}
+	#demoPreviewCanvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.demo-canvas-tag {
+		position: absolute;
+		left: 0.5rem;
+		bottom: 0.5rem;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		background: rgba(8, 18, 12, 0.74);
+		color: #ffffff;
+		font-size: 0.64rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.demo-canvas-frame[data-state="abstained"] .demo-canvas-tag { background: #92400e; }
+	.demo-canvas-frame[data-state="error"] .demo-canvas-tag { background: #991b1b; }
+	.cam-controls {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+		padding: 0.65rem 0.75rem;
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		background: var(--bg-secondary);
+		font-size: 0.74rem;
+		color: var(--text-secondary);
 	}
-	.prob-row {
+	.cam-toggle-lbl {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 700;
+		color: var(--text-primary);
+		cursor: pointer;
+	}
+	.cam-switch {
+		position: relative;
+		flex-shrink: 0;
+		width: 32px;
+		height: 18px;
+		border-radius: 999px;
+		background: var(--border-color);
+		transition: background-color 160ms var(--ease-out);
+	}
+	.cam-switch::after {
+		content: '';
+		position: absolute;
+		top: 2px;
+		left: 2px;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: #ffffff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+		transition: transform 160ms var(--ease-out);
+	}
+	.cam-switch-input:checked + .cam-switch { background: var(--accent-primary); }
+	.cam-switch-input:checked + .cam-switch::after { transform: translateX(14px); }
+	.cam-switch-input:focus-visible + .cam-switch {
+		outline: 2px solid var(--accent-primary);
+		outline-offset: 2px;
+	}
+	.cam-opacity-lbl { display: flex; flex-direction: column; gap: 0.2rem; }
+	.cam-opacity-lbl strong { font-variant-numeric: tabular-nums; }
+	.cam-opacity-lbl input[type="range"] { width: 100%; accent-color: var(--accent-primary); }
+	.cam-legend {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.64rem;
+		color: var(--text-muted);
+	}
+	.cam-ramp {
+		flex: 1;
+		height: 5px;
+		border-radius: 999px;
+		background: linear-gradient(90deg, #003ca0 0%, #00ff87 38%, #ffff00 72%, #ff0000 100%);
+	}
+
+	.demo-verdict {
 		display: flex;
 		flex-direction: column;
-		gap: 0.22rem;
+		min-width: 0;
+		padding: 0.95rem 1.05rem;
+		border: 1px solid var(--border-color);
+		border-radius: 0.85rem;
+		background: var(--bg-secondary);
 	}
+	.demo-verdict-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem;
+	}
+	.demo-state-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.26rem 0.6rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		color: var(--text-muted);
+		font-size: 0.64rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.demo-state-pill::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+	.demo-verdict[data-state="verified"] .demo-state-pill { color: #14532d; background: rgba(20, 83, 45, 0.1); border-color: rgba(20, 83, 45, 0.35); }
+	.demo-verdict[data-state="abstained"] .demo-state-pill { color: #92400e; background: rgba(180, 83, 9, 0.1); border-color: rgba(180, 83, 9, 0.4); }
+	.demo-verdict[data-state="error"] .demo-state-pill { color: #991b1b; background: rgba(185, 28, 28, 0.08); border-color: rgba(185, 28, 28, 0.35); }
+	.demo-verdict[data-state="loading"] .demo-state-pill { color: var(--accent-gold); }
+	.demo-verdict[data-state="loading"] .demo-state-pill::before { animation: demo-pulse 1.1s ease-in-out infinite; }
+	:global([data-theme="dark"]) .demo-verdict[data-state="verified"] .demo-state-pill { color: #4ade80; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); }
+	:global([data-theme="dark"]) .demo-verdict[data-state="abstained"] .demo-state-pill { color: #fbbf24; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+	:global([data-theme="dark"]) .demo-verdict[data-state="error"] .demo-state-pill { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); }
+	@keyframes demo-pulse {
+		0%, 100% { opacity: 0.35; }
+		50% { opacity: 1; }
+	}
+	.demo-conf {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.95rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-primary);
+	}
+	.demo-pred {
+		display: block;
+		margin-top: 0.75rem;
+		font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+		font-size: 1.28rem;
+		font-weight: 800;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		color: var(--text-primary);
+		overflow-wrap: anywhere;
+	}
+	.demo-verdict-sub {
+		margin: 0.4rem 0 0;
+		font-size: 0.82rem;
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+
+	.demo-telemetry-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1px;
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		background: var(--border-color);
+		overflow: hidden;
+	}
+	.demo-metric {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.6rem 0.75rem;
+		background: var(--bg-card);
+		min-width: 0;
+	}
+	.demo-metric small {
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	.demo-metric strong {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.86rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-primary);
+		overflow-wrap: anywhere;
+	}
+
+	.demo-probs { display: flex; flex-direction: column; gap: 0.6rem; }
+	.demo-bars { display: flex; flex-direction: column; gap: 0.5rem; }
+	.prob-row { display: flex; flex-direction: column; gap: 0.22rem; }
+	.prob-row[hidden] { display: none !important; }
 	.prob-head {
 		display: flex;
 		justify-content: space-between;
+		gap: 0.75rem;
 		font-size: 0.82rem;
-		color: var(--text-secondary);
 		font-weight: 600;
+		color: var(--text-secondary);
 	}
+	.prob-row.is-top .prob-head { color: var(--text-primary); }
 	.prob-pct {
 		font-family: 'JetBrains Mono', monospace;
+		font-variant-numeric: tabular-nums;
 		color: var(--text-primary);
 	}
 	.prob-track {
 		width: 100%;
-		height: 9px;
+		height: 6px;
 		border-radius: 999px;
-		background: var(--bg-secondary);
-		border: 1px solid var(--border-color);
+		background: var(--bg-tertiary);
 		overflow: hidden;
 	}
 	.prob-fill {
 		width: 100%;
 		height: 100%;
-		background: var(--accent-primary);
+		background: var(--text-muted);
+		opacity: 0.55;
 		transform-origin: left center;
-		transition: transform 220ms var(--ease-out);
+		transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
 	}
+	.prob-row.is-top .prob-fill { background: var(--accent-primary); opacity: 1; }
+	.demo-probs[data-state="abstained"] .prob-fill { background: var(--accent-gold); opacity: 0.4; }
+	.demo-probs[data-state="abstained"] #demoProbsTitle { color: #92400e; }
+	:global([data-theme="dark"]) .demo-probs[data-state="abstained"] #demoProbsTitle { color: #fbbf24; }
+
+	.demo-status {
+		margin: 0;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--border-color);
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--text-muted);
+	}
+	.demo-status.is-warn { color: #92400e; }
+	:global([data-theme="dark"]) .demo-status.is-warn { color: #fbbf24; }
 
 	@media (max-width: 1024px) {
 		.apps-grid { grid-template-columns: minmax(0, 1fr); }
-		.demo-panel { grid-template-columns: minmax(0, 1fr); }
+		.demo-body { grid-template-columns: minmax(0, 1fr); }
+		.demo-input-pane { border-right: 0; border-bottom: 1px solid var(--border-color); }
 	}
-	@media (max-width: 520px) {
+	@media (max-width: 640px) {
 		.calc-readout { grid-template-columns: minmax(0, 1fr); }
+		.demo-topbar { padding: 0.75rem 1rem; }
+		.demo-input-pane, .demo-output-pane { padding: 1.1rem; }
 		.demo-samples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.demo-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-		.demo-preview-wrap { flex-direction: column; align-items: center; }
-		.demo-canvas-col,
-		.demo-meta-readout { width: 100%; }
-		.demo-canvas-col { align-items: center; }
+		.demo-stage-row { grid-template-columns: minmax(0, 1fr); }
+		.demo-stage { align-items: center; }
+		.cam-controls { width: 188px; }
+		.demo-telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 
 	.bias-shell {
