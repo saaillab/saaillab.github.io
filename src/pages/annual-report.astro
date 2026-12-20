@@ -31,21 +31,25 @@ const countPolicy = Math.max(0, totalWorks - countClinical - countAgri);
 const alumniRows = [
 	{
 		name: 'Patrick Vincent Ndowo',
+		campus: 'IIT Madras Zanzibar',
 		thesis: 'Auditable Multi-Task & Compositional Vision for Zanzibar Clove Grading',
 		deliverables: 'Lead student author on ETRI Journal (2026), CVPR 2026 V4A, ICLR 2026 Trustworthy AI, AI4EAC 2026 ($980 Travel Grant), and AfriCHI 2025; built the Ubora-AI Flutter TFLite INT8 app.'
 	},
 	{
 		name: 'Duen Michael Chombo',
+		campus: 'Department of Data Science and AI, IIT Madras, Chennai',
 		thesis: 'DeepLabV3+ Segmentation & MobileViT Maize Disease Diagnostics',
 		deliverables: 'Engineered the offline Android TFLite INT8 diagnostic application pairing leaf lesion segmentation with cultivar classification for East African extension officers.'
 	},
 	{
 		name: 'Shivam Vyas',
+		campus: 'IIT Madras Zanzibar',
 		thesis: 'Privacy-Preserving Facial Recognition under Federated Learning',
 		deliverables: 'Co-author on DSA 2026 few-shot cassava evaluation; developed decentralized facial identity protection workflows across edge clients.'
 	},
 	{
 		name: 'Makame Mohammed Haji',
+		campus: 'IIT Madras Zanzibar',
 		thesis: 'Explainable Machine Learning for Preterm Birth Prediction',
 		deliverables: 'Built SHAP-guided clinical biomarker prediction workflows for maternal serum screening in Zanzibar and Pemba health cohorts.'
 	}
@@ -270,7 +274,7 @@ const datasetAuditRows = [
 							<tbody>
 								{alumniRows.map((alum) => (
 									<tr>
-										<td><strong>{alum.name}</strong></td>
+										<td><strong>{alum.name}</strong><span class="alum-campus">{alum.campus}</span></td>
 										<td>{alum.thesis}</td>
 										<td>{alum.deliverables}</td>
 									</tr>
@@ -625,4 +629,5 @@ const datasetAuditRows = [
 	.report-growth-svg { width: 100%; max-width: 560px; height: auto; display: block; }
 	.r-svg-yr { font-size: 13px; font-weight: 800; fill: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
 	.r-svg-cnt { font-size: 12px; font-weight: 700; fill: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
+	.alum-campus { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; font-weight: 500; }
 </style>
