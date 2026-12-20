@@ -110,6 +110,7 @@ def main() -> int:
         "search-index.json",
         "robots.txt",
         "llms.txt",
+        ".well-known/security.txt",
         "i18n/sw-full.json",
         "news/index.html",
         "datasets/index.html",
@@ -372,6 +373,17 @@ def main() -> int:
             except Exception as exc:
                 errors.append(f"Invalid JSON-LD in dist/{rel}: {exc}")
 
+        # Security static checks
+        if "Content-Security-Policy" not in raw:
+            errors.append(f"Security missing Content-Security-Policy meta tag in dist/{rel}")
+        if 'name="referrer"' not in raw:
+            errors.append(f"Security missing referrer meta tag in dist/{rel}")
+        for hm in re.finditer(r'(?:href|src)="(http://[^"]+)"', raw):
+            http_url = hm.group(1)
+            if http_url.startswith("http://www.w3.org/") or http_url.startswith("http://schema.org"):
+                continue
+            errors.append(f"Security plain http:// reference '{http_url}' in dist/{rel}")
+
         # WCAG static accessibility checks
         if not is_meta_refresh_stub:
             parser = A11yAuditParser()
@@ -397,6 +409,10 @@ def main() -> int:
             for ctrl_id in parser.aria_controls:
                 if ctrl_id not in parser.ids:
                     errors.append(f"WCAG aria-controls target '#{ctrl_id}' missing in dist/{rel}")
+
+    sec_txt = DIST / ".well-known" / "security.txt"
+    if sec_txt.exists() and "Contact:" not in sec_txt.read_text(encoding="utf-8", errors="ignore"):
+        errors.append("Security .well-known/security.txt missing Contact: entry")
 
     if errors:
         print(f"SITE VERIFICATION FAILED ({len(errors)} issue(s)):")

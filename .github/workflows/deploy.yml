@@ -3,8 +3,6 @@ name: Deploy SAAIL Lab to GitHub Pages
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_run:
     workflows:
       - "Refresh Google Scholar Metrics"
@@ -69,12 +67,9 @@ jobs:
           python-version: '3.12'
       
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       
       - name: Build site
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
       
       - name: Verify built dist output

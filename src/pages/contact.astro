@@ -38,15 +38,16 @@ import ModernFooter from '../components/ModernFooter.astro';
 							<input type="hidden" name="_subject" value="New Research Inquiry · SAAIL Lab Website" />
 							<input type="hidden" name="_template" value="table" />
 							<input type="hidden" name="_captcha" value="false" />
+							<input type="text" name="_honey" id="contactHoney" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 							<div class="form-row">
 								<div class="form-group">
 									<label for="firstName">First Name *</label>
-									<input type="text" id="firstName" name="firstName" required autocomplete="given-name" aria-describedby="firstNameError" placeholder="e.g., Umniya" />
+									<input type="text" id="firstName" name="firstName" required maxlength="80" autocomplete="given-name" aria-describedby="firstNameError" placeholder="e.g., Umniya" />
 									<span id="firstNameError" class="field-error" hidden></span>
 								</div>
 								<div class="form-group">
 									<label for="lastName">Last Name *</label>
-									<input type="text" id="lastName" name="lastName" required autocomplete="family-name" aria-describedby="lastNameError" placeholder="e.g., Hassan" />
+									<input type="text" id="lastName" name="lastName" required maxlength="80" autocomplete="family-name" aria-describedby="lastNameError" placeholder="e.g., Hassan" />
 									<span id="lastNameError" class="field-error" hidden></span>
 								</div>
 							</div>
@@ -54,12 +55,12 @@ import ModernFooter from '../components/ModernFooter.astro';
 							<div class="form-row">
 								<div class="form-group">
 									<label for="email">Email Address *</label>
-									<input type="email" id="email" name="email" required autocomplete="email" aria-describedby="emailError" placeholder="you@institution.edu" />
+									<input type="email" id="email" name="email" required maxlength="150" autocomplete="email" aria-describedby="emailError" placeholder="you@institution.edu" />
 									<span id="emailError" class="field-error" hidden></span>
 								</div>
 								<div class="form-group">
 									<label for="institution">Institution / Organization</label>
-									<input type="text" id="institution" name="institution" autocomplete="organization" placeholder="University, agency, or cooperative" />
+									<input type="text" id="institution" name="institution" maxlength="150" autocomplete="organization" placeholder="University, agency, or cooperative" />
 								</div>
 							</div>
 
@@ -80,13 +81,13 @@ import ModernFooter from '../components/ModernFooter.astro';
 
 							<div class="form-group">
 								<label for="portfolioUrl">CV, Paper, or GitHub Link (Optional)</label>
-								<input type="url" id="portfolioUrl" name="portfolioUrl" autocomplete="url" aria-describedby="portfolioUrlError" placeholder="https://github.com/... or Google Drive link" />
+								<input type="url" id="portfolioUrl" name="portfolioUrl" maxlength="300" autocomplete="url" aria-describedby="portfolioUrlError" placeholder="https://github.com/... or Google Drive link" />
 								<span id="portfolioUrlError" class="field-error" hidden></span>
 							</div>
 
 							<div class="form-group">
 								<label for="message">Message *</label>
-								<textarea id="message" name="message" rows="5" required aria-describedby="messageError" placeholder="Share details of your research proposal, question, or background..."></textarea>
+								<textarea id="message" name="message" rows="5" required maxlength="4000" aria-describedby="messageError" placeholder="Share details of your research proposal, question, or background..."></textarea>
 								<span id="messageError" class="field-error" hidden></span>
 							</div>
 
@@ -122,7 +123,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 							<a
 								href="https://maps.google.com/?q=-6.29556,39.28768"
 								target="_blank"
-								rel="noopener"
+								rel="noopener noreferrer"
 								class="map-ext-link"
 							>
 								Open IIT Madras Zanzibar in Google Maps ↗
@@ -146,7 +147,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 								<div class="dir-item">
 									<dt>Faculty Profile</dt>
 									<dd>
-										<a href="https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala" target="_blank" rel="noopener" class="lab-email-link">PI IITMZ Faculty Profile ↗</a>
+										<a href="https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala" target="_blank" rel="noopener noreferrer" class="lab-email-link">PI IITMZ Faculty Profile ↗</a>
 									</dd>
 								</div>
 							</dl>
@@ -156,25 +157,25 @@ import ModernFooter from '../components/ModernFooter.astro';
 							<h2>Academic Profiles &amp; Code</h2>
 							<p class="profiles-sub">Follow our open-source benchmarks, peer-reviewed publications, and lab updates.</p>
 							<div class="social-grid">
-								<a href="https://github.com/saaillab" target="_blank" rel="noopener" class="social-chip">
+								<a href="https://github.com/saaillab" target="_blank" rel="noopener noreferrer" class="social-chip">
 									<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 										<path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.216.698.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
 									</svg>
 									<span>GitHub</span>
 								</a>
-								<a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener" class="social-chip">
+								<a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="social-chip">
 									<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 										<path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
 									</svg>
 									<span>Google Scholar</span>
 								</a>
-								<a href="https://www.linkedin.com/company/saail-lab/" target="_blank" rel="noopener" class="social-chip">
+								<a href="https://www.linkedin.com/company/saail-lab/" target="_blank" rel="noopener noreferrer" class="social-chip">
 									<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 										<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
 									</svg>
 									<span>LinkedIn</span>
 								</a>
-								<a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener" class="social-chip">
+								<a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener noreferrer" class="social-chip">
 									<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 										<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
 									</svg>
@@ -223,12 +224,14 @@ import ModernFooter from '../components/ModernFooter.astro';
 			return { subject, body: lines.join('\n') };
 		}
 
-		let lastBannerKey: 'copied' | 'inbox' | 'err-fields' | 'sent' | 'err-endpoint' | 'err-network' | null = null;
+		const formLoadedAt = Date.now();
+		let lastBannerKey: 'copied' | 'inbox' | 'err-fields' | 'err-fast' | 'sent' | 'err-endpoint' | 'err-network' | null = null;
 
 		function getBannerText(key: typeof lastBannerKey, isSw: boolean): string {
 			if (key === 'copied') return isSw ? `Anwani ${LAB_EMAIL} imenakiliwa.` : `Copied ${LAB_EMAIL} to clipboard.`;
 			if (key === 'inbox') return isSw ? `Barua pepe rasmi ya maabara: ${LAB_EMAIL}` : `Official lab inbox: ${LAB_EMAIL}`;
 			if (key === 'err-fields') return isSw ? 'Kagua sehemu zilizowekwa alama nyekundu kabla ya kutuma.' : 'Please review the highlighted fields below before submitting.';
+			if (key === 'err-fast') return isSw ? 'Subiri sekunde chache kabla ya kutuma fomu.' : 'Please wait a moment before submitting the form.';
 			if (key === 'sent') {
 				return isSw
 					? 'Ujumbe umetumwa kwenda saail_lab@iitmz.ac.in. Unaweza pia kuhifadhi nakala kupitia "Fungua Programu ya Barua Pepe" au "Fungua katika Gmail Web" hapa chini.'
@@ -267,7 +270,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 		gmailBtn?.addEventListener('click', function () {
 			const { subject, body } = buildDraft();
 			const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(LAB_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-			window.open(gmailUrl, '_blank', 'noopener');
+			window.open(gmailUrl, '_blank', 'noopener,noreferrer');
 		});
 
 		copyBtn?.addEventListener('click', async function () {
@@ -337,7 +340,7 @@ import ModernFooter from '../components/ModernFooter.astro';
 				['lastName', setFieldError('lastName', last ? '' : (isSw ? 'Tafadhali weka jina la mwisho.' : 'Please enter your last name.'))],
 				['email', setFieldError('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? '' : (isSw ? 'Weka barua pepe sahihi.' : 'Enter a valid email address.'))],
 				['topic', setFieldError('topic', topicVal ? '' : (isSw ? 'Chagua mada ya mawasiliano.' : 'Please select an inquiry topic.'))],
-				['portfolioUrl', setFieldError('portfolioUrl', !urlVal || (() => { try { new URL(urlVal); return true; } catch { return false; } })() ? '' : (isSw ? 'Weka kiungo sahihi cha wavuti (https://...).' : 'Enter a valid full URL starting with https:// or http://.'))],
+				['portfolioUrl', setFieldError('portfolioUrl', !urlVal || (() => { try { return ['https:', 'http:'].includes(new URL(urlVal).protocol); } catch { return false; } })() ? '' : (isSw ? 'Weka kiungo sahihi cha wavuti (https://...).' : 'Enter a valid full URL starting with https:// or http://.'))],
 				['message', setFieldError('message', msgVal ? '' : (isSw ? 'Andika ujumbe wako mfupi.' : 'Please enter your message.'))]
 			];
 
@@ -358,6 +361,14 @@ import ModernFooter from '../components/ModernFooter.astro';
 
 		form.addEventListener('submit', async function (e) {
 			e.preventDefault();
+			const honeyEl = document.getElementById('contactHoney');
+			if (honeyEl instanceof HTMLInputElement && honeyEl.value.trim() !== '') {
+				return;
+			}
+			if (Date.now() - formLoadedAt < 1500) {
+				showBanner(false, 'err-fast');
+				return;
+			}
 			if (!validateForm(true)) return;
 			const isSw = document.documentElement.lang === 'sw';
 			if (submitBtn instanceof HTMLButtonElement) {
@@ -405,6 +416,14 @@ import ModernFooter from '../components/ModernFooter.astro';
 </script>
 
 <style>
+	.honeypot-field {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+		pointer-events: none;
+	}
 	.contact-layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
