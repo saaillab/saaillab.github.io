@@ -678,7 +678,7 @@ export const PUBLICATIONS: Publication[] = [
       'Cloves'
     ],
     venueUrl: 'https://onlinelibrary.wiley.com/journal/22337326',
-    impactFactor: 'SCI Q2 · IF 1.6',
+    impactFactor: 'Wiley · SCIE',
     citations: 1,
     openAccess: true,
     doi: '10.4218/etrij.2026-0225',
@@ -1201,8 +1201,8 @@ export const PUBLICATIONS: Publication[] = [
     month: 'Oct',
     dateISO: '2025-10-14',
     category: 'journal',
-    status: 'Published · Vol. 299, 129998 · IF 7.5',
-    impactFactor: 'SCI Q1 · IF 7.5',
+    status: 'Published · Vol. 299, 129998',
+    impactFactor: 'Elsevier · SCI Q1',
     doi: '10.1016/j.eswa.2025.129998',
     paperUrl: 'https://doi.org/10.1016/j.eswa.2025.129998',
     tldr: 'Introduces BAFNet, a boundary-aware feature fusion network with gated contour selection for accurate colorectal polyp segmentation.',
@@ -1221,7 +1221,7 @@ export const PUBLICATIONS: Publication[] = [
       { value: '0.914', label: 'EndoScene Dice', sublabel: '0.863 IoU · 0.905 F-measure' },
       { value: '0.808', label: 'ColonDB & ETIS Dice', sublabel: 'Consistent generalization' },
       { value: '5.98M', label: 'Model Parameters', sublabel: '3.59 GFLOPs footprint' },
-      { value: 'IF 7.5', label: 'Expert Syst. Appl.', sublabel: 'Elsevier Q1 Journal' }
+      { value: 'SCI Q1', label: 'Expert Syst. Appl.', sublabel: 'Elsevier · Vol. 299' }
     ],
     contributions: [
       'Designed a boundary-aware gating branch integrating four Conv-BN blocks to suppress background mucosal texture and preserve sharp colorectal polyp contours.',
@@ -1274,8 +1274,8 @@ export const PUBLICATIONS: Publication[] = [
     month: 'May',
     dateISO: '2025-05-01',
     category: 'journal',
-    status: 'Published · Vol. 232, 110107 · IF 8.9',
-    impactFactor: 'SCI Q1 · IF 8.9',
+    status: 'Published · Vol. 232, 110107',
+    impactFactor: 'Elsevier · SCI Q1',
     citations: 5,
     doi: '10.1016/j.compag.2025.110107',
     paperUrl: 'https://doi.org/10.1016/j.compag.2025.110107',
@@ -1286,7 +1286,7 @@ export const PUBLICATIONS: Publication[] = [
     keywords: ['cassava leaf disease', 'weakened signals', 'deep learning', 'Computers and Electronics in Agriculture', 'precision agriculture'],
     topics: ['Agriculture', 'Cassava', 'Deep Learning', 'Computer Vision'],
     highlights: [
-      { value: 'IF 8.9', label: 'COMPAG Q1 Journal', sublabel: 'Vol. 232, Article 110107' },
+      { value: 'SCI Q1', label: 'COMPAG Journal', sublabel: 'Elsevier · Vol. 232' },
       { value: 'Signal Rect.', label: 'Core Mechanism', sublabel: 'Recovers faint early lesions' },
       { value: '5 Classes', label: 'Field Cassava Scope', sublabel: 'CBB, CBSD, CGM, CMD, Healthy' },
       { value: 'Open Science', label: 'Published DOI', sublabel: '10.1016/j.compag.2025.110107' }
@@ -1302,7 +1302,7 @@ export const PUBLICATIONS: Publication[] = [
         headers: ['Attribute', 'Specification'],
         rows: [
           ['Journal & Article', 'Computers and Electronics in Agriculture (Vol. 232, 110107, 2025)'],
-          ['Journal Standing', 'Elsevier Q1 Top Journal (Impact Factor 8.9)'],
+          ['Journal Standing', 'Elsevier SCI Q1 Journal · Vol. 232, Article 110107'],
           ['Architectural Target', 'Recovers attenuated lesion signals from canopy clutter'],
           ['Crop & Task', 'In-field multi-class cassava leaf pathology classification']
         ]
