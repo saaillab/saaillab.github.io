@@ -26,37 +26,34 @@ export const PROJECTS: LabProject[] = [
     title: 'CultureSEEDS: Culturally Grounded AI Safety Evaluations for East Africa',
     shortTitle: 'CultureSEEDS East Africa',
     pillar: 'Language & Safety',
-    badge: 'Google.org · $1M Global Cohort',
-    status: 'Active Global Consortium (2026-2027)',
-    funding: 'Google.org CultureSEEDS Global AI Safety Consortium ($1M across 10 institutions)',
+    badge: 'Google.org · $100K Grant + $15K GCP',
+    status: 'Active Global Consortium · 2026-2027',
+    funding: 'US$100,000 research grant to SAAIL Lab plus US$15,000 in Google Cloud Platform credits, within Google.org\'s $1M 10-institution global CultureSEEDS consortium',
     lead: 'Innocent Nyalala',
-    team: ['Saleh Saleh', 'Sri Advaita', 'Yussuf Hassan Hamad', 'Hope K. McCoy'],
+    team: [],
     partners: [
       'Google.org & Google Research',
       'Centre for Responsible AI (CeRAI), IIT Madras',
-      'Indian Institute of Technology Madras Zanzibar',
-      'State University of Zanzibar (SUZA)',
-      'Sokoine University of Agriculture (SUA)',
-      'East African Kiswahili & Amharic Faculty Advisors'
+      'Indian Institute of Technology Madras Zanzibar'
     ],
     summary:
-      'Selected among 10 research institutions worldwide in Google.org CultureSEEDS to ground AI safety evaluations beyond literal translation across Tanzanian and Zanzibari Kiswahili, Ethiopian Amharic, Afaan Oromoo, agriculture, and regional physical safety.',
+      'Selected as one of 10 research institutions worldwide in Google.org CultureSEEDS, backed by US$100,000 in direct funding and US$15,000 in Google Cloud credits for SAAIL Lab to build culturally grounded AI safety evaluations across East Africa toward 500+ open cultural seeds by mid-2027.',
     description: [
-      'On 15 December 2026, Google announced CultureSEEDS, a $1 million Google.org global AI safety consortium bringing together 10 research institutions across Africa, Asia-Pacific, and Latin America, including both IIT Madras Zanzibar and CeRAI at IIT Madras.',
-      'Led by Innocent Nyalala and SAAIL Lab, the East Africa workstream avoids literal English back-translation by building culturally grounded safety seeds authored and reviewed directly by regional domain experts. Phase 1 covers Tanzanian and Zanzibari Kiswahili alongside Ethiopian Amharic, followed by Afaan Oromoo in Phase 2, anchored in everyday livelihoods, smallholder agriculture, and regional physical safety.',
-      'Early milestones include 5 confirmed East African faculty advisors, Kiswahili Pilot v2 and GCP replication audits, a 70-entry East Africa catalog, a 54-entry safety taxonomy, and targeted Kenyan Kiswahili verification. By mid-2027, CultureSEEDS aims to release an open knowledge base of more than 500 expert-validated cultural seeds and open evaluation tools.'
+      'Safety evaluations for frontier language models, multimodal assistants, and AI agents are routinely authored in English and translated into African languages. Literal translation preserves dictionary vocabulary, yet erases social norms, indirect communication cues, agricultural and health risk context, and regional physical safety expectations.',
+      'Launched by Google.org in December 2026 as a $1 million global consortium across 10 institutions including IIT Madras Zanzibar and CeRAI at IIT Madras, CultureSEEDS applies the Culture Seeds approach developed with Google DeepMind and Google\'s Responsibility, Trust, and Safety teams. Rather than static translated question sets that saturate and leak into training data, each cultural seed encodes a compact, expert-verified specification of local values, norms, and safety boundaries that powers scalable, evergreen test generation across text, multimodal, agentic, and robotic AI systems.',
+      'Supported by US$100,000 in direct funding and US$15,000 in Google Cloud Platform compute credits, SAAIL Lab leads East African safety grounding across Kiswahili, Amharic, and Afaan Oromoo in agriculture, public health cues, everyday physical safety, and community livelihoods. Our work contributes directly to the global consortium\'s public mid-2027 release of more than 500 expert-validated cultural seeds, open evaluation tools, and generation playbooks.'
     ],
     objectives: [
-      'Build expert-validated cultural safety seeds in Tanzanian and Zanzibari Kiswahili, Amharic, and Phase 2 Afaan Oromoo without translationese.',
-      'Ground AI safety audits in East African agricultural practice, public health cues, and regional physical safety contexts.',
-      'Spot check and calibrate cross-dialect coverage across Zanzibari Kiunguja, mainland Tanzanian, and Kenyan Kiswahili with regional faculty advisors.',
-      'Release open evaluation protocols and cultural seed contributions toward the mid-2027 global CultureSEEDS knowledge base.'
+      'Replace brittle English-to-African benchmark translations with expert-authored cultural safety seeds native to Kiswahili, Amharic, and Afaan Oromoo.',
+      'Ground AI safety evaluations in high-consequence East African contexts including smallholder agronomy, community health communication, regional physical safety, and social norms.',
+      'Design evergreen, contamination-resistant evaluation generators that test text models, multimodal assistants, and autonomous AI agents beyond static memorized benchmarks.',
+      'Contribute rigorously validated East African seeds and reproducible evaluation harnesses to the open 500+ seed global CultureSEEDS knowledge base by mid-2027.'
     ],
     deliverables: [
-      '70-entry East Africa cultural seed catalog and 54-entry safety taxonomy',
-      'Kiswahili Pilot v2 and GCP replication evaluation findings',
-      'Regional advisor validation pipeline across SUZA, SUA, and Kenyan Kiswahili reviewers',
-      'Contributions to the open 500+ seed global CultureSEEDS evaluation suite by mid-2027'
+      'Open East African contributions to the global 500+ expert-validated CultureSEEDS knowledge base targeted for mid-2027',
+      'Reproducible multilingual safety evaluation suites, seed authoring guidelines, and test-generation tooling',
+      'Empirical cross-model safety audits quantifying performance gaps between translated English tests and culturally grounded East African evaluations',
+      'Open academic publications, policy briefs, and community validation frameworks for African AI governance'
     ],
     heroImage: '/images/projects/cultureseeds-google-org-2026.webp',
     heroAlt: 'Google.org CultureSEEDS global AI safety consortium illustration highlighting East Africa, India, and worldwide partner regions',

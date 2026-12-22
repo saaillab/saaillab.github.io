@@ -17,10 +17,26 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const isCultureSeeds = project.slug === 'cultureseeds';
+const cultureSeedsLd = isCultureSeeds
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ResearchProject',
+      name: project.title,
+      description: project.summary,
+      url: `https://saaillab.github.io/projects/${project.slug}/`,
+      image: `https://saaillab.github.io${project.heroImage}`,
+      funder: { '@type': 'Organization', name: 'Google.org', url: 'https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/' },
+      sponsor: { '@type': 'Organization', name: 'Google Cloud' },
+      member: { '@type': 'Person', name: 'Innocent Nyalala', url: 'https://inyalala.github.io/' },
+      parentOrganization: { '@type': 'ResearchOrganization', name: 'SAAIL Lab, IIT Madras Zanzibar', url: 'https://saaillab.github.io/' },
+      keywords: 'CultureSEEDS, 500 cultural seeds, East Africa AI safety, Kiswahili, Amharic, Afaan Oromoo, multilingual AI evaluation, IIT Madras Zanzibar'
+    }
+  : null;
 ---
 
 <Layout
-  title={`${project.shortTitle} | SAAIL Lab Projects`}
+  title={isCultureSeeds ? 'CultureSEEDS East Africa | Google.org $100K AI Safety Grant · SAAIL Lab' : `${project.shortTitle} | SAAIL Lab Projects`}
   description={project.summary}
   canonical={`https://saaillab.github.io/projects/${project.slug}/`}
   ogImage={`https://saaillab.github.io${project.heroImage}`}
@@ -28,6 +44,9 @@ const { project } = Astro.props;
   <ModernHeader currentPage="research" />
 
   <main id="main-content">
+    {cultureSeedsLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(cultureSeedsLd)} />
+    )}
     <section class="proj-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -48,11 +67,21 @@ const { project } = Astro.props;
             <h1>{project.title}</h1>
             <p class="proj-summary">{project.summary}</p>
             <div class="proj-actions">
-              {project.githubUrl && (
-                <a href={project.githubUrl} target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository ↗</a>
+              {isCultureSeeds ? (
+                <>
+                  <a href="#collaborate" class="btn btn-primary">Collaborate or Join This Program &darr;</a>
+                  <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Official Announcement ↗</a>
+                  <a href="/publications/" class="btn btn-secondary">Related Lab Papers</a>
+                </>
+              ) : (
+                <>
+                  {project.githubUrl && (
+                    <a href={project.githubUrl} target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository ↗</a>
+                  )}
+                  <a href="/publications/" class="btn btn-secondary">All Lab Publications</a>
+                  <a href="/contact/" class="btn btn-secondary">Collaborate With Us</a>
+                </>
               )}
-              <a href="/publications/" class="btn btn-secondary">All Lab Publications</a>
-              <a href="/contact/" class="btn btn-secondary">Collaborate With Us</a>
             </div>
           </div>
 
@@ -62,6 +91,35 @@ const { project } = Astro.props;
         </div>
       </div>
     </section>
+
+    {isCultureSeeds && (
+      <section class="cs-metrics-band" aria-label="CultureSEEDS Grant and Scale Metrics">
+        <div class="container">
+          <div class="cs-metrics-grid">
+            <div class="cs-metric-card cs-metric-accent">
+              <span class="cs-metric-num">US$100K</span>
+              <span class="cs-metric-label">Direct Lab Funding</span>
+              <span class="cs-metric-sub">Awarded to SAAIL Lab at IITMZ</span>
+            </div>
+            <div class="cs-metric-card">
+              <span class="cs-metric-num">US$15K</span>
+              <span class="cs-metric-label">Google Cloud Credits</span>
+              <span class="cs-metric-sub">Dedicated compute for multilingual audits</span>
+            </div>
+            <div class="cs-metric-card">
+              <span class="cs-metric-num">1 of 10</span>
+              <span class="cs-metric-label">Global Consortium</span>
+              <span class="cs-metric-sub">Google.org $1M worldwide cohort</span>
+            </div>
+            <div class="cs-metric-card">
+              <span class="cs-metric-num">500+ Seeds</span>
+              <span class="cs-metric-label">Open Mid-2027 Target</span>
+              <span class="cs-metric-sub">Expert-validated cultural safety base</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="section">
       <div class="container proj-body-grid">
@@ -84,6 +142,81 @@ const { project } = Astro.props;
               <li>{del}</li>
             ))}
           </ul>
+
+          {isCultureSeeds && (
+            <div class="cs-science-suite">
+              <section class="cs-panel" aria-labelledby="csShiftHeading">
+                <span class="cs-kicker">Why This Research Matters</span>
+                <h3 id="csShiftHeading">Why 500+ Cultural Seeds Replace Translated Benchmarks</h3>
+                <div class="cs-contrast-grid">
+                  <div class="cs-contrast-card cs-contrast-old">
+                    <h4>Why Translated Benchmarks Fail</h4>
+                    <ul>
+                      <li>Literal English back-translation erases local pragmatics and idioms</li>
+                      <li>Static Q&amp;A sets saturate quickly and leak into pretraining corpora</li>
+                      <li>Misses regional physical safety hazards and smallholder agronomy norms</li>
+                      <li>Creates false confidence on high-stakes East African queries</li>
+                    </ul>
+                  </div>
+                  <div class="cs-contrast-card cs-contrast-new">
+                    <h4>The CultureSEEDS Method</h4>
+                    <ul>
+                      <li>Native expert-authored cultural seeds grounded in lived regional practice</li>
+                      <li>Compact norms drive scalable, evergreen test generation</li>
+                      <li>Tests language models, multimodal assistants, agents, and robotics</li>
+                      <li>Open 500+ seed global knowledge base released by mid-2027</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <section class="cs-panel" aria-labelledby="csPipeHeading">
+                <span class="cs-kicker">Methodology</span>
+                <h3 id="csPipeHeading">Four-Stage Evergreen Evaluation Pipeline</h3>
+                <div class="cs-pipe-grid">
+                  <article class="cs-step">
+                    <span class="cs-step-num">01</span>
+                    <h4>Domain &amp; Cultural Grounding</h4>
+                    <p>Regional experts define real-world East African safety boundaries, social conventions, and domain risks across Kiswahili, Amharic, and Afaan Oromoo.</p>
+                  </article>
+                  <article class="cs-step">
+                    <span class="cs-step-num">02</span>
+                    <h4>Structured Seed Authoring</h4>
+                    <p>Each cultural seed encodes concise, verifiable context and expected behavior rather than brittle single-prompt trivia.</p>
+                  </article>
+                  <article class="cs-step">
+                    <span class="cs-step-num">03</span>
+                    <h4>Evergreen Test Generation</h4>
+                    <p>Open generation tools expand validated seeds into fresh, contamination-resistant evaluations for frontier LLMs and AI agents.</p>
+                  </article>
+                  <article class="cs-step">
+                    <span class="cs-step-num">04</span>
+                    <h4>Open Global Release</h4>
+                    <p>Public knowledge base of 500+ validated seeds, playbooks, and open tooling released by mid-2027 for researchers and developers worldwide.</p>
+                  </article>
+                </div>
+              </section>
+
+              <section class="cs-panel" aria-labelledby="csDomainHeading">
+                <span class="cs-kicker">East Africa Scope</span>
+                <h3 id="csDomainHeading">High-Stakes Evaluation Domains</h3>
+                <div class="cs-domain-grid">
+                  <article class="cs-domain-card">
+                    <h4>Languages &amp; Pragmatics</h4>
+                    <p>Kiswahili across Zanzibari and mainland registers, Amharic, and Afaan Oromoo evaluated beyond textbook translationese.</p>
+                  </article>
+                  <article class="cs-domain-card">
+                    <h4>Agriculture &amp; Livelihoods</h4>
+                    <p>Preventing harmful agronomic, pesticide, veterinary, and postharvest guidance delivered to smallholder farmers.</p>
+                  </article>
+                  <article class="cs-domain-card">
+                    <h4>Physical Safety &amp; Social Norms</h4>
+                    <p>Grounding local health cues, household and environmental hazards, and culturally respectful refusal behavior.</p>
+                  </article>
+                </div>
+              </section>
+            </div>
+          )}
 
           {project.slug === 'swahili-dira' && (
             <section class="swahili-protocol" id="swahili-protocol" aria-labelledby="swProtocolHeading">
@@ -231,6 +364,40 @@ const { project } = Astro.props;
         </aside>
       </div>
     </section>
+
+    {isCultureSeeds && (
+      <section class="cs-collab-band" id="collaborate" aria-labelledby="csCollabHeading">
+        <div class="container">
+          <div class="cs-collab-head">
+            <span class="cs-kicker">Open Research Collaboration</span>
+            <h2 id="csCollabHeading">Join or Partner with SAAIL Lab on CultureSEEDS</h2>
+            <p>We welcome serious collaborators, domain scholars, and research fellows working to build East Africa's open AI safety evaluation foundation.</p>
+          </div>
+          <div class="cs-collab-grid">
+            <article class="cs-role-card">
+              <h3>East African Language &amp; Domain Experts</h3>
+              <p>Help author and validate culturally grounded safety norms across Kiswahili, Amharic, Afaan Oromoo, agriculture, health, and everyday physical safety.</p>
+              <a href="/contact/?topic=Responsible+AI+%26+DGS-Bench&draft=Hello+Prof.+Nyalala%2C+I+would+like+to+contribute+as+an+East+African+language+or+domain+expert+to+the+CultureSEEDS+initiative." class="btn btn-secondary">Contribute Expertise &rarr;</a>
+            </article>
+            <article class="cs-role-card">
+              <h3>AI Safety, NLP &amp; Evaluation Researchers</h3>
+              <p>Co-design contamination-resistant evaluation generators, cross-model safety audits, and joint open-access publications.</p>
+              <a href="/contact/?topic=Responsible+AI+%26+DGS-Bench&draft=Hello+Prof.+Nyalala%2C+I+am+interested+in+a+joint+research+collaboration+on+CultureSEEDS+multilingual+AI+safety+evaluations." class="btn btn-secondary">Propose Collaboration &rarr;</a>
+            </article>
+            <article class="cs-role-card">
+              <h3>PhD, MTech &amp; Visiting Research Fellows</h3>
+              <p>Build thesis work and benchmark tooling inside a funded Google.org consortium at IIT Madras Zanzibar.</p>
+              <a href="/contact/?topic=MTech+or+BS+Student+Inquiry&draft=Hello+Prof.+Nyalala%2C+I+am+interested+in+joining+SAAIL+Lab+to+work+on+CultureSEEDS+and+multilingual+AI+safety." class="btn btn-secondary">Inquire About Fellowships &rarr;</a>
+            </article>
+            <article class="cs-role-card">
+              <h3>Industry, Policy &amp; Institutional Partners</h3>
+              <p>Adopt open cultural safety benchmarks for African AI deployment, governance frameworks, and shared public-interest tooling.</p>
+              <a href="/contact/?topic=Responsible+AI+%26+DGS-Bench&draft=Hello+Prof.+Nyalala%2C+our+organization+would+like+to+explore+partnering+with+SAAIL+Lab+on+CultureSEEDS+East+Africa." class="btn btn-secondary">Explore Partnership &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    )}
   </main>
 
   <ModernFooter />
@@ -676,6 +843,264 @@ const { project } = Astro.props;
     font-size: 0.82rem;
     color: var(--text-primary);
     font-weight: 600;
+  }
+
+  /* CultureSEEDS Flagship Showcase */
+  .cs-metrics-band {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.75rem 0;
+  }
+  .cs-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .cs-metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    box-shadow: 0 4px 14px var(--shadow-light);
+  }
+  .cs-metric-accent {
+    border-color: rgba(180, 83, 9, 0.45);
+    background: rgba(180, 83, 9, 0.05);
+  }
+  :global([data-theme="dark"]) .cs-metric-accent {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.08);
+  }
+  .cs-metric-num {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--accent-primary);
+    letter-spacing: -0.02em;
+  }
+  .cs-metric-accent .cs-metric-num {
+    color: var(--accent-gold);
+  }
+  .cs-metric-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 0.2rem;
+  }
+  .cs-metric-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  .cs-science-suite {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .cs-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.45rem;
+  }
+  .cs-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 0.35rem;
+  }
+  .cs-panel h3 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+  }
+  .cs-contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .cs-contrast-card {
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border-color);
+  }
+  .cs-contrast-old {
+    background: var(--bg-secondary);
+  }
+  .cs-contrast-new {
+    background: rgba(20, 83, 45, 0.06);
+    border-color: rgba(20, 83, 45, 0.28);
+  }
+  :global([data-theme="dark"]) .cs-contrast-new {
+    background: rgba(34, 197, 94, 0.09);
+    border-color: rgba(34, 197, 94, 0.32);
+  }
+  .cs-contrast-card h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin: 0 0 0.65rem;
+    color: var(--text-primary);
+  }
+  .cs-contrast-new h4 {
+    color: var(--accent-primary);
+  }
+  .cs-contrast-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .cs-pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .cs-step {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    padding: 1rem 1.1rem;
+  }
+  .cs-step-num {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.45rem;
+    padding: 0.15rem 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+  .cs-step h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    color: var(--text-primary);
+  }
+  .cs-step p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .cs-domain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .cs-domain-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-primary);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+  .cs-domain-card h4 {
+    font-size: 0.94rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    color: var(--text-primary);
+  }
+  .cs-domain-card p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .cs-collab-band {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 3.5rem 0 4rem;
+  }
+  .cs-collab-head {
+    max-width: 720px;
+    margin-bottom: 1.75rem;
+  }
+  .cs-collab-head h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 0.55rem;
+    color: var(--text-primary);
+  }
+  .cs-collab-head p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .cs-collab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .cs-role-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.95rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    box-shadow: 0 4px 14px var(--shadow-light);
+  }
+  .cs-role-card h3 {
+    font-size: 1.02rem;
+    line-height: 1.32;
+    margin: 0;
+    color: var(--text-primary);
+  }
+  .cs-role-card p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+    flex: 1;
+  }
+  .cs-role-card .btn {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+    font-size: 0.84rem;
+    padding: 0.55rem 0.9rem;
+  }
+
+  @media (max-width: 1024px) {
+    .cs-metrics-grid,
+    .cs-collab-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cs-domain-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 680px) {
+    .cs-metrics-grid,
+    .cs-contrast-grid,
+    .cs-pipe-grid,
+    .cs-collab-grid,
+    .dira-qa-schema {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cs-collab-head h2 {
+      font-size: 1.5rem;
+    }
   }
 </style>
 

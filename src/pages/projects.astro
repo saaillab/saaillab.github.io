@@ -28,7 +28,7 @@ import { imageDims } from '../utils/imageDims';
 			<div class="container">
 				<div class="projects-grid">
 					{PROJECTS.map((proj) => (
-						<article class="project-card">
+						<article class:list={['project-card', { 'project-card-featured': proj.slug === 'cultureseeds' }]}>
 							<a href={`/projects/${proj.slug}/`} class="card-thumb-link" tabindex="-1" aria-hidden="true">
 								<img src={proj.heroImage} {...imageDims(proj.heroImage)} alt={proj.heroAlt} class="card-thumb" loading="lazy" />
 							</a>
@@ -182,7 +182,39 @@ import { imageDims } from '../utils/imageDims';
 		padding-top: 0.35rem;
 	}
 
+	.project-card-featured {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+		border-color: rgba(180, 83, 9, 0.35);
+	}
+
+	:global([data-theme="dark"]) .project-card-featured {
+		border-color: rgba(245, 158, 11, 0.35);
+	}
+
+	.project-card-featured .card-thumb-link {
+		height: 100%;
+		min-height: 290px;
+		border-bottom: none;
+		border-right: 1px solid var(--border-color);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.project-card-featured h2 {
+		font-size: 1.5rem;
+	}
+
 	@media (max-width: 900px) {
 		.projects-grid { grid-template-columns: 1fr; }
+		.project-card-featured { grid-template-columns: 1fr; }
+		.project-card-featured .card-thumb-link {
+			height: 230px;
+			min-height: 0;
+			border-right: none;
+			border-bottom: 1px solid var(--border-color);
+		}
 	}
 </style>

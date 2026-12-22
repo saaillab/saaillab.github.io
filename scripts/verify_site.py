@@ -347,8 +347,8 @@ def main() -> int:
             if re.search(pat, raw, re.I):
                 errors.append(f"Under-review leak ({desc}) in dist/{rel}")
 
-        if not is_culture_redirect and re.search(r"US\$100K|100,000|FedSeaweed|unrestricted", raw, re.I):
-            errors.append(f"Restricted unannounced grant term in dist/{rel}")
+        if not is_culture_redirect and re.search(r"70-entry|54-entry|Pilot v2|GCP replication|5 confirmed East African", raw, re.I):
+            errors.append(f"Private CultureSEEDS working note in dist/{rel}")
 
         if rel.startswith("papers/") and rel != "papers/index.html":
             if "Copy APA" in raw or "apa-box" in raw:
