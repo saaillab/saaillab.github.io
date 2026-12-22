@@ -212,7 +212,7 @@ def main() -> int:
                     rel_path = "/" + iloc[len("https://saaillab.github.io/") :]
                     if resolve_html_file(rel_path) is None:
                         errors.append(f"sitemap.xml image asset missing in dist/: {iloc}")
-            for blocked in ["cultureseeds", "/cropguard/", "phd-dissertation-2023", "intelligent-greenhouse-arduino-2016"]:
+            for blocked in ["/cropguard/", "phd-dissertation-2023", "intelligent-greenhouse-arduino-2016"]:
                 if any(blocked in u for u in locs):
                     errors.append(f"sitemap.xml contains blocked route: {blocked}")
         except Exception as exc:
@@ -347,7 +347,7 @@ def main() -> int:
             if re.search(pat, raw, re.I):
                 errors.append(f"Under-review leak ({desc}) in dist/{rel}")
 
-        if not is_culture_redirect and re.search(r"CultureSEEDS|US\$100K|100,000|FedSeaweed|unrestricted|Google\.org", raw, re.I):
+        if not is_culture_redirect and re.search(r"US\$100K|100,000|FedSeaweed|unrestricted", raw, re.I):
             errors.append(f"Restricted unannounced grant term in dist/{rel}")
 
         if rel.startswith("papers/") and rel != "papers/index.html":

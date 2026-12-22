@@ -44,7 +44,7 @@ export const GET: APIRoute = () => {
 				subtitle: `${pr.pillar} · ${pr.badge}`,
 				category: 'Project',
 				url: `/projects/${pr.slug}/`,
-				keywords: `${pr.shortTitle} ${pr.pillar} ${pr.lead} ${pr.team.join(' ')} ${pr.summary} ${buildSwKeywords(baseText, false)}`
+				keywords: `${pr.shortTitle} ${pr.pillar} ${pr.funding || ''} ${pr.partners.join(' ')} ${pr.objectives.join(' ')} ${pr.lead} ${pr.team.join(' ')} ${pr.summary} ${buildSwKeywords(baseText, false)}`
 			};
 		}),
 		{
