@@ -15,7 +15,6 @@ const NUDGE: Record<string, [number, number]> = {
   zstc: [-7, 6],
   cphk: [7, -8],
   'iitm-wsai': [-4, -3],
-  rutag: [4, 3],
   oxford: [-6, 3],
   cambridge: [5, -3]
 };
@@ -38,7 +37,6 @@ const MAP_HUBS = [
   { id: 'zstc', region: 'east-africa', aria: 'Select ZSTC Saateni Zanzibar', title: 'ZSTC (Saateni, Zanzibar)' },
   { id: 'cphk', region: 'east-africa', aria: 'Select CPHK Pemba and SVSU', title: 'CPHK Pemba & SVSU (Pemba, Tanzania & India)' },
   { id: 'iitm-wsai', region: 'asia-oceania', aria: 'Select Wadhwani School of Data Science and AI, IIT Madras', title: 'WSAI, IIT Madras (Chennai, India)' },
-  { id: 'rutag', region: 'asia-oceania', aria: 'Select RuTAG IIT Madras', title: 'RuTAG, IIT Madras (Chennai, India)' },
   { id: 'penn-state', region: 'europe-na', aria: 'Select Pennsylvania State University', title: 'Pennsylvania State University (USA)' },
   { id: 'columbia', region: 'europe-na', aria: 'Select Columbia University', title: 'Columbia University (New York, USA)' },
   { id: 'oxford', region: 'europe-na', aria: 'Select Oxford Technical AI Safety', title: 'Oxford Technical AI Safety (Oxford, UK)' },
@@ -58,7 +56,7 @@ const MAP_CAPTIONS = [
 
 <Layout
   title="Research Collaborations | SAAIL Lab at IIT Madras Zanzibar"
-  description="Global and regional research collaborations led by SAAIL Lab (IIT Madras Zanzibar) across IIT Madras, ZSTC Zanzibar, RuTAG, CPHK Pemba, Penn State, Columbia University, Deakin University, Cambridge, Salford, Oxford Technical AI Safety, and Nanjing Agricultural University."
+  description="Global and regional research collaborations led by SAAIL Lab (IIT Madras Zanzibar) across IIT Madras, ZSTC Zanzibar, CPHK Pemba, Penn State, Columbia University, Deakin University, Cambridge, Salford, Oxford Technical AI Safety, and Nanjing Agricultural University."
   canonical="https://saaillab.github.io/collaborations/"
 >
   <ModernHeader currentPage="research" />
@@ -69,12 +67,12 @@ const MAP_CAPTIONS = [
         <span class="collab-eyebrow" data-i18n="collab.eyebrow">Global &amp; East African Research Consortia</span>
         <h1 data-i18n="collab.title">Research Collaborations</h1>
         <p class="hero-lead">
-          <span data-i18n="collab.lead_pre">Led by</span> <a href="https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala" target="_blank" rel="noopener noreferrer">Innocent Nyalala</a> <span data-i18n="collab.lead_post">at IIT Madras Zanzibar, SAAIL Lab coordinates ten verified institutional partnerships across Tanzania, India, the United States, the United Kingdom, Australia, and China.</span>
+          <span data-i18n="collab.lead_pre">Led by</span> <a href="https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala" target="_blank" rel="noopener noreferrer">Innocent Nyalala</a> <span data-i18n="collab.lead_post">at IIT Madras Zanzibar, SAAIL Lab coordinates nine verified institutional partnerships across Tanzania, India, the United States, the United Kingdom, Australia, and China.</span>
         </p>
 
         <div class="metrics-strip" aria-label="Collaboration summary statistics">
           <div class="metric-item">
-            <span class="metric-value">10</span>
+            <span class="metric-value">9</span>
             <span class="metric-label">Partner Consortia</span>
           </div>
           <div class="metric-item">
@@ -104,9 +102,9 @@ const MAP_CAPTIONS = [
         </div>
 
         <div class="map-controls" role="tablist" aria-label="Filter collaboration hubs by region">
-          <button type="button" role="tab" aria-selected="true" aria-controls="collabMapInspector" tabindex="0" class="map-tab is-active" data-region="all">All Hubs (10)</button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="collabMapInspector" tabindex="0" class="map-tab is-active" data-region="all">All Hubs (9)</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="collabMapInspector" tabindex="-1" class="map-tab" data-region="east-africa">East Africa (2)</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="collabMapInspector" tabindex="-1" class="map-tab" data-region="asia-oceania">Asia &amp; Oceania (4)</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="collabMapInspector" tabindex="-1" class="map-tab" data-region="asia-oceania">Asia &amp; Oceania (3)</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="collabMapInspector" tabindex="-1" class="map-tab" data-region="europe-na">Europe &amp; North America (4)</button>
         </div>
 
@@ -170,7 +168,7 @@ const MAP_CAPTIONS = [
             <div class="map-footer">
               <ul class="map-legend" aria-label="Map legend">
                 <li><span class="legend-dot legend-home"></span>SAAIL Lab · Zanzibar (home)</li>
-                <li><span class="legend-dot legend-partner"></span>Partner institutions (10)</li>
+                <li><span class="legend-dot legend-partner"></span>Partner institutions (9)</li>
               </ul>
               <p class="map-credit">Map geometry: Natural Earth 110m (public domain), Natural Earth projection.</p>
             </div>
@@ -195,7 +193,6 @@ const MAP_CAPTIONS = [
               <button type="button" class="hub-chip" data-hub="zstc" data-region="east-africa" aria-pressed="false">ZSTC Zanzibar</button>
               <button type="button" class="hub-chip" data-hub="cphk" data-region="east-africa" aria-pressed="false">CPHK Pemba</button>
               <button type="button" class="hub-chip is-selected" data-hub="iitm-wsai" data-region="asia-oceania" aria-pressed="true">IITM WSAI</button>
-              <button type="button" class="hub-chip" data-hub="rutag" data-region="asia-oceania" aria-pressed="false">IITM RuTAG</button>
               <button type="button" class="hub-chip" data-hub="penn-state" data-region="europe-na" aria-pressed="false">Penn State</button>
               <button type="button" class="hub-chip" data-hub="columbia" data-region="europe-na" aria-pressed="false">Columbia</button>
               <button type="button" class="hub-chip" data-hub="oxford" data-region="europe-na" aria-pressed="false">Oxford TAIS</button>
@@ -250,22 +247,6 @@ const MAP_CAPTIONS = [
               <a href="/projects/ubora-ai/">Ubora-AI Project</a>
               <a href="/papers/clove-xai-etri2026/">ETRI 2026 XAI Paper</a>
               <a href="/papers/cloves-4603/">CLOVES-4603 (CVPR)</a>
-            </div>
-          </article>
-
-          <article class="collab-card">
-            <div class="card-meta">
-              <span class="region-badge">Chennai, India</span>
-              <span class="role-badge">Rural Ag &amp; Datasets</span>
-            </div>
-            <h3>Rural Technology Action Group (RuTAG), IIT Madras</h3>
-            <p class="lead-line"><strong>Principal Collaborator:</strong> Dr. Jayababu</p>
-            <p class="card-body">
-              Joint research advancing AI for rural agriculture and smallholder agricultural dataset development (covering cardamom, millets, and walnuts) alongside edge postharvest grading workflows and low-power enclosure engineering across Tanzania and India.
-            </p>
-            <div class="card-links">
-              <a href="/projects/ubora-ai/">Ubora-AI Grading</a>
-              <a href="/projects/cashew-ai/">CashewAI Project</a>
             </div>
           </article>
         </div>
@@ -1096,17 +1077,6 @@ const MAP_CAPTIONS = [
         links: [
           { label: 'CARA-FM (PMLR 302)', href: '/papers/cara-fm/' },
           { label: 'AAAI 2026 Sovereignty', href: '/papers/ai-sovereignty-global-south-aaai2026/' }
-        ]
-      },
-      'rutag': {
-        regionTag: 'Chennai, India',
-        regionKey: 'asia-oceania',
-        title: 'Rural Technology Action Group (RuTAG), IIT Madras',
-        partners: 'Dr. Jayababu',
-        desc: 'Shared postharvest grading workflows and smallholder datasets across spices, cardamom, millets, walnuts, and cashew orchards in Tanzania and India.',
-        links: [
-          { label: 'Ubora-AI Grading', href: '/projects/ubora-ai/' },
-          { label: 'CashewAI Project', href: '/projects/cashew-ai/' }
         ]
       },
       'penn-state': {

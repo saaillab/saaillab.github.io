@@ -1,0 +1,176 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ModernHeader from '../../components/ModernHeader.astro';
+import ModernFooter from '../../components/ModernFooter.astro';
+import { WRAPPED_YEARS } from '../../data/wrapped';
+
+const latest = WRAPPED_YEARS[0];
+---
+
+<Layout
+	title="Annual Wrapped Archive | SAAIL Lab · IIT Madras Zanzibar"
+	description="Annual visual year-in-review carousels summarizing peer-reviewed papers, competitive grants, datasets, student cohorts, and open AI tools from SAAIL Lab at IIT Madras Zanzibar."
+	canonical="https://saaillab.github.io/wrapped/"
+	ogImage={`https://saaillab.github.io${latest.previewGridImage}`}
+>
+	<ModernHeader currentPage="resources" />
+
+	<main id="main-content" class="wrapped-archive-main">
+		<section class="page-hero">
+			<div class="container">
+				<span class="page-eyebrow">Annual Year in Review</span>
+				<h1 class="page-title">SAAIL Lab Annual Wrapped</h1>
+				<p class="page-lead">
+					Every December, we publish a concise visual recap of our peer-reviewed research, competitive grants, open benchmarks, graduates, and deployed tools at IIT Madras Zanzibar.
+				</p>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container archive-list">
+				{WRAPPED_YEARS.map((item) => (
+					<article class="wrapped-edition-card">
+						<a href={`/wrapped/${item.year}/`} class="edition-cover-link" aria-label={`Open ${item.title}`}>
+							<img
+								src={item.coverImage}
+								alt={`${item.title} cover slide`}
+								width="1080"
+								height="1350"
+								class="edition-cover"
+								loading="eager"
+							/>
+						</a>
+						<div class="edition-body">
+							<span class="edition-badge">{item.year} Edition · {item.publishedDate}</span>
+							<h2>{item.title}</h2>
+							<p class="edition-summary">{item.summary}</p>
+							<div class="edition-stats">
+								{item.kpis.slice(0, 4).map((kpi) => (
+									<div class="edition-stat">
+										<strong>{kpi.value}</strong>
+										<span>{kpi.label}</span>
+									</div>
+								))}
+							</div>
+							<div class="edition-actions">
+								<a href={`/wrapped/${item.year}/`} class="btn btn-primary">Explore {item.year} Wrapped &rarr;</a>
+								<a href={item.pdfUrl} download class="btn btn-secondary">Download 10-Slide PDF</a>
+								<a href="/annual-report/" class="btn btn-secondary">Full Annual Report</a>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<ModernFooter />
+</Layout>
+
+<style>
+	.wrapped-archive-main {
+		padding-bottom: 4.5rem;
+	}
+	.archive-list {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+	.wrapped-edition-card {
+		display: grid;
+		grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+		gap: 2.25rem;
+		align-items: center;
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 1.25rem;
+		padding: 1.75rem;
+		box-shadow: 0 8px 28px var(--shadow-light);
+	}
+	.edition-cover-link {
+		display: block;
+		border-radius: 0.9rem;
+		overflow: hidden;
+		border: 1px solid var(--border-color);
+	}
+	.edition-cover {
+		width: 100%;
+		height: auto;
+		display: block;
+		transition: transform 0.25s ease;
+	}
+	.edition-cover-link:hover .edition-cover {
+		transform: scale(1.02);
+	}
+	.edition-badge {
+		display: inline-block;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.74rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--accent-primary);
+		background: rgba(20, 83, 45, 0.1);
+		padding: 0.24rem 0.7rem;
+		border-radius: 999px;
+		margin-bottom: 0.75rem;
+	}
+	:global([data-theme="dark"]) .edition-badge {
+		background: rgba(52, 211, 153, 0.14);
+	}
+	.edition-body h2 {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		color: var(--text-primary);
+		margin: 0 0 0.65rem;
+	}
+	.edition-summary {
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--text-secondary);
+		margin: 0 0 1.4rem;
+		max-width: 60ch;
+	}
+	.edition-stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin-bottom: 1.5rem;
+	}
+	.edition-stat {
+		background: var(--bg-secondary);
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		padding: 0.8rem 0.9rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+	.edition-stat strong {
+		font-size: 1.35rem;
+		font-weight: 800;
+		color: var(--accent-primary);
+	}
+	.edition-stat span {
+		font-size: 0.76rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+	.edition-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+	@media (max-width: 900px) {
+		.wrapped-edition-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.edition-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 480px) {
+		.wrapped-edition-card {
+			padding: 1.25rem;
+		}
+	}
+</style>

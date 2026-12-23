@@ -1,0 +1,605 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ModernHeader from '../../components/ModernHeader.astro';
+import ModernFooter from '../../components/ModernFooter.astro';
+import { WRAPPED_YEARS, type WrappedYear } from '../../data/wrapped';
+
+export function getStaticPaths() {
+	return WRAPPED_YEARS.map((edition) => ({
+		params: { year: String(edition.year) },
+		props: { edition }
+	}));
+}
+
+interface Props {
+	edition: WrappedYear;
+}
+
+const { edition } = Astro.props;
+const totalSlides = edition.slides.length;
+---
+
+<Layout
+	title={`${edition.title} | SAAIL Lab · IIT Madras Zanzibar`}
+	description={edition.summary}
+	canonical={`https://saaillab.github.io/wrapped/${edition.year}/`}
+	ogImage={`https://saaillab.github.io${edition.previewGridImage}`}
+>
+	<ModernHeader currentPage="resources" />
+
+	<main id="main-content" class="wrapped-year-main">
+		<section class="page-hero">
+			<div class="container">
+				<div class="hero-top-bar">
+					<span class="page-eyebrow">{edition.subtitle}</span>
+					<div class="year-pills" aria-label="Wrapped editions">
+						{WRAPPED_YEARS.map((y) => (
+							<a
+								href={`/wrapped/${y.year}/`}
+								class:list={['year-pill', { 'is-active': y.year === edition.year }]}
+								aria-current={y.year === edition.year ? 'page' : undefined}
+							>
+								{y.year}
+							</a>
+						))}
+					</div>
+				</div>
+				<h1 class="page-title">{edition.title}</h1>
+				<p class="page-lead">{edition.summary}</p>
+				<div class="hero-actions">
+					<a href={edition.pdfUrl} download class="btn btn-primary">Download 10-Slide PDF</a>
+					<button type="button" id="toggleViewBtn" class="btn btn-secondary" aria-pressed="false">View All 10 Slides Grid</button>
+					<a href="/annual-report/" class="btn btn-secondary">Annual Impact Report</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Interactive Slide Showcase -->
+		<section class="section carousel-section">
+			<div class="container">
+				<div id="carouselStage" class="carousel-stage">
+					<div class="carousel-frame">
+						<button type="button" id="prevSlideBtn" class="nav-arrow prev" aria-label="Previous slide">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+						</button>
+						<div class="slide-viewport">
+							{edition.slides.map((slide, idx) => (
+								<figure
+									class:list={['slide-item', { 'is-active': idx === 0 }]}
+									data-slide-index={idx}
+									aria-hidden={idx === 0 ? 'false' : 'true'}
+								>
+									<img
+										src={slide.image}
+										alt={slide.alt}
+										width="1080"
+										height="1350"
+										class="slide-img"
+										loading={idx < 2 ? 'eager' : 'lazy'}
+									/>
+								</figure>
+							))}
+						</div>
+						<button type="button" id="nextSlideBtn" class="nav-arrow next" aria-label="Next slide">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+						</button>
+					</div>
+
+					<div class="slide-meta" aria-live="polite">
+						<span id="slideCounter" class="slide-counter">1 / {totalSlides}</span>
+						<h2 id="slideTitle" class="slide-title">{edition.slides[0].title}</h2>
+						<p id="slideCaption" class="slide-caption">{edition.slides[0].caption}</p>
+					</div>
+
+					<div class="thumb-strip" role="tablist" aria-label="Select Wrapped slide">
+						{edition.slides.map((slide, idx) => (
+							<button
+								type="button"
+								role="tab"
+								aria-selected={idx === 0 ? 'true' : 'false'}
+								aria-label={`Slide ${slide.number}: ${slide.title}`}
+								class:list={['thumb-btn', { 'is-active': idx === 0 }]}
+								data-thumb-index={idx}
+							>
+								<img src={slide.image} alt="" aria-hidden="true" width="108" height="135" loading="lazy" />
+								<span>{slide.number}</span>
+							</button>
+						))}
+					</div>
+				</div>
+
+				<!-- Full Grid View (hidden by default) -->
+				<div id="gridView" class="slides-grid" hidden>
+					{edition.slides.map((slide, idx) => (
+						<button type="button" class="grid-slide-card" data-open-slide={idx} aria-label={`Inspect slide ${slide.number}: ${slide.title}`}>
+							<img src={slide.image} alt={slide.alt} width="1080" height="1350" loading="lazy" />
+							<div class="grid-slide-cap">
+								<span>{slide.number} / {totalSlides}</span>
+								<strong>{slide.title}</strong>
+							</div>
+						</button>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Verified KPI Strip -->
+		<section class="section alt-band">
+			<div class="container">
+				<span class="section-kicker">{edition.year} At a Glance</span>
+				<h2 class="section-heading">Key Research &amp; Lab Metrics</h2>
+				<div class="kpi-grid">
+					{edition.kpis.map((kpi) => (
+						<div class="kpi-card">
+							<strong>{kpi.value}</strong>
+							<span class="kpi-label">{kpi.label}</span>
+							<span class="kpi-detail">{kpi.detail}</span>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- All 4 Competitive Grants -->
+		<section class="section">
+			<div class="container">
+				<span class="section-kicker">Competitive Funding</span>
+				<h2 class="section-heading">{edition.grants.length} Research Grants Awarded in {edition.year}</h2>
+				<div class="grants-grid">
+					{edition.grants.map((grant) => (
+						<article class="grant-card">
+							<div class="grant-top">
+								<span class="grant-funder">{grant.funder}</span>
+								<span class="grant-amount">{grant.amount}</span>
+							</div>
+							<h3>{grant.title}</h3>
+							<p>{grant.summary}</p>
+							{grant.href && (
+								<a href={grant.href} class="grant-link">View Project &rarr;</a>
+							)}
+						</article>
+					))}
+				</div>
+
+				<div class="explore-bar">
+					<a href="/publications/" class="btn btn-secondary">All Publications</a>
+					<a href="/projects/" class="btn btn-secondary">Active Projects</a>
+					<a href="/people/" class="btn btn-secondary">Team &amp; Alumni</a>
+					<a href="/tools/" class="btn btn-secondary">Live Browser Demos</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<ModernFooter />
+</Layout>
+
+<script define:vars={{ slidesMeta: edition.slides.map((s) => ({ title: s.title, caption: s.caption })) }}>
+	document.addEventListener('DOMContentLoaded', () => {
+		const total = slidesMeta.length;
+		let current = 0;
+		const slideEls = Array.from(document.querySelectorAll('.slide-item'));
+		const thumbBtns = Array.from(document.querySelectorAll('.thumb-btn'));
+		const counterEl = document.getElementById('slideCounter');
+		const titleEl = document.getElementById('slideTitle');
+		const captionEl = document.getElementById('slideCaption');
+		const prevBtn = document.getElementById('prevSlideBtn');
+		const nextBtn = document.getElementById('nextSlideBtn');
+		const toggleBtn = document.getElementById('toggleViewBtn');
+		const stageEl = document.getElementById('carouselStage');
+		const gridEl = document.getElementById('gridView');
+		const gridCards = Array.from(document.querySelectorAll('.grid-slide-card'));
+
+		function showSlide(index) {
+			current = (index + total) % total;
+			slideEls.forEach((el, i) => {
+				const active = i === current;
+				el.classList.toggle('is-active', active);
+				el.setAttribute('aria-hidden', active ? 'false' : 'true');
+			});
+			thumbBtns.forEach((btn, i) => {
+				const active = i === current;
+				btn.classList.toggle('is-active', active);
+				btn.setAttribute('aria-selected', active ? 'true' : 'false');
+			});
+			if (counterEl) counterEl.textContent = `${current + 1} / ${total}`;
+			if (titleEl) titleEl.textContent = slidesMeta[current].title;
+			if (captionEl) captionEl.textContent = slidesMeta[current].caption;
+		}
+
+		prevBtn?.addEventListener('click', () => showSlide(current - 1));
+		nextBtn?.addEventListener('click', () => showSlide(current + 1));
+		thumbBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const idx = Number(btn.getAttribute('data-thumb-index') || '0');
+				showSlide(idx);
+			});
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (stageEl?.hasAttribute('hidden')) return;
+			const tag = (e.target && e.target.tagName) || '';
+			if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+			if (e.key === 'ArrowLeft') showSlide(current - 1);
+			if (e.key === 'ArrowRight') showSlide(current + 1);
+		});
+
+		function setGridView(showGrid) {
+			if (!stageEl || !gridEl || !toggleBtn) return;
+			if (showGrid) {
+				stageEl.setAttribute('hidden', '');
+				gridEl.removeAttribute('hidden');
+				toggleBtn.textContent = 'Back to Carousel View';
+				toggleBtn.setAttribute('aria-pressed', 'true');
+			} else {
+				gridEl.setAttribute('hidden', '');
+				stageEl.removeAttribute('hidden');
+				toggleBtn.textContent = 'View All 10 Slides Grid';
+				toggleBtn.setAttribute('aria-pressed', 'false');
+			}
+		}
+
+		toggleBtn?.addEventListener('click', () => {
+			const isGrid = !gridEl?.hasAttribute('hidden');
+			setGridView(!isGrid);
+		});
+
+		gridCards.forEach((card) => {
+			card.addEventListener('click', () => {
+				const idx = Number(card.getAttribute('data-open-slide') || '0');
+				showSlide(idx);
+				setGridView(false);
+				stageEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			});
+		});
+	});
+</script>
+
+<style>
+	.wrapped-year-main {
+		padding-bottom: 4.5rem;
+	}
+	.hero-top-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 0.5rem;
+	}
+	.year-pills {
+		display: flex;
+		gap: 0.45rem;
+		flex-wrap: wrap;
+	}
+	.year-pill {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.8rem;
+		font-weight: 700;
+		padding: 0.28rem 0.78rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		color: var(--text-primary);
+		text-decoration: none;
+	}
+	.year-pill.is-active {
+		background: var(--accent-primary);
+		border-color: var(--accent-primary);
+		color: #ffffff;
+	}
+	:global([data-theme="dark"]) .year-pill.is-active {
+		color: #062111;
+	}
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 1.35rem;
+	}
+	.carousel-section {
+		padding-top: 2.5rem;
+	}
+	.carousel-stage {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.4rem;
+	}
+	.carousel-frame {
+		display: grid;
+		grid-template-columns: 52px minmax(0, 560px) 52px;
+		gap: 1.25rem;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+	}
+	.slide-viewport {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border-radius: 1.1rem;
+		overflow: hidden;
+		border: 1px solid var(--border-color);
+		background: #030D08;
+		box-shadow: 0 20px 52px rgba(0, 0, 0, 0.28);
+	}
+	.slide-item {
+		display: none;
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.slide-item.is-active {
+		display: block;
+	}
+	.slide-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.nav-arrow {
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
+		color: var(--text-primary);
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.nav-arrow:hover {
+		border-color: var(--accent-primary);
+		color: var(--accent-primary);
+	}
+	.slide-meta {
+		text-align: center;
+		max-width: 620px;
+	}
+	.slide-counter {
+		display: inline-block;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		color: var(--accent-primary);
+		margin-bottom: 0.3rem;
+	}
+	.slide-title {
+		font-size: 1.35rem;
+		color: var(--text-primary);
+		margin: 0 0 0.35rem;
+	}
+	.slide-caption {
+		font-size: 0.96rem;
+		color: var(--text-secondary);
+		margin: 0;
+		line-height: 1.55;
+	}
+	.thumb-strip {
+		display: grid;
+		grid-template-columns: repeat(10, minmax(0, 1fr));
+		gap: 0.55rem;
+		width: 100%;
+		max-width: 900px;
+	}
+	.thumb-btn {
+		position: relative;
+		padding: 0;
+		border: 2px solid transparent;
+		border-radius: 0.55rem;
+		overflow: hidden;
+		background: #030D08;
+		cursor: pointer;
+		opacity: 0.68;
+		transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+	}
+	.thumb-btn img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+	.thumb-btn span {
+		position: absolute;
+		bottom: 4px;
+		right: 4px;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.66rem;
+		font-weight: 800;
+		padding: 1px 5px;
+		border-radius: 4px;
+		background: rgba(0, 0, 0, 0.75);
+		color: #ffffff;
+	}
+	.thumb-btn:hover {
+		opacity: 0.92;
+	}
+	.thumb-btn.is-active {
+		opacity: 1;
+		border-color: var(--accent-primary);
+		transform: translateY(-2px);
+	}
+	.slides-grid {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 1.1rem;
+	}
+	.slides-grid[hidden] {
+		display: none;
+	}
+	.grid-slide-card {
+		padding: 0;
+		border: 1px solid var(--border-color);
+		border-radius: 0.85rem;
+		overflow: hidden;
+		background: var(--bg-card);
+		text-align: left;
+		cursor: pointer;
+		transition: transform 0.18s ease, border-color 0.18s ease;
+	}
+	.grid-slide-card:hover {
+		transform: translateY(-3px);
+		border-color: var(--accent-primary);
+	}
+	.grid-slide-card img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+	.grid-slide-cap {
+		padding: 0.65rem 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.grid-slide-cap span {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.7rem;
+		color: var(--accent-primary);
+		font-weight: 700;
+	}
+	.grid-slide-cap strong {
+		font-size: 0.8rem;
+		color: var(--text-primary);
+		line-height: 1.3;
+	}
+	.alt-band {
+		background: var(--bg-secondary);
+		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
+	}
+	.section-kicker {
+		display: block;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent-primary);
+		margin-bottom: 0.35rem;
+	}
+	.section-heading {
+		font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+		color: var(--text-primary);
+		margin: 0 0 1.5rem;
+	}
+	.kpi-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.kpi-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 0.9rem;
+		padding: 1.2rem 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+	}
+	.kpi-card strong {
+		font-size: 1.8rem;
+		font-weight: 800;
+		color: var(--accent-primary);
+		line-height: 1.1;
+	}
+	.kpi-label {
+		font-size: 0.92rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+	.kpi-detail {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+	.grants-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+	.grant-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border-color);
+		border-radius: 1rem;
+		padding: 1.45rem 1.55rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+	.grant-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.grant-funder {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.74rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--text-muted);
+	}
+	.grant-amount {
+		font-size: 0.78rem;
+		font-weight: 800;
+		padding: 0.2rem 0.65rem;
+		border-radius: 999px;
+		background: rgba(20, 83, 45, 0.1);
+		color: var(--accent-primary);
+	}
+	:global([data-theme="dark"]) .grant-amount {
+		background: rgba(52, 211, 153, 0.14);
+	}
+	.grant-card h3 {
+		font-size: 1.15rem;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.grant-card p {
+		font-size: 0.92rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		margin: 0;
+		flex: 1;
+	}
+	.grant-link {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent-primary);
+		text-decoration: none;
+		margin-top: 0.35rem;
+	}
+	.grant-link:hover {
+		text-decoration: underline;
+	}
+	.explore-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 2rem;
+		justify-content: center;
+	}
+
+	@media (max-width: 1024px) {
+		.slides-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 720px) {
+		.carousel-frame {
+			grid-template-columns: 42px minmax(0, 1fr) 42px;
+			gap: 0.55rem;
+		}
+		.nav-arrow { width: 42px; height: 42px; }
+		.thumb-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+		.grants-grid { grid-template-columns: minmax(0, 1fr); }
+		.slides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 480px) {
+		.kpi-grid { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>
