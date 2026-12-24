@@ -47,11 +47,11 @@ export const WRAPPED_YEARS: WrappedYear[] = [
     coverImage: '/images/wrapped/2026/slide-01.png',
     previewGridImage: '/images/wrapped/2026/preview-grid.png',
     summary:
-      '11 peer-reviewed papers, 4 competitive research grants, 16 researchers and alumni, and over 39,000 real-world images curated and audited from Zanzibar.',
+      '11 peer-reviewed papers, 4 competitive research grants, 15 researchers and alumni, and over 39,000 real-world images curated and audited from Zanzibar.',
     kpis: [
       { value: '11', label: 'Peer-Reviewed Papers', detail: 'Up 175% from 4 in 2025' },
       { value: '4', label: 'Competitive Grants', detail: 'Safety, blue economy, crops, culture' },
-      { value: '16', label: 'Researchers & Alumni', detail: '5 PhD · 3 MTech · 4 BS · 4 Alumni' },
+      { value: '15', label: 'Researchers & Alumni', detail: '5 PhD · 3 MTech · 3 BS · 4 Alumni' },
       { value: '39K+', label: 'Audited Field Images', detail: 'Cloves, cassava, clinical cohorts' },
       { value: '7', label: 'International Conferences', detail: 'Lagos, Kampala, Kigali, Denver, Rio, Oxford, Singapore' },
       { value: '4', label: 'Offline & Browser Tools', detail: 'Flutter INT8, Android, WebAssembly ONNX' },
@@ -88,7 +88,7 @@ export const WRAPPED_YEARS: WrappedYear[] = [
         amount: '1 of 3 Faculty Awards',
         title: 'Storytelling & Machine Learning',
         summary:
-          'Joint grant co-led with Prof. Hope K. McCoy on cultural dissemination, preservation, and machine learning in the East African context.',
+          'Research on cultural dissemination, preservation, and machine learning in the East African context.',
         href: '/projects/swahili-dira/'
       }
     ],
@@ -130,10 +130,10 @@ export const WRAPPED_YEARS: WrappedYear[] = [
       },
       {
         number: 6,
-        title: '16 Researchers & Alumni',
+        title: '15 Researchers & Alumni',
         image: '/images/wrapped/2026/slide-06.png',
-        alt: 'Slide detailing 5 co-guided PhD candidates, 3 MTech researchers, 4 BS fellows, and 4 MTech alumni',
-        caption: '12 active researchers plus 4 inaugural MTech graduates across IIT Madras Zanzibar and IIT Madras Chennai.'
+        alt: 'Slide detailing 5 co-guided PhD candidates, 3 MTech researchers, 3 BS fellows, and 4 MTech alumni',
+        caption: '11 active researchers plus 4 inaugural MTech graduates across IIT Madras Zanzibar and IIT Madras Chennai.'
       },
       {
         number: 7,
@@ -161,7 +161,7 @@ export const WRAPPED_YEARS: WrappedYear[] = [
         title: "That's a Wrap on 2026",
         image: '/images/wrapped/2026/slide-10.png',
         alt: 'Closing slide summarizing 2026 milestones and looking ahead to 2027',
-        caption: 'Four competitive grants, eleven peer-reviewed papers, sixteen researchers and alumni, and onward to 2027.'
+        caption: 'Four competitive grants, eleven peer-reviewed papers, fifteen researchers and alumni, and onward to 2027.'
       }
     ]
   }
