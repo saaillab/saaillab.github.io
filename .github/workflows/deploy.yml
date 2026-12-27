@@ -3,6 +3,9 @@ name: Deploy SAAIL Lab to GitHub Pages
 on:
   push:
     branches: [ main ]
+  schedule:
+    # Weekly Sunday rebuild at 05:00 UTC (08:00 EAT) to keep year and sitemap fresh
+    - cron: "0 5 * * 0"
   workflow_run:
     workflows:
       - "Refresh Google Scholar Metrics"
@@ -27,7 +30,7 @@ jobs:
       should_deploy: ${{ steps.guard.outputs.should_deploy }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 5
 
@@ -54,15 +57,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       
@@ -92,7 +95,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Checkout live check script
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/verify_live.py
           sparse-checkout-cone-mode: false

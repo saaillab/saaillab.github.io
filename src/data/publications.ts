@@ -112,6 +112,55 @@ export const PUBLICATIONS: Publication[] = [
   // 2026 ACCEPTED & PUBLISHED WORKS
   // =========================================================================
   {
+    slug: 'aaiac-2026-solar-irradiance',
+    title: 'A Physics-Informed Random Forest Framework for Multi-Decadal Solar Irradiance Forecasting in Tanzanian Off-Grid Mini-Grids',
+    shortTitle: 'Solar Irradiance Forecasting (AAIAC 2026 IEEE)',
+    authors: [
+      { name: 'Patrick Vincent Ndowo', url: 'https://www.linkedin.com/in/patrick-ndowo/', affiliations: [1] },
+      { name: 'Innocent Nyalala', url: 'https://inyalala.github.io/', affiliations: [1, 2] }
+    ],
+    affiliations: [AFFILIATIONS.IITMZ, AFFILIATIONS.WSAI],
+    venue: '2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC), IEEE',
+    venueShort: 'AAIAC 2026 (IEEE)',
+    year: 2026,
+    month: 'Dec',
+    dateISO: '2026-12-26',
+    category: 'conference',
+    status: 'Accepted · IEEE Copyright Completed (eCF 1282401)',
+    isSaailLab: true,
+    openAccess: false,
+    tldr: 'Combines physical solar geometry constraints with Random Forest regression for multi-decadal solar irradiance forecasting in Tanzanian off-grid mini-grids.',
+    abstract: 'Off-grid solar mini-grids across Tanzania require reliable multi-decadal irradiance forecasts for capacity planning and battery sizing under sparse local ground instrumentation. This work introduces a physics-informed Random Forest forecasting framework accepted at the 2026 Second International Conference on the Advancements of Artificial Intelligence in African Context, combining physical solar modeling features with tree-ensemble regression tailored to Tanzanian mini-grid operating conditions. IEEE electronic copyright transfer was completed under eCF Paper ID 1282401.',
+    keywords: ['solar irradiance forecasting', 'physics-informed machine learning', 'Random Forest', 'Tanzania mini-grids', 'renewable energy', 'AAIAC 2026'],
+    topics: ['Energy', 'Machine Learning', 'East Africa', 'Tanzania'],
+    bibtex: `@inproceedings{ndowo2026solar,\n  title={A Physics-Informed Random Forest Framework for Multi-Decadal Solar Irradiance Forecasting in Tanzanian Off-Grid Mini-Grids},\n  author={Ndowo, Patrick Vincent and Nyalala, Innocent},\n  booktitle={2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC)},\n  publisher={IEEE},\n  year={2026},\n  note={Accepted; IEEE eCF Paper ID 1282401}\n}`,
+    apa: 'Ndowo, P. V., & Nyalala, I. (2026). A physics-informed Random Forest framework for multi-decadal solar irradiance forecasting in Tanzanian off-grid mini-grids. 2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC), IEEE.'
+  },
+  {
+    slug: 'jems-2026-digital-transformation-ssa',
+    title: 'Between Promise and Practice: Institutional Drivers and Barriers to Digital Transformation in Sub-Saharan African Smallholder Agriculture',
+    shortTitle: 'Digital Transformation in SSA Agriculture (JEMS 2026)',
+    authors: [
+      { name: 'Innocent Nyalala', url: 'https://inyalala.github.io/', affiliations: [1, 2] }
+    ],
+    affiliations: [AFFILIATIONS.IITMZ, AFFILIATIONS.WSAI],
+    venue: 'Journal of Economics and Management Sciences (JEMS), Vol. 26, Issue 02, University of Setif 1 (ASJP)',
+    venueShort: 'JEMS 2026',
+    year: 2026,
+    month: 'Dec',
+    dateISO: '2026-12-03',
+    category: 'journal',
+    status: 'Accepted · ASJP ID 2771682',
+    isSaailLab: true,
+    openAccess: true,
+    tldr: 'Synthesizes peer-reviewed literature and official policy documents using a PRISMA-guided review to map institutional drivers and barriers behind digital transformation in Sub-Saharan African smallholder agriculture.',
+    abstract: 'Digital agriculture pilots across Sub-Saharan Africa often fail to transition from short-term donor demonstrations to sustained farmer adoption. Accepted in the Journal of Economics and Management Sciences at the University of Setif 1 under ASJP ID 2771682, this study applies a structured PRISMA-guided synthesis of peer-reviewed articles and official institutional documents to examine the governance, infrastructure, financing, and capacity factors shaping smallholder digital transformation.',
+    keywords: ['digital agriculture', 'institutional barriers', 'Sub-Saharan Africa', 'smallholder farming', 'PRISMA review', 'policy'],
+    topics: ['Agriculture', 'Policy', 'Digital Transformation', 'East Africa'],
+    bibtex: `@article{nyalala2026jems,\n  title={Between Promise and Practice: Institutional Drivers and Barriers to Digital Transformation in Sub-Saharan African Smallholder Agriculture},\n  author={Nyalala, Innocent},\n  journal={Journal of Economics and Management Sciences},\n  volume={26},\n  number={2},\n  year={2026},\n  note={Accepted; ASJP ID 2771682}\n}`,
+    apa: 'Nyalala, I. (2026). Between promise and practice: Institutional drivers and barriers to digital transformation in Sub-Saharan African smallholder agriculture. Journal of Economics and Management Sciences, 26(2).'
+  },
+  {
     slug: 'dgs-bench',
     repoSlug: 'dgs-bench',
     title: 'DGS-Bench: Measuring the Deployment Gap in African Agricultural AI Requires Balanced Metrics: A Cassava Case Study',

@@ -224,8 +224,8 @@ def main() -> int:
         try:
             feed_root = ET.parse(feed_path).getroot()
             items = feed_root.findall("./channel/item")
-            if len(items) != 15:
-                errors.append(f"feed.xml expected 15 SAAIL Lab items, found {len(items)}")
+            if len(items) != 17:
+                errors.append(f"feed.xml expected 17 SAAIL Lab items, found {len(items)}")
         except Exception as exc:
             errors.append(f"Invalid feed.xml: {exc}")
 
