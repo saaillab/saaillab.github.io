@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ModernHeader from '../../components/ModernHeader.astro';
 import ModernFooter from '../../components/ModernFooter.astro';
-import { WRAPPED_YEARS, type WrappedYear } from '../../data/wrapped';
+import { WRAPPED_YEARS, getWrapped2026State, type WrappedYear } from '../../data/wrapped';
 
 export function getStaticPaths() {
 	return WRAPPED_YEARS.map((edition) => ({
@@ -17,17 +17,20 @@ interface Props {
 
 const { edition } = Astro.props;
 const totalSlides = edition.slides.length;
+const wrappedState = getWrapped2026State();
+const showWrapped = wrappedState === 'live';
 ---
 
 <Layout
 	title={`${edition.title} | SAAIL Lab · IIT Madras Zanzibar`}
-	description={edition.summary}
+	description={showWrapped ? edition.summary : 'SAAIL Lab annual Wrapped showcase.'}
 	canonical={`https://saaillab.github.io/wrapped/${edition.year}/`}
 	ogImage={`https://saaillab.github.io${edition.previewGridImage}`}
-	noindex={true}
+	noindex={!showWrapped}
 >
 	<ModernHeader currentPage="resources" />
 
+	{showWrapped ? (
 	<main id="main-content" class="wrapped-year-main">
 		<section class="page-hero">
 			<div class="container">
@@ -171,10 +174,29 @@ const totalSlides = edition.slides.length;
 			</div>
 		</section>
 	</main>
+	) : (
+	<main id="main-content" class="wrapped-year-main">
+		<section class="page-hero">
+			<div class="container">
+				<span class="page-eyebrow">Annual Year in Review</span>
+				<h1 class="page-title">{wrappedState === 'before' ? 'SAAIL Lab 2026 Wrapped' : 'SAAIL Lab 2026 Wrapped Archived'}</h1>
+				<p class="page-lead">
+					{wrappedState === 'before'
+						? 'Scheduled for public release on 31 December 2026.'
+						: 'The two-week 2026 Wrapped showcase concluded on 14 January 2027. View our full research record in the Annual Impact Report.'}
+				</p>
+				<div style="margin-top: 1.5rem;">
+					<a href="/annual-report/" class="btn btn-primary">View Annual Impact Report &rarr;</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	)}
 
 	<ModernFooter />
 </Layout>
 
+{showWrapped && (
 <script define:vars={{ slidesMeta: edition.slides.map((s) => ({ title: s.title, caption: s.caption })) }}>
 	document.addEventListener('DOMContentLoaded', () => {
 		const total = slidesMeta.length;
@@ -255,6 +277,7 @@ const totalSlides = edition.slides.length;
 		});
 	});
 </script>
+)}
 
 <style>
 	.wrapped-year-main {

@@ -1,6 +1,25 @@
 // Add each new annual edition (for example 2027, 2028) at the top of WRAPPED_YEARS
 // and place its slide PNGs under public/images/wrapped/<year>/ and PDF under public/downloads/.
 
+export const WRAPPED_2026_START_EAT = '2026-12-31';
+export const WRAPPED_2026_END_EAT = '2027-01-14';
+
+export function getEatDateISO(now: Date = new Date()): string {
+  const eat = new Date(now.getTime() + 3 * 3600 * 1000);
+  return eat.toISOString().slice(0, 10);
+}
+
+export function getWrapped2026State(now: Date = new Date()): 'before' | 'live' | 'expired' {
+  const today = getEatDateISO(now);
+  if (today < WRAPPED_2026_START_EAT) return 'before';
+  if (today > WRAPPED_2026_END_EAT) return 'expired';
+  return 'live';
+}
+
+export function isWrapped2026Live(now: Date = new Date()): boolean {
+  return getWrapped2026State(now) === 'live';
+}
+
 export interface WrappedSlide {
   number: number;
   title: string;

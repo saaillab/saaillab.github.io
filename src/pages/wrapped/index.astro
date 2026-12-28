@@ -2,9 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import ModernHeader from '../../components/ModernHeader.astro';
 import ModernFooter from '../../components/ModernFooter.astro';
-import { WRAPPED_YEARS } from '../../data/wrapped';
+import { WRAPPED_YEARS, getWrapped2026State } from '../../data/wrapped';
 
 const latest = WRAPPED_YEARS[0];
+const wrappedState = getWrapped2026State();
+const showWrapped = wrappedState === 'live';
 ---
 
 <Layout
@@ -12,10 +14,11 @@ const latest = WRAPPED_YEARS[0];
 	description="Annual visual year-in-review carousels summarizing peer-reviewed papers, competitive grants, datasets, student cohorts, and open AI tools from SAAIL Lab at IIT Madras Zanzibar."
 	canonical="https://saaillab.github.io/wrapped/"
 	ogImage={`https://saaillab.github.io${latest.previewGridImage}`}
-	noindex={true}
+	noindex={!showWrapped}
 >
 	<ModernHeader currentPage="resources" />
 
+	{showWrapped ? (
 	<main id="main-content" class="wrapped-archive-main">
 		<section class="page-hero">
 			<div class="container">
@@ -64,6 +67,24 @@ const latest = WRAPPED_YEARS[0];
 			</div>
 		</section>
 	</main>
+	) : (
+	<main id="main-content" class="wrapped-archive-main">
+		<section class="page-hero">
+			<div class="container">
+				<span class="page-eyebrow">Annual Year in Review</span>
+				<h1 class="page-title">{wrappedState === 'before' ? 'SAAIL Lab 2026 Wrapped' : 'SAAIL Lab 2026 Wrapped Archived'}</h1>
+				<p class="page-lead">
+					{wrappedState === 'before'
+						? 'Scheduled for public release on 31 December 2026.'
+						: 'The two-week 2026 Wrapped showcase concluded on 14 January 2027. View our full research record in the Annual Impact Report.'}
+				</p>
+				<div style="margin-top: 1.5rem;">
+					<a href="/annual-report/" class="btn btn-primary">View Annual Impact Report &rarr;</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	)}
 
 	<ModernFooter />
 </Layout>
