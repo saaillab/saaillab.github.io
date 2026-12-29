@@ -129,121 +129,15 @@ export const PUBLICATIONS: Publication[] = [
     status: 'Accepted · IEEE Copyright Completed (eCF 1282401)',
     isSaailLab: true,
     openAccess: false,
-    posterUrl: '/images/papers/posters/aaiac2026-poster.png',
-    teaserImage: '/images/papers/aaiac-2026-solar-irradiance/aaiac-2026-solar-irradiance-oneslider.png',
-    teaserCaption: 'One-slider summary of the AAIAC 2026 IEEE paper on physics-informed Random Forest forecasting for multi-decadal solar irradiance planning in Tanzanian off-grid mini-grids. Quantitative test metrics will be posted once the final IEEE Xplore camera-ready PDF is archived.',
-    teaserSummary: 'Rural electrification mini-grids in Tanzania require dependable multi-decadal solar irradiance projections to size photovoltaic arrays and battery storage despite sparse ground pyranometer coverage. Presented at the 2nd International Conference on the Advancements of Artificial Intelligence in the African Context in Dar es Salaam, this study couples physical solar geometry constraints with Random Forest regression so multi-decade forecasting remains physically grounded under local atmospheric variability.',
-    resultsSummary: 'This companion page documents the verified problem formulation, conceptual four-stage modeling architecture, conference presentation poster, and IEEE Xplore publication record under EasyChair submission #69 and IEEE Electronic Copyright Form Paper ID 1282401. Exact error metrics including RMSE, MAE, R-squared, and site-level station figures are intentionally omitted until the final camera-ready PDF is released on IEEE Xplore.',
     tldr: 'Combines physical solar geometry constraints with Random Forest regression for multi-decadal solar irradiance forecasting in Tanzanian off-grid mini-grids, accepted at AAIAC 2026 with IEEE copyright completed.',
     abstract: 'Off-grid solar mini-grids across Tanzania require reliable multi-decadal irradiance forecasts for capacity planning and battery sizing under sparse local ground instrumentation. This work introduces a physics-informed Random Forest forecasting framework accepted at the 2026 Second International Conference on the Advancements of Artificial Intelligence in African Context, combining physical solar modeling features with tree-ensemble regression tailored to Tanzanian mini-grid operating conditions. IEEE electronic copyright transfer was completed under eCF Paper ID 1282401.',
     keywords: ['solar irradiance forecasting', 'physics-informed machine learning', 'Random Forest', 'Tanzania mini-grids', 'renewable energy', 'AAIAC 2026'],
     topics: ['Energy', 'Machine Learning', 'East Africa', 'Tanzania'],
     highlights: [
-      { value: 'AAIAC 2026', label: 'Conference Venue', sublabel: 'Dar es Salaam, 22-23 Jul 2026' },
+      { value: 'AAIAC 2026', label: 'Conference Venue', sublabel: 'Dar es Salaam, 22 to 23 Jul 2026' },
+      { value: 'IEEE Xplore', label: 'Proceedings Route', sublabel: 'Accepted for publication' },
       { value: 'eCF 1282401', label: 'IEEE Copyright', sublabel: 'Completed 26 Dec 2026' },
-      { value: 'Multi-Decadal', label: 'Forecast Horizon', sublabel: 'Long-term PV & storage sizing' },
-      { value: 'Tanzania', label: 'Mini-Grid Scope', sublabel: 'Sparse ground instrumentation' }
-    ],
-    protocolBox: {
-      title: 'Conceptual Four-Stage Physics-Informed Random Forest Pipeline',
-      subtitle: 'High-level workflow pairing physical solar geometry with ensemble regression for Tanzanian off-grid mini-grids.',
-      steps: [
-        'Assemble historical meteorological and solar irradiance records suitable for multi-decadal off-grid mini-grid assessment across Tanzanian operating conditions.',
-        'Derive physics-informed solar geometry features capturing orbital angle, clear-sky baseline expectations, and diurnal or seasonal periodicity.',
-        'Train a Random Forest regression ensemble conditioned on physical features to model nonlinear irradiance variability without sacrificing physical plausibility.',
-        'Produce multi-decadal irradiance forecasts to inform photovoltaic array sizing, battery reserve planning, and rural mini-grid reliability analysis.'
-      ]
-    },
-    figureHeading: 'Conceptual Architecture Schematic & Conference Poster',
-    figures: [
-      {
-        title: 'Physics-Informed Random Forest Forecasting Pipeline',
-        src: '/images/papers/aaiac-2026-solar-irradiance/fig1_physics_informed_rf_pipeline.png',
-        caption: 'Conceptual four-stage schematic showing how sparse local irradiance inputs, physical solar geometry constraints, Random Forest regression, and multi-decadal mini-grid planning outputs connect. No unverified numeric results or station names are depicted.',
-        alt: 'Conceptual pipeline schematic of the physics-informed Random Forest solar irradiance framework'
-      },
-      {
-        title: 'AAIAC 2026 Conference Poster',
-        src: '/images/papers/posters/aaiac2026-poster.png',
-        caption: 'Conference poster presented at the 2nd International Conference on the Advancements of Artificial Intelligence in the African Context at Mlimani City Conference Centre, Dar es Salaam, Tanzania.',
-        alt: 'AAIAC 2026 conference poster for the Tanzanian solar irradiance forecasting study'
-      }
-    ],
-    contributions: [
-      'Frames multi-decadal solar irradiance forecasting around the practical design needs of Tanzanian off-grid mini-grids with limited ground sensor coverage.',
-      'Integrates physical solar modeling constraints into a Random Forest regression workflow rather than relying on unconstrained black-box extrapolation.',
-      'Completes peer review and IEEE Xplore publication clearance at AAIAC 2026 under EasyChair submission #69 and IEEE eCF Paper ID 1282401.',
-      'Maintains transparent public reporting by holding site-level evaluation tables until the published IEEE Xplore camera-ready PDF is archived.'
-    ],
-    detailSections: [
-      {
-        id: 'problem-context',
-        title: 'Problem Context: Off-Grid Mini-Grid Planning in Tanzania',
-        paragraphs: [
-          'Mini-grid operators and rural electrification planners in Tanzania must size solar photovoltaic capacity and battery banks across multi-decade operating lifetimes. In regions where long-running ground pyranometers are sparse or incomplete, relying solely on short observation windows or purely data-driven extrapolations exposes sizing decisions to bias under seasonal shifts and cloud variability.',
-          'Injecting known solar geometry and physical baseline structure into a tree-ensemble learner gives planners a practical forecasting pipeline that stays anchored to physical behavior while capturing local nonlinear atmospheric effects.'
-        ],
-        items: [
-          {
-            heading: 'Sparse Ground Monitoring',
-            text: 'Local radiation gauges are scarce across remote off-grid sites, limiting purely empirical calibration of deep forecasting architectures.'
-          },
-          {
-            heading: 'Multi-Decadal Capital Horizons',
-            text: 'Array capacity and storage sizing decisions span decades, requiring stable long-horizon irradiance inputs instead of short-term nowcasts.'
-          },
-          {
-            heading: 'Physical Interpretability',
-            text: 'Physics-informed features keep Random Forest predictions consistent with solar position and seasonal energy cycles.'
-          },
-          {
-            heading: 'Operational Relevance',
-            text: 'Tailored to Tanzanian off-grid mini-grid planning workflows to reduce oversizing costs and supply-shortfall risk.'
-          }
-        ]
-      },
-      {
-        id: 'modeling-stages',
-        title: 'Physics-Informed Modeling Stages',
-        paragraphs: [
-          'The conceptual pipeline separates physical feature construction from statistical learning so each layer can be inspected independently before downstream mini-grid simulation. Because the camera-ready IEEE Xplore PDF is not yet archived in this repository, exact feature equations, hyperparameter settings, and dataset partition sizes are withheld rather than approximated.'
-        ],
-        items: [
-          {
-            heading: 'Stage 1: Historical Inputs',
-            text: 'Long-term meteorological and irradiance inputs covering conditions relevant to Tanzanian off-grid energy sites.'
-          },
-          {
-            heading: 'Stage 2: Physical Solar Constraints',
-            text: 'Solar geometry and clear-sky modeling features enforcing physically valid seasonal and diurnal irradiance structure.'
-          },
-          {
-            heading: 'Stage 3: Random Forest Regression',
-            text: 'Tree-ensemble regression learning nonlinear residual dynamics from combined meteorological and physical descriptors.'
-          },
-          {
-            heading: 'Stage 4: Multi-Decadal Forecasts',
-            text: 'Forecast outputs supporting photovoltaic capacity planning, battery storage sizing, and rural electrification reliability.'
-          }
-        ]
-      },
-      {
-        id: 'publication-provenance',
-        title: 'Verified Conference & IEEE Xplore Provenance',
-        paragraphs: [
-          'All publication milestones listed below are verified from official AAIAC 2026 conference correspondence and IEEE copyright records. Exact quantitative benchmark tables and error metrics will be added directly from the final published PDF once available on IEEE Xplore.'
-        ],
-        table: {
-          title: 'Verified AAIAC 2026 & IEEE Xplore Milestone Record',
-          headers: ['Milestone', 'Verified Record', 'Date'],
-          rows: [
-            ['Submission ID', 'EasyChair submission #69', '16 April 2026'],
-            ['Conference Presentation', 'AAIAC 2026, Mlimani City Conference Centre, Dar es Salaam', '22 to 23 July 2026'],
-            ['Camera-Ready Request', 'Accepted for IEEE Xplore proceedings submission', '11 August 2026'],
-            ['IEEE Copyright Transfer', 'Electronic Copyright Agreement eCF Paper ID 1282401', '26 December 2026']
-          ]
-        }
-      }
+      { value: 'Tanzania', label: 'Mini-Grid Scope', sublabel: 'Multi-decadal forecasting' }
     ],
     bibtex: `@inproceedings{ndowo2026solar,\n  title={A Physics-Informed Random Forest Framework for Multi-Decadal Solar Irradiance Forecasting in Tanzanian Off-Grid Mini-Grids},\n  author={Ndowo, Patrick Vincent and Nyalala, Innocent},\n  booktitle={2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC)},\n  publisher={IEEE},\n  year={2026},\n  note={Accepted; EasyChair #69; IEEE eCF Paper ID 1282401}\n}`,
     apa: 'Ndowo, P. V., & Nyalala, I. (2026). A physics-informed Random Forest framework for multi-decadal solar irradiance forecasting in Tanzanian off-grid mini-grids. 2026 Second International Conference on the Advancements of Artificial Intelligence in the African Context (AAIAC), Dar es Salaam, Tanzania, IEEE.'
@@ -265,10 +159,10 @@ export const PUBLICATIONS: Publication[] = [
     status: 'Accepted · ASJP ID 2771682',
     isSaailLab: true,
     openAccess: true,
-    teaserImage: '/images/papers/jems-2026-digital-transformation-ssa/jems-2026-digital-transformation-ssa-oneslider.png',
-    teaserCaption: 'One-slider synthesis of the JEMS 2026 critical integrative review linking the Technology-Organization-Environment framework, institutional economics, and two-sided platform theory across 20 peer-reviewed SSA studies.',
-    teaserSummary: 'Digital agricultural services have expanded across Sub-Saharan Africa, yet high subscription counts frequently fail to yield sustained farmer income gains. Combining the Technology-Organization-Environment framework with Northian institutional economics and two-sided platform theory, this critical integrative review evaluates 20 peer-reviewed studies across four service categories and three formal propositions to isolate who captures value after adoption.',
-    resultsSummary: 'Across the 20-study evidence base spanning 8 prior reviews, 4 digital service categories, and cross-country panels covering up to 48 SSA countries, institutional quality emerges as consistent in direction for amplifying productivity, design alignment with farmer decision cycles is supported mainly by qualitative fieldwork in Ghana and Kenya, and complementary assets hold strongly for mobile money while varying sharply by crop and technology.',
+    teaserImage: '/images/papers/jems-2026-digital-transformation-ssa/fig1_integrated_framework.png',
+    teaserCaption: 'Figure 1 from the accepted manuscript linking technology, organization, and environment adoption contexts with institutional rules, design alignment, and complementary assets to explain smallholder value capture.',
+    teaserSummary: 'Digital agricultural services spread quickly across Sub-Saharan Africa, yet evidence of lasting farm income gains at scale remains sparse. This critical integrative review combines the technology, organization, and environment framework with institutional economics and two-sided platform theory across 20 peer-reviewed studies to separate adoption from value capture.',
+    resultsSummary: 'Across 20 peer-reviewed studies covering advisory, market information, mobile financial services, and data platforms, macro panel analyses across 25 and 48 Sub-Saharan African countries report no significant average productivity gain without higher institutional quality. Advisory trials average roughly 4% yield gains and mobile money lifts an estimated 2% of Kenyan households out of poverty, whereas data platforms show operator value capture when farmer data rights remain undefined. Overall, the evidence supports institutional quality in direction, bases design alignment mainly on qualitative fieldwork in Ghana and Kenya, and reframes complementary assets as specific to each technology and crop.',
     tldr: 'Applies a critical integrative review of 20 peer-reviewed studies combining TOE, institutional economics, and platform theory to explain when SSA smallholders capture value from digital transformation.',
     abstract: 'Digital agricultural services have spread rapidly across Sub-Saharan Africa, yet evidence that they raise smallholder incomes at scale remains thin. This article asks which institutional conditions determine whether smallholder farmers capture economic value from digital transformation. It combines the technology, organization, and environment adoption framework with institutional economics and applies this lens to a critical integrative review of peer-reviewed empirical studies, systematic reviews, and cross-country panel analyses. Three propositions are assessed. The evidence is most consistent for the first: digitalization raises productivity mainly where institutional quality is higher. Evidence for the second, that platform design aligned with farmer decision cycles conditions welfare effects, rests largely on qualitative studies. The third, a complementary asset threshold, holds for mobile money but varies by technology. The article recommends enforceable farmer data rights, impact metrics tied to farmer outcomes, infrastructure co-investment, and partnerships with public extension services.',
     keywords: ['digital transformation', 'smallholder agriculture', 'institutional quality', 'digital platforms', 'Sub-Saharan Africa', 'value capture'],
@@ -279,162 +173,14 @@ export const PUBLICATIONS: Publication[] = [
       { value: '4 Service Types', label: 'Sector Coverage', sublabel: 'Advisory, market, fintech, data' },
       { value: '4 Policy Pillars', label: 'Recommendations', sublabel: 'Data rights, metrics, assets, extension' }
     ],
-    protocolBox: {
-      title: 'Critical Integrative Review Lens: Adoption vs. Value Capture',
-      subtitle: 'Follows Snyder 2019 integrative review guidelines across Google Scholar, ScienceDirect, Taylor and Francis, Wiley, Cambridge Core, MDPI, and PLOS; preprints and grey literature excluded.',
-      formula: 'TOE Contexts + Institutional Rules + Two-Sided Platform Economics -> Smallholder Value Capture',
-      steps: [
-        'Specify environmental context via formal rules and informal norms, organizational context via household and FBO capacity, and technological context via platform design and revenue models.',
-        'Retain strictly peer-reviewed empirical studies, systematic reviews, and cross-country panels from Sub-Saharan Africa; code each study against TOE contexts, institutional dimensions, and Propositions P1 to P3.',
-        'Judge evidence strength by research design, separating causal or quasi-experimental estimates, panel associations, cross-sectional associations, qualitative fieldwork, and secondary reviews.'
-      ]
-    },
-    figureHeading: 'Conceptual Framework, Evidence Synthesis & Proposition Matrix',
-    figures: [
-      {
-        title: 'Figure 1: Integrated Framework Linking Adoption to Value Capture',
-        src: '/images/papers/jems-2026-digital-transformation-ssa/fig1_integrated_framework.png',
-        caption: 'Original framework from the accepted manuscript linking TOE environmental, organizational, and technological contexts through formal institutions, design alignment, and complementary assets to farmer value capture.',
-        alt: 'Integrated TOE, institutional economics, and platform theory framework diagram'
-      },
-      {
-        title: 'Figure 2: Evidence Base Synthesis Across 20 Reviewed Studies',
-        src: '/images/papers/jems-2026-digital-transformation-ssa/fig2_evidence_base_synthesis.png',
-        caption: 'Distribution of the 20 peer-reviewed studies across empirical study designs, service categories, and geographic coverage, showing causal evidence concentrated in mobile money, phone markets, and SMS advisory.',
-        alt: 'Synthesis chart of the 20 peer-reviewed SSA digital agriculture studies'
-      },
-      {
-        title: 'Figure 3: Propositions Assessment & Policy Matrix',
-        src: '/images/papers/jems-2026-digital-transformation-ssa/fig3_propositions_policy_matrix.png',
-        caption: 'Visual summary comparing evidence strength and qualifications across Propositions P1, P2, and P3 alongside the four institutional policy recommendations.',
-        alt: 'Matrix mapping the three propositions to evidence status and policy pillars'
-      }
-    ],
-    contributions: [
-      'Separates digital technology adoption from economic value capture along two-sided agricultural platform chains by integrating TOE, Northian institutional economics, and platform theory.',
-      'Synthesizes 20 peer-reviewed empirical studies, systematic reviews, and multi-country panels up to 48 SSA countries while excluding grey literature and unreviewed platform reports.',
-      'Tests three rival explanations covering infrastructure deficits, human capital gaps, and technical accuracy alone, showing each explains adoption more convincingly than surplus division.',
-      'Derives four concrete policy pillars anchored in Kenya Data Protection Act 2019, Rwanda Law No. 058/2021, and the African Union Data Policy Framework 2022.'
-    ],
     tables: [
       {
-        title: 'Table 1: Previous Reviews of Digital Agriculture and Open Questions',
-        caption: 'Comparison of the eight prior reviews anchoring this study and the value-capture question each leaves open.',
-        headers: ['Review', 'Scope', 'Main Conclusion', 'Question Left Open'],
-        rows: [
-          ['Deichmann et al. (2016)', 'Developing countries, all digital tools', 'Digital tools reduce information problems but have not scaled as expected', 'Which conditions explain failure to scale'],
-          ['Klerkx et al. (2019)', 'Social science on digital agriculture, global', 'Agenda includes power, data ownership, and ethics', 'Application to smallholder systems in SSA'],
-          ['Birner et al. (2021)', 'Supply side of digital agriculture, global', 'Private firms drive supply; risk of concentration', 'Effects on smallholder outcomes'],
-          ['Porciello et al. (2022)', 'Digital services in LMICs', 'Use shaped by network availability and affordability; uneven rigor', 'Distribution of gains between farmers and providers'],
-          ['Smidt and Jokonya (2022)', 'Small-scale farmer adoption, South Africa', 'State governance and institutional support are essential', 'Value capture after adoption'],
-          ['Abate et al. (2023)', 'Digital tools for agricultural markets, Africa', 'Most tools remain pilots that fail to scale', 'Institutional explanation of scaling failure'],
-          ['Choruma et al. (2024)', 'Digital technologies for smallholders, SSA', 'Connectivity, skills, infrastructure, cost, and gender gaps limit benefits', 'Role of rules on data and platforms'],
-          ['Sen et al. (2025)', 'Interactive digital extension', 'Connectivity, trust, and extension capacity constrain use', 'Link from design to measured farm income']
-        ]
-      },
-      {
-        title: 'Table 2: Digital Agricultural Service Categories, Mechanisms & Evidence',
-        caption: 'Four documented service categories in Sub-Saharan Africa contrasting economic mechanisms, headline empirical findings, and reported constraints.',
-        headers: ['Category', 'Economic Mechanism', 'Main Evidence Reviewed', 'Constraints Reported'],
-        rows: [
-          ['Advisory services', 'Lower cost of technical information', 'About 4% yield gain and 22% higher odds of adopting inputs in experiments (Fabregas et al., 2019); positive self-reported effects in Tanzania (Quandt et al., 2020; Kitole et al., 2024)', 'Advice accuracy and timing; low interactivity; trust (Gatti et al., 2026; Sen et al., 2025)'],
-          ['Market information & marketplaces', 'Lower search costs; spatial arbitrage', 'Grain price dispersion down 10 to 16% in Niger (Aker, 2010); cowpea dispersion down 6% (Aker & Fafchamps, 2015); Uganda banana participation (Muto & Yamano, 2009); Kenya productivity (Ogutu et al., 2014)', 'Logistics, quality verification, contract enforcement; few platforms at scale (Abate et al., 2023)'],
-          ['Mobile financial services', 'Lower transaction & remittance costs; liquidity', 'About 2% of Kenyan households lifted out of poverty (Suri & Jack, 2016); +18% fertilizer, +13% herbicide, ~4% rice output in northern Ghana (Abdul-Rahaman & Abdulai, 2022)', 'Agent networks; credit access; education (Abdul-Rahaman & Abdulai, 2022)'],
-          ['Data platforms', 'Farmer data as input to credit scoring & analytics', 'Value captured mainly by operators in Ghana (Sarku & Ayamga, 2025)', 'Undefined data rights; concentration in large firms (Birner et al., 2021; Sarku & Ayamga, 2025)']
-        ]
-      },
-      {
-        title: 'Table 3: Full 20-Study Peer-Reviewed Evidence Base',
-        caption: 'Complete coding inventory of peer-reviewed empirical studies, systematic reviews, and cross-country panels retained in the review.',
-        headers: ['Study', 'Setting', 'Design', 'Principal Finding Used'],
-        rows: [
-          ['Muto and Yamano (2009)', 'Uganda', 'Household panel, coverage expansion', 'Coverage raised banana market participation in remote areas; no effect for maize'],
-          ['Aker (2010)', 'Niger', 'Market and trader panel, phased rollout', 'Grain price dispersion fell 10 to 16%; larger effect where transport costs are high'],
-          ['Jack and Suri (2014)', 'Kenya', 'Household panel', 'Mobile money users smoothed consumption after negative shocks; non-users did not'],
-          ['Kikulwe et al. (2014)', 'Kenya', 'Household panel, regression', 'Mobile money users used more inputs, sold more output, earned higher profits'],
-          ['Ogutu et al. (2014)', 'Kenya', 'Cross-section, propensity score matching', 'Market information project raised improved seed and fertilizer use and productivity'],
-          ['Aker and Fafchamps (2015)', 'Niger', 'Producer price panel', 'Price dispersion fell 6% for cowpea; no effect for storable millet and sorghum'],
-          ['Suri and Jack (2016)', 'Kenya', 'Household panel, agent proximity', 'About 2% of households lifted out of poverty; larger effects for female-headed households'],
-          ['Fabregas et al. (2019)', 'SSA and India', 'Review of mobile advisory experiments', 'About 4% higher yields; 22% higher odds of adopting recommended inputs'],
-          ['Quandt et al. (2020)', 'Tanzania', 'Cross-section, 179 phone-owning farmers', 'Phone use linked to reported maize yields; 67% perceived higher profits, 50% lower costs'],
-          ['Abdul-Rahaman and Abdulai (2022)', 'Ghana', 'Cross-section, endogenous treatment effects', 'Mobile money linked to +18% fertilizer, +13% herbicide, and ~4% higher rice output'],
-          ['Porciello et al. (2022)', 'LMICs', 'Systematic scoping review', 'Use shaped by network availability and affordability; evidence of variable rigor'],
-          ['Smidt and Jokonya (2022)', 'South Africa', 'Systematic literature review', 'State governance and institutional support essential to adoption'],
-          ['Abate et al. (2023)', 'Africa', 'Review and inventory of market tools', 'Most tools remain small pilots that fail to scale'],
-          ['Kitole et al. (2024)', 'Tanzania', 'Household survey', 'Most farmers perceive gains in extension, market, and financial access'],
-          ['Choruma et al. (2024)', 'SSA', 'Scoping review of 27 studies', 'Connectivity, skills, infrastructure, cost, and gender gaps limit benefits'],
-          ['Astuti and Ayinde (2025)', '48 SSA countries, 2006 to 2022', 'Panel regression', 'Infrastructure, human capital, political stability, and electricity drive adoption'],
-          ['Egbeleo and Sodokin (2025)', '25 SSA countries, 2005 to 2021', 'Dynamic panel', 'No significant average TFP effect; institutional quality amplifies gains'],
-          ['Sen et al. (2025)', 'Multi-country', 'Systematic review of interactive extension', 'Connectivity, trust, and extension capacity constrain use'],
-          ['Sarku and Ayamga (2025)', 'Ghana', 'Qualitative study', 'Platform operators capture more value than farmers; risk of data extractivism'],
-          ['Gatti et al. (2026)', 'Ghana and Kenya', 'Multi-year qualitative fieldwork', 'High subscriptions, low and short-lived use; poor advice fit, not only infrastructure']
-        ]
-      },
-      {
         title: 'Table 4: Assessment of the Three Propositions',
-        caption: 'Summary verdicts weighing research design rigor and empirical qualifications across Propositions P1, P2, and P3.',
-        headers: ['Proposition', 'Supporting Evidence', 'Type of Evidence', 'Qualifications', 'Assessment'],
+        headers: ['Proposition', 'Type of Evidence', 'Key Qualification', 'Assessment'],
         rows: [
-          ['P1: Institutional quality conditions effects', 'Egbeleo & Sodokin (2025); Astuti & Ayinde (2025); Smidt & Jokonya (2022); Sarku & Ayamga (2025)', 'Cross-country panels; systematic review; qualitative case', 'Panels measure economy-wide outcomes; no farm-level comparison across institutional settings', 'Supported in direction'],
-          ['P2: Design alignment conditions welfare effects', 'Gatti et al. (2026); Sen et al. (2025); Abate et al. (2023); Fabregas et al. (2019); Ogutu et al. (2014)', 'Qualitative fieldwork; reviews; quasi-experimental', 'Evidence concentrated in Ghana and Kenya; no link from design features to measured income', 'Supported, not yet established'],
-          ['P3: Complementary assets condition returns', 'Suri & Jack (2016); Jack & Suri (2014); Kikulwe et al. (2014); Abdul-Rahaman & Abdulai (2022); Aker (2010); Aker & Fafchamps (2015); Muto & Yamano (2009); Quandt et al. (2020)', 'Household panels; cross-sectional econometrics; market panels', 'Complementarities vary by technology and crop; information can substitute for transport', 'Supported for mobile money; restated as technology-specific']
-        ]
-      }
-    ],
-    detailSections: [
-      {
-        id: 'rival-explanations',
-        title: 'Three Rival Explanations Evaluated',
-        paragraphs: [
-          'The article tests three standard accounts commonly used to explain weak smallholder gains. Each identifies a real factor included inside the integrated framework, yet each explains technology adoption more effectively than the division of economic value after adoption.'
-        ],
-        items: [
-          {
-            heading: '1. Infrastructure Deficit',
-            text: 'Connectivity, electricity, and roads strongly predict digital adoption across 48 SSA countries, yet fieldwork in Ghana and Kenya finds non-use is not mainly infrastructural. Moreover, phone access delivered its largest market gains where transport costs were highest.'
-          },
-          {
-            heading: '2. Human Capital & Skills',
-            text: 'Literacy and digital skills shape initial adoption, as observed in Ghana and scoping reviews. However, dynamic panel evidence across 25 SSA countries finds human capital does not significantly moderate productivity returns, whereas institutional quality does.'
-          },
-          {
-            heading: '3. Technical Accuracy Alone',
-            text: 'No reviewed peer-reviewed SSA study links higher remote-sensing or AI accuracy directly to farm income. The strongest welfare evidence comes from simple voice, SMS, and mobile money channels rather than complex dedicated platforms.'
-          }
-        ]
-      },
-      {
-        id: 'actor-implications',
-        title: 'Strategic Implications for Four Actor Groups',
-        paragraphs: [
-          'Separating adoption from value capture assigns distinct responsibilities to the four stakeholder groups structuring Sub-Saharan African digital agriculture.'
-        ],
-        items: [
-          {
-            heading: 'Governments & Regulators',
-            text: 'Focus on enforceable rules governing data collection, commercial transfer, disclosure, and market contestability rather than building state-run applications.'
-          },
-          {
-            heading: 'Platform Firms',
-            text: 'Treat subscription growth as a weak proxy for retention or value. Build services around existing peer networks and general-purpose tools such as voice calls and WhatsApp.'
-          },
-          {
-            heading: 'DFIs & Donors',
-            text: 'Replace reach metrics with independently verified farmer income, price, and productivity outcomes, and pair transaction platforms with their specific asset complements.'
-          },
-          {
-            heading: 'Farmer Organizations',
-            text: 'Act as collective bargaining intermediaries negotiating data rights and service terms on behalf of smallholders who cannot alter platform contracts individually.'
-          }
-        ]
-      },
-      {
-        id: 'policy-agenda-limits',
-        title: 'Four Policy Recommendations, Research Agenda & Review Limitations',
-        paragraphs: [
-          'Four institutional policy recommendations anchor implementation across existing regional legal instruments: the Kenya Data Protection Act 2019, Rwanda Law No. 058/2021 on personal data protection and privacy, and the African Union Data Policy Framework 2022.',
-          'First, define enforceable farmer rights over agricultural platform data, including use disclosure and consent for commercial transfer. Second, tie donor funding to independently verified farmer outcomes instead of subscription totals. Third, co-invest in technology-specific complements such as mobile money agent networks, credit, and logistics for transaction-heavy tools while keeping simple advisory lean. Fourth, embed public extension services and farmer organizations in service design from the start.',
-          'Three priority research lines convert Propositions P1 to P3 into testable primary hypotheses: measuring platform revenue alongside attributable farm income changes, exploiting cross-country variation in recent SSA data protection laws, and studying farmer cooperatives as bargaining agents over data and pricing. Key review limits are stated explicitly: the search was non-exhaustive and unregistered, coding was completed by a single author, sources were restricted to English-language peer-reviewed literature, and empirical evidence concentrates in Ghana, Kenya, Niger, Tanzania, and Uganda.'
+          ['P1: Institutional quality', 'Cross-country panels, review, qualitative case', 'Economy-wide panels; no farm-level rule comparison', 'Supported in direction'],
+          ['P2: Design alignment', 'Qualitative fieldwork, reviews, quasi-experiments', 'Mainly Ghana and Kenya; no direct income link', 'Supported, not yet established'],
+          ['P3: Complementary assets', 'Household panels, market panels, regressions', 'Varies by crop and tool; phones offset transport', 'Mobile money; technology-specific']
         ]
       }
     ],
